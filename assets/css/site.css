@@ -285,3 +285,11 @@ h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--gold-600); }
 .bell-ringing { margin: var(--space-6) 0; max-width: 520px; }
 .bell-ringing img { display: block; width: 100%; max-width: 520px; height: auto; border-radius: var(--radius-lg); }
 .bell-ringing figcaption { margin-top: var(--space-3); }
+
+/* Mission: clear, readable emphasis without adding a new homepage section. */
+.mission-line { max-width: 38rem; margin: 0 0 var(--space-4); color: var(--ink-800); font-family: var(--font-sans); font-size: 17px; font-weight: 600; line-height: 1.55; }
+.mission-line strong { color: var(--gold-600); }
+.mission-education { margin: 0 0 var(--space-6); }
+.mission-education strong { display: block; margin-bottom: var(--space-2); }
+.mission-story { align-items: center; gap: var(--space-7); }
+.mission-story .bell-ringing { margin: 0; }
