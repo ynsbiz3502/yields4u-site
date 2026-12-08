@@ -280,3 +280,8 @@ h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--gold-600); }
 .person--text .person__body { display: grid; grid-template-columns: 56px 1fr; gap: 14px; align-items: start; }
 .person__initials { width: 56px; height: 56px; border-radius: 50%; background: var(--ink-900, #111); color: var(--gold-500, #E8A33D); display: grid; place-items: center; font-family: var(--font-serif); font-size: 20px; }
 .team__intro { max-width: 680px; margin: 0 0 var(--space-4); }
+
+/* NYSE bell-ringing figure (About page) */
+.bell-ringing { margin: var(--space-6) 0; max-width: 520px; }
+.bell-ringing img { display: block; width: 100%; max-width: 520px; height: auto; border-radius: var(--radius-lg); }
+.bell-ringing figcaption { margin-top: var(--space-3); }
