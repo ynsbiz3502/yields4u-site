@@ -265,3 +265,14 @@ h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--gold-600); }
 .thought { margin: 0; padding: var(--space-5); background: var(--paper-0); border: 1px solid var(--border); border-left: 3px solid var(--gold-500, #E8A33D); border-radius: var(--radius-lg); }
 .thought p { font-family: var(--font-serif); font-style: italic; font-size: 20px; line-height: 1.35; margin: 0; }
 .thought span { display: block; margin-top: 10px; font-size: 14px; color: var(--ink-500, #6b6b6b); }
+
+/* Team grid (About page) */
+.team { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-5); }
+.team__group { margin-top: var(--space-6); }
+.team__group > .eyebrow { margin-bottom: var(--space-4); }
+.person { background: var(--paper-0); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+.person img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; }
+.person__body { padding: var(--space-5); }
+.person__body h3 { margin: 0; }
+.person__role { margin: 4px 0 10px; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; color: var(--gold-700, #a06a1c); font-weight: 600; }
+.person__body p:last-child { margin: 0; }
