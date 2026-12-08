@@ -214,3 +214,48 @@ h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--gold-600); }
 .footer__legal { border-top: 1px solid var(--ink-700); margin-top: var(--space-7); padding-top: var(--space-5); font-size: 13px; line-height: 1.6; color: var(--ink-400); }
 .footer__legal p { color: var(--ink-400); font-size: 13px; margin-bottom: 0.8em; }
 @media (max-width: 860px) { .footer__grid { grid-template-columns: 1fr 1fr; } .footer__brand { grid-column: 1 / -1; } }
+
+/* ---------- Journey bar (the 3-step sales path) ---------- */
+.journey { background: var(--paper-0); border-bottom: 1px solid var(--paper-200); padding: var(--space-4) 0; }
+.journey__label { font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: var(--ls-xwide); text-transform: uppercase; color: var(--gold-600); margin: 0 0 var(--space-3); }
+.journey ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); counter-reset: none; }
+.journey li a { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-3) var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--ink-800); font-family: var(--font-sans); height: 100%; }
+.journey li a:hover { border-color: var(--gold-400); }
+.journey .numeral { width: 34px; height: 34px; font-size: 16px; flex: none; }
+.journey strong { display: block; font-size: 15px; }
+.journey__meta { display: block; font-size: 13px; color: var(--ink-500); }
+.journey li.is-current a { border: 2px solid var(--gold-400); background: var(--gold-50); }
+.journey li.is-done a { opacity: 0.75; }
+.journey li.is-done .numeral::after { content: ""; }
+@media (max-width: 720px) {
+  .journey ol { grid-template-columns: 1fr; }
+  .journey li:not(.is-current) .journey__meta { display: none; }
+}
+
+/* ---------- Next step card ---------- */
+.next-step { display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-5); align-items: center; background: var(--paper-0); border: 2px solid var(--gold-400); border-radius: var(--radius-lg); padding: var(--space-6); box-shadow: var(--shadow-md); }
+.next-step .numeral { width: 56px; height: 56px; font-size: 24px; }
+.next-step__label { font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: var(--ls-xwide); text-transform: uppercase; color: var(--gold-600); }
+.next-step h3 { margin: 4px 0 6px; font-size: 24px; }
+.next-step p { margin: 0; color: var(--fg-muted); }
+@media (max-width: 720px) { .next-step { grid-template-columns: 1fr; } }
+
+/* ---------- Timeline (year one) ---------- */
+.timeline { list-style: none; margin: 0; padding: 0; border-left: 3px solid var(--gold-400); }
+.timeline li { position: relative; padding: 0 0 var(--space-6) var(--space-6); }
+.timeline li::before { content: ""; position: absolute; left: -9px; top: 6px; width: 15px; height: 15px; border-radius: 50%; background: var(--ink-900); border: 3px solid var(--gold-400); }
+.timeline__when { font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: var(--ls-xwide); text-transform: uppercase; color: var(--gold-600); }
+.timeline h3 { margin: 4px 0 6px; font-size: 21px; }
+.timeline p { margin: 0; color: var(--fg-muted); }
+
+/* ---------- In the news ---------- */
+.news { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-5); }
+.news-item { display: flex; flex-direction: column; background: var(--paper-0); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-5) var(--space-6); box-shadow: var(--shadow-sm); color: inherit; transition: box-shadow 220ms cubic-bezier(0.22,0.61,0.36,1), border-color 220ms; }
+.news-item:hover { box-shadow: var(--shadow-md); border-color: var(--gold-400); }
+.news-item__outlet { font-family: var(--font-sans); font-size: 12px; font-weight: 700; letter-spacing: var(--ls-xwide); text-transform: uppercase; color: var(--gold-600); }
+.news-item h3 { font-size: 19px; margin: var(--space-2) 0; line-height: 1.3; color: var(--ink-900); }
+.news-item p { margin: 0 0 var(--space-3); color: var(--fg-muted); font-size: 15px; }
+.news-item__read { margin-top: auto; font-family: var(--font-sans); font-size: 14px; font-weight: 700; color: var(--ink-900); }
+.news-group + .news-group { margin-top: var(--space-8, 56px); }
+.news-group > h2 { font-size: 26px; margin-bottom: var(--space-5); }
+.press__label a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
