@@ -293,3 +293,15 @@ h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--gold-600); }
 .mission-education strong { display: block; margin-bottom: var(--space-2); }
 .mission-story { align-items: center; gap: var(--space-7); }
 .mission-story .bell-ringing { margin: 0; }
+
+/* Original 321 pitch-deck illustrations, with readable text alongside. */
+.plan-graphic { min-width: 0; margin: 0; padding: var(--space-5); border: 1px solid var(--border); border-radius: var(--radius-lg); background: #fff; }
+.plan-graphic img { width: 100%; height: auto; border-radius: 0; box-shadow: none; }
+.plan-graphic figcaption { margin-top: var(--space-4); color: var(--fg-muted); font-size: 16px; line-height: 1.55; }
+.plan-graphic figcaption p { margin: 0 0 var(--space-3); color: inherit; font-size: inherit; }
+.plan-graphic .text-link { font-size: 16px; }
+.plan-graphic__new-tab { font-weight: 400; }
+.plan-graphic--buckets { margin-bottom: var(--space-6); }
+.plan-time-band { margin-top: var(--space-7); }
+.plan-time-band h3 { margin-top: var(--space-3); }
+@media (max-width: 700px) { .plan-graphic { padding: var(--space-3); } }
