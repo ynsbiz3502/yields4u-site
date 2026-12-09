@@ -375,3 +375,11 @@ h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--gold-600); }
   .home-books { padding: var(--space-5); }
   .home-book { grid-template-columns: minmax(0, 1fr); padding: var(--space-4); gap: var(--space-4); }
 }
+
+/* Investment experience as part of the firm story. */
+.investment-story { align-items: center; gap: var(--space-7); }
+.investment-story--home { margin-top: var(--space-7); padding-top: var(--space-7); border-top: 1px solid var(--border); }
+.investment-story h3 { margin-top: 0; }
+.investment-story .bell-ringing { margin: 0; }
+.investment-story .btn-row + .caption { margin-top: var(--space-3); }
+#investment-experience, #our-investment-work, #bell-ringing { scroll-margin-top: 112px; }
