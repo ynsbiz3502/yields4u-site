@@ -383,3 +383,36 @@ h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--gold-600); }
 .investment-story .bell-ringing { margin: 0; }
 .investment-story .btn-row + .caption { margin-top: var(--space-3); }
 #investment-experience, #our-investment-work, #bell-ringing { scroll-margin-top: 112px; }
+
+/* Space for a household's own questions, on screen and on paper. */
+.planning-guide .worksheet-lines {
+  min-height: 96px;
+  margin-top: var(--space-4);
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent 31px, var(--border) 31px, var(--border) 32px);
+}
+.planning-guide .worksheet-lines--large { min-height: 160px; }
+@media print {
+  body.planning-guide { background: #fff; color: #111; font-size: 11pt; line-height: 1.4; }
+  .planning-guide .site-header,
+  .planning-guide .site-footer,
+  .planning-guide .draft-bar,
+  .planning-guide .skip,
+  .planning-guide .print-hide { display: none !important; }
+  .planning-guide .container { width: 100%; max-width: none !important; padding: 0; }
+  .planning-guide .hero { padding: 0 0 12pt; }
+  .planning-guide .section { padding: 12pt 0; background: #fff; }
+  .planning-guide h1 { font-size: 25pt; line-height: 1.15; }
+  .planning-guide h2 { font-size: 19pt; line-height: 1.2; }
+  .planning-guide h3 { font-size: 14pt; line-height: 1.25; }
+  .planning-guide h1, .planning-guide h2, .planning-guide h3 { break-after: avoid; }
+  .planning-guide h1 em, .planning-guide h2 em { color: inherit; }
+  .planning-guide p, .planning-guide li, .planning-guide .lead { font-size: 11pt; }
+  .planning-guide p { margin-bottom: 8pt; }
+  .planning-guide .grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10pt; }
+  .planning-guide .card { padding: 10pt; border: 1px solid #aaa; border-radius: 0; box-shadow: none; break-inside: avoid; }
+  .planning-guide .section--alt { break-before: page; }
+  .planning-guide .worksheet-lines { min-height: 54pt; background: none; border-bottom: 1px solid #aaa; }
+  .planning-guide .worksheet-lines--large { min-height: 90pt; }
+  .planning-guide .gold-rule { margin: 8pt 0; }
+  .planning-guide a { color: inherit; text-decoration: none; }
+}
