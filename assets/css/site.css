@@ -354,3 +354,24 @@ h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--gold-600); }
   .site-header__inner { gap: var(--space-4); }
   .site-header__logo { width: clamp(150px, 52vw, 210px); }
 }
+
+/* Give both retirement books a clear place in the homepage trust section. */
+.home-books { margin-top: var(--space-6); padding: var(--space-6); background: var(--paper-100); border: 1px solid var(--border); border-radius: var(--radius-lg); }
+.home-books h3 { margin: 0 0 var(--space-3); }
+.home-books > .measure p { margin-bottom: 0; }
+.home-books__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); margin-top: var(--space-5); }
+.home-book { display: grid; grid-template-columns: 108px minmax(0, 1fr); gap: var(--space-5); align-items: center; padding: var(--space-5); background: var(--paper-0); border: 1px solid var(--paper-200); border-top: 3px solid var(--gold-400); border-radius: var(--radius-lg); }
+.home-book--text { grid-template-columns: minmax(0, 1fr); }
+.home-book__cover { width: 108px; height: auto; margin: 0 auto; border-radius: 4px; box-shadow: var(--shadow-md); }
+.home-book__copy { min-width: 0; }
+.home-book__copy h4 { margin: 0 0 var(--space-3); font-size: 23px; line-height: 1.25; }
+.home-book__copy p { margin: 0 0 var(--space-3); font-size: 17px; }
+.home-book__copy .eyebrow { font-size: 12px; }
+.home-book__copy .text-link { display: inline-block; margin-top: var(--space-2); }
+.home-books > .btn-row { margin-top: var(--space-5); }
+#anxiety-book-heading, #roth-book-heading { scroll-margin-top: 112px; }
+@media (max-width: 900px) { .home-books__grid { grid-template-columns: 1fr; } }
+@media (max-width: 540px) {
+  .home-books { padding: var(--space-5); }
+  .home-book { grid-template-columns: minmax(0, 1fr); padding: var(--space-4); gap: var(--space-4); }
+}
