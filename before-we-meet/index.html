@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/yields4u-site/assets/css/colors_and_type.css?v=651629c3">
-<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=8e594d9f">
+<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=7af81fcb">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -28,22 +28,9 @@
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="/yields4u-site/the-321-retirement-plan/">The 321 Plan</a>
-      <a href="/yields4u-site/how-we-work/">How We Work</a>
       <a href="/yields4u-site/about/">About</a>
+      <a href="/yields4u-site/resources/">Learn</a>
       <a href="/yields4u-site/frequently-asked-questions/">FAQ</a>
-      <details class="nav-resources" id="nav-resources">
-        <summary>Resources</summary>
-        <div class="nav-resources__menu">
-          <a href="/yields4u-site/resources/">All resources</a>
-          <a href="/yields4u-site/books/">Books</a>
-          <a href="https://yields4u.com/pages/resources-for-financial-independence-and-early-retirement-without-financial-anxiety">Free guides</a>
-          <a href="https://yields4u.com/blog">Retirement Weekly blog</a>
-          <a href="https://yields4u.com/podcasts/leibel-on-fire">Leibel on FIRE podcast</a>
-          <a href="https://yields4u.com/store">Classes &amp; workshops</a>
-          <a href="/yields4u-site/resources/#calculators">Retirement calculators</a>
-          <a href="/yields4u-site/resources/#specific-help-heading">AI tools &amp; paid consultations</a>
-        </div>
-      </details>
       <a class="btn btn--gold nav__book" href="https://yields4u.com/pages/book">Book my free 15-minute call</a>
     </nav>
   </div>
@@ -145,32 +132,23 @@
         <h4>The plan</h4>
         <ul>
           <li><a href="/yields4u-site/the-321-retirement-plan/">The 321 Retirement Plan</a></li>
-          <li><a href="/yields4u-site/how-we-work/">How we work</a></li>
-          <li><a href="/yields4u-site/intro-call/">Step 1: The Intro Call</a></li>
-          <li><a href="/yields4u-site/the-321-retirement-plan/#retirement-review">Step 2: Your retirement review</a></li>
-          <li><a href="/yields4u-site/questions-call/">Step 3: The Questions Call</a></li>
+          <li><a href="/yields4u-site/resources/">Learn: free tools, guides and classes</a></li>
+          <li><a href="/yields4u-site/frequently-asked-questions/">FAQ</a></li>
           <li><a href="https://yields4u.com/pages/book">Book my free 15-minute call</a></li>
         </ul>
       </div>
       <div>
-        <h4>Resources</h4>
+        <h4>Before you decide</h4>
         <ul>
-          <li><a href="/yields4u-site/resources/">All resources</a></li>
-          <li><a href="/yields4u-site/books/">My books</a></li>
-          <li><a href="https://yields4u.com/pages/resources-for-financial-independence-and-early-retirement-without-financial-anxiety">Free guides</a></li>
-          <li><a href="https://yields4u.com/blog">Retirement Weekly blog</a></li>
-          <li><a href="https://yields4u.com/podcasts/leibel-on-fire">Leibel on FIRE podcast</a></li>
-          <li><a href="https://yields4u.com/store">Classes &amp; workshops</a></li>
-          <li><a href="/yields4u-site/resources/#calculators">Retirement calculators</a></li>
-          <li><a href="/yields4u-site/resources/#specific-help-heading">AI tools &amp; paid consultations</a></li>
+          <li><a href="/yields4u-site/before-we-meet/">What happens in our meetings</a></li>
+          <li><a href="/yields4u-site/planning-together/">A guide to talk it over together</a></li>
+          <li><a href="/yields4u-site/why-we-generally-hate-annuities/">How we think about annuities</a></li>
         </ul>
       </div>
       <div>
         <h4>Firm</h4>
         <ul>
           <li><a href="/yields4u-site/about/">Meet me and the team</a></li>
-          <li><a href="/yields4u-site/in-the-news/">In the news</a></li>
-          <li><a href="/yields4u-site/frequently-asked-questions/">FAQ</a></li>
           <li><a href="https://adviserinfo.sec.gov/firm/summary/317662" rel="noopener">Form ADV &amp; Form CRS</a></li>
           <li><a href="mailto:hello@yields4u.com">Contact</a></li>
         </ul>
@@ -193,28 +171,20 @@
   (function () {
     var button = document.querySelector('.nav-toggle');
     var nav = document.getElementById('site-nav');
-    var resources = document.getElementById('nav-resources');
     if (!button || !nav) return;
     function closeNav() {
       nav.classList.remove('is-open');
       button.setAttribute('aria-expanded', 'false');
-      if (resources) resources.open = false;
     }
     button.addEventListener('click', function () {
       var open = nav.classList.toggle('is-open');
       button.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (!open && resources) resources.open = false;
     });
     document.addEventListener('click', function (event) {
-      if (resources && !resources.contains(event.target)) resources.open = false;
       if (!nav.contains(event.target) && !button.contains(event.target)) closeNav();
     });
     document.addEventListener('keydown', function (event) {
-      if (event.key !== 'Escape') return;
-      if (resources && resources.open) {
-        resources.open = false;
-        resources.querySelector('summary').focus();
-      } else if (nav.classList.contains('is-open')) {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
         closeNav();
         button.focus();
       }
