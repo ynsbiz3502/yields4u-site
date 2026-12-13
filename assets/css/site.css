@@ -456,3 +456,7 @@ h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--gold-600); }
 .press-list li { break-inside: avoid; margin-bottom: var(--space-3); font-size: 16px; }
 .press-list__outlet { color: var(--fg-muted); font-size: 14px; white-space: nowrap; }
 @media (max-width: 720px) { .press-list { columns: 1; } }
+
+/* ---------- Home: the questions callers bring ---------- */
+.concern h3 { margin: 0 0 var(--space-3); font-size: 20px; line-height: 1.3; }
+.concern p { margin: 0; font-size: 16px; }
