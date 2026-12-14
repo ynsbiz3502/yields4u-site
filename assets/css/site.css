@@ -475,3 +475,8 @@ h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--gold-600); }
 /* ---------- Home: fuller 321 plan ---------- */
 .three21__item .checks { margin-top: var(--space-4); font-size: 16px; }
 .plan-graphic--home { max-width: 860px; margin: var(--space-7) auto 0; }
+
+/* ---------- Tagline and mission ---------- */
+.footer__brand .footer__tagline { font-family: var(--font-serif); font-size: 18px; line-height: 1.4; color: var(--paper-0); }
+.trust-band__mission { text-align: center; font-family: var(--font-serif); font-size: 22px; line-height: 1.4; margin: var(--space-7) 0 0; color: var(--paper-0); }
+.trust-band__mission strong { color: var(--gold-400); }
