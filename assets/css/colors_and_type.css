@@ -52,7 +52,7 @@
   --fg-muted:      var(--ink-600);
   --fg-subtle:     var(--ink-500);
   --fg-inverse:    var(--paper-0);
-  --fg-accent:     var(--gold-600);   /* Gold that reads on white */
+  --fg-accent:     var(--gold-700);   /* Gold that reads on white */
 
   --border:        var(--ink-200);
   --border-strong: var(--ink-300);
@@ -70,19 +70,19 @@
   --size-h3: 26px;
   --size-h4: 20px;
   --size-lead: 20px;
-  --size-body: 17px;
-  --size-small: 14px;
-  --size-micro: 12px;
+  --size-body: 19px;
+  --size-small: 16px;
+  --size-micro: 14px;
 
   --lh-tight: 1.1;
   --lh-snug: 1.25;
   --lh-normal: 1.5;
-  --lh-relaxed: 1.65;
+  --lh-relaxed: 1.55;
 
   --ls-tight: -0.02em;
   --ls-normal: 0;
   --ls-wide: 0.08em;
-  --ls-xwide: 0.18em;     /* Eyebrow / uppercase labels */
+  --ls-xwide: 0.10em;     /* Eyebrow / uppercase labels */
 
   /* ---------- Spacing / layout ---------- */
   --space-1: 4px;
@@ -184,7 +184,7 @@ h4, .h4 {
   font-size: var(--size-micro);
   letter-spacing: var(--ls-xwide);
   text-transform: uppercase;
-  color: var(--gold-600);
+  color: var(--gold-700);
 }
 
 .lead {
@@ -216,12 +216,12 @@ code, pre, .mono {
 }
 
 a {
-  color: var(--gold-600);
+  color: var(--gold-700);
   text-decoration: none;
   border-bottom: 1px solid transparent;
   transition: border-color 120ms ease, color 120ms ease;
 }
-a:hover { border-bottom-color: var(--gold-600); }
+a:hover { border-bottom-color: var(--gold-700); }
 a:active { color: var(--gold-700); }
 
 /* Editorial gold underline — used under display headings */

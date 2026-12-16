@@ -16,22 +16,24 @@
 <link rel="icon" type="image/png" href="/yields4u-site/assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="/yields4u-site/assets/css/colors_and_type.css?v=651629c3">
-<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=c67c6150">
+<link rel="stylesheet" href="/yields4u-site/assets/css/colors_and_type.css?v=ae2fcd4f">
+<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=439b6d7e">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="draft-bar">Preview draft &middot; not yet live on yields4u.com &middot; copy and figures pending review</div>
+<div class="draft-bar">Draft preview &middot; For review only</div>
 <header class="site-header">
   <div class="container site-header__inner">
     <a class="site-header__logo" href="/yields4u-site/" aria-label="Yields For You home"><img src="/yields4u-site/assets/img/logo-full-name.png" alt="Yields For You" width="2172" height="724"></a>
+    <a class="mobile-call" href="/yields4u-site/book-a-call/" aria-label="Book my free 15-minute call">Book a call</a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
-      <a href="/yields4u-site/the-321-retirement-plan/">The 321 Plan</a>
-      <a href="/yields4u-site/about/">About</a>
-      <a href="/yields4u-site/resources/">Learn</a>
-      <a href="/yields4u-site/frequently-asked-questions/">FAQ</a>
-      <a class="btn btn--gold nav__book" href="https://yields4u.com/pages/book">Book my free 15-minute call</a>
+      <a href="/yields4u-site/#is-this-you">Who We Help</a>
+      <a href="/yields4u-site/the-321-retirement-plan/">Our Services</a>
+      <a href="/yields4u-site/about/">Our Team</a>
+      <a href="/yields4u-site/the-321-retirement-plan/#fees">Fees</a>
+      <a href="/yields4u-site/resources/">Resources</a>
+      <a class="btn btn--gold nav__book" href="/yields4u-site/book-a-call/">Book my free 15-minute call</a>
     </nav>
   </div>
 </header>
@@ -115,7 +117,7 @@
   <div class="container">
     <h2>Haven't met us yet? <em>Start with your question.</em></h2>
     <p class="lead">We'll listen, explain how we work and discuss whether our ongoing service fits what you need.</p>
-    <div class="btn-row"><a class="btn btn--gold" href="https://yields4u.com/pages/book">Book my free Intro Call</a></div>
+    <div class="btn-row"><a class="btn btn--gold" href="/yields4u-site/book-a-call/">Book my free Intro Call</a></div>
     <p class="cta-band__fine">15 minutes on Zoom. No documents. No obligation.</p>
   </div>
 </section>
@@ -134,14 +136,15 @@
         <h4>The plan</h4>
         <ul>
           <li><a href="/yields4u-site/the-321-retirement-plan/">The 321 Retirement Plan</a></li>
-          <li><a href="/yields4u-site/resources/">Learn: free tools, guides and classes</a></li>
+          <li><a href="/yields4u-site/resources/">Retirement resources</a></li>
           <li><a href="/yields4u-site/frequently-asked-questions/">FAQ</a></li>
-          <li><a href="https://yields4u.com/pages/book">Book my free 15-minute call</a></li>
+          <li><a href="/yields4u-site/book-a-call/">Book my free 15-minute call</a></li>
         </ul>
       </div>
       <div>
         <h4>Before you decide</h4>
         <ul>
+          <li><a href="/yields4u-site/the-321-retirement-plan/#fees">Services and fees</a></li>
           <li><a href="/yields4u-site/before-we-meet/">What happens in our meetings</a></li>
           <li><a href="/yields4u-site/planning-together/">A guide to talk it over together</a></li>
           <li><a href="/yields4u-site/why-we-generally-hate-annuities/">How we think about annuities</a></li>
@@ -150,7 +153,7 @@
       <div>
         <h4>Firm</h4>
         <ul>
-          <li><a href="/yields4u-site/about/">Meet me and the team</a></li>
+          <li><a href="/yields4u-site/about/">Meet our team</a></li>
           <li><a href="https://adviserinfo.sec.gov/firm/summary/317662" rel="noopener">Form ADV &amp; Form CRS</a></li>
           <li><a href="mailto:hello@yields4u.com">Contact</a></li>
         </ul>
@@ -171,6 +174,14 @@
 </footer>
 <script>
   (function () {
+    // Open the correct topic before positioning an incoming deep link.
+    function revealTarget() {
+      var target = document.getElementById(location.hash.slice(1));
+      if (!target) return;
+      for (var d = target.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+    }
+    revealTarget();
+    window.addEventListener('hashchange', revealTarget);
     var button = document.querySelector('.nav-toggle');
     var nav = document.getElementById('site-nav');
     if (!button || !nav) return;
@@ -190,6 +201,9 @@
         closeNav();
         button.focus();
       }
+    });
+    document.addEventListener('focusin', function(event) {
+      if (!nav.contains(event.target) && event.target !== button) closeNav();
     });
     nav.addEventListener('click', function (event) {
       if (event.target.closest('a')) closeNav();
