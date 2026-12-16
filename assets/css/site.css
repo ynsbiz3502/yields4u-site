@@ -493,3 +493,13 @@ h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--gold-600); }
 .founder-note img { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; object-position: top; }
 .founder-note .lead { margin: 0; }
 @media (max-width: 600px) { .founder-note { grid-template-columns: 1fr; } .founder-note img { width: 104px; height: 104px; } }
+
+/* ---------- Bell-ringing team photo in the hero ---------- */
+.hero-team__photo { margin: 0 0 var(--space-5); }
+.hero-team .hero-team__photo img { display: block; width: 100%; height: auto; max-height: none; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+.hero-team__photo figcaption { margin-top: 8px; font-size: 13px; line-height: 1.4; color: var(--fg-muted); }
+.hero-team__photo figcaption span { white-space: nowrap; opacity: .8; }
+.hero-team__grid--row { grid-template-columns: repeat(4, 1fr); gap: var(--space-3); }
+.hero-team__grid--row figcaption { padding: 8px 8px 10px; font-size: 13px; }
+.hero-team__grid--row figcaption span { font-size: 12px; }
+@media (max-width: 900px) { .hero-team__grid--row { grid-template-columns: 1fr 1fr; gap: var(--space-4); } .hero-team__grid--row figcaption { padding: 10px 12px 12px; font-size: 15px; } .hero-team__grid--row figcaption span { font-size: 13px; } }
