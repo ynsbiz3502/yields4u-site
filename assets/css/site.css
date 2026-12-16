@@ -515,3 +515,4 @@ h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--gold-600); }
 
 /* ---------- One idea per screen: 321 page ---------- */
 #time-banded .plan-time-band { margin-top: 0; }
+#bucket-picture .plan-graphic--buckets { margin: 0 auto; max-width: 980px; }
