@@ -480,3 +480,16 @@ h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--gold-600); }
 .footer__brand .footer__tagline { font-family: var(--font-serif); font-size: 18px; line-height: 1.4; color: var(--paper-0); }
 .trust-band__mission { text-align: center; font-family: var(--font-serif); font-size: 22px; line-height: 1.4; margin: var(--space-7) 0 0; color: var(--paper-0); }
 .trust-band__mission strong { color: var(--gold-400); }
+
+/* ---------- Team as the face of the site ---------- */
+.hero-team__label { font-family: var(--font-sans); font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-700, #a06a1c); margin: 0 0 var(--space-3); }
+.hero-team__grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.hero-team__grid figure { margin: 0; background: var(--paper-0); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+.hero-team .hero-team__grid img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: top; border-radius: 0; box-shadow: none; max-height: none; }
+.hero-team__grid figcaption { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 2px; font-size: 15px; line-height: 1.3; }
+.hero-team__grid figcaption span { font-size: 13px; color: var(--fg-muted); }
+.hero-team__more { margin: var(--space-3) 0 0; }
+.founder-note { display: grid; grid-template-columns: 132px 1fr; gap: var(--space-5); align-items: start; margin-bottom: var(--space-4); }
+.founder-note img { width: 132px; height: 132px; border-radius: 50%; object-fit: cover; object-position: top; }
+.founder-note .lead { margin: 0; }
+@media (max-width: 600px) { .founder-note { grid-template-columns: 1fr; } .founder-note img { width: 104px; height: 104px; } }
