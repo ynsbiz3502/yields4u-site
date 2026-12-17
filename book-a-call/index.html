@@ -41,16 +41,16 @@
 <section class="booking__intro container" aria-labelledby="booking-title">
   <div>
     <div class="eyebrow">Free Intro Call &middot; 15 minutes on Zoom</div>
-    <h1 id="booking-title">When’s a good time to talk?</h1>
-    <p id="focus-line">If you could get a second opinion on one thing, what would it be?</p>
-    <p>Your spouse or partner is welcome. No paperwork needed.</p>
+    <h1 id="booking-title">What happens on the call?</h1>
+    <p id="focus-line">Bring one question you’d like a second opinion on. We’ll explain how we’d check it.</p>
+    <p>You’ll meet with Justin Koehler or Chaya First. No paperwork. Your spouse or partner is welcome.</p>
   </div>
   <aside>
     <div class="intro-faces">
       <span><img src="/yields4u-site/assets/img/team-justin-koehler.webp" width="56" height="56" alt=""><img src="/yields4u-site/assets/img/team-chaya-first.webp" width="56" height="56" alt=""></span>
-      <p><strong>You’ll meet with</strong><br>Justin Koehler or Chaya First</p>
+      <p><strong>Our financial advisors</strong></p>
     </div>
-    <p id="calendar-label">On this call we’ll get to know you. If you’d like us to run the numbers, the next step is a free written review.</p>
+    <p id="calendar-label">The calendar says “Free Retirement and Tax SWOT Analysis.” This call is the introduction. You decide afterward whether you’d like the free written review.</p>
   </aside>
 </section>
 <div class="calendar-shell">
@@ -149,9 +149,9 @@
 <script>
 (function () {
   const topics = {
-    income: 'Once your paycheck stops, which account will you live on? Let’s start there.',
+    income: 'Which account will pay the bills when your paycheck stops? Let’s start there.',
     family: 'If you couldn’t handle the money tomorrow, what would your family need help with first?',
-    roth: 'Would a Roth conversion help you, your spouse or your kids? Let’s start with whose taxes you’re trying to lower.'
+    roth: 'Thinking of moving IRA money to a Roth? Whose tax bill do you want to lower? Let’s start there.'
   };
   const selected = new URLSearchParams(location.search).get('topic');
   const topic = Object.hasOwn(topics, selected) ? selected : 'retirement';
@@ -159,7 +159,7 @@
   if (topic !== 'retirement') document.getElementById('focus-line').textContent = topics[topic];
   if (topic === 'roth') {
     link.href = 'https://calendly.com/d/cp3g-vqy-rt6/free-roth-conversion-analysis';
-    document.getElementById('calendar-label').textContent = 'On this first call, we’ll explain what we’d need to compare converting with leaving your IRA alone.';
+    document.getElementById('calendar-label').textContent = 'The calendar says “Free Roth Conversion Analysis.” This first call is an introduction. We’ll explain how we’d compare converting with leaving the money in your IRA.';
   }
   const url = new URL(link.href);
   url.searchParams.set('utm_source', 'yields4u');
