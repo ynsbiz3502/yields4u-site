@@ -815,11 +815,11 @@ main .nested-topic > p:last-child { margin-bottom: 0; }
 /* Give the question and the invitation a quiet first screen. */
 .home .opinion { padding-block: clamp(54px, 5.3vw, 84px); text-align: center; }
 .home .opinion__intro .eyebrow { font-size: 13px; line-height: 1.5; text-wrap: balance; }
-.home .opinion__intro h1 { font-size: clamp(36px,5.3vw,70px); line-height: 1.04; margin: 18px 0 28px; }
+.home .opinion__intro h1 { font-size: clamp(36px,5.1vw,56px); line-height: 1.1; margin: 18px 0 28px; }
 .home .opinion__intro p { max-width: 47ch; font-size: 21px; line-height: 1.48; margin: 0 auto 15px; text-wrap: balance; }
 .home .opinion__intro .lead { font-size: 23px; color: var(--ink-900); }
 .home .opinion__intro .btn { margin-top: 15px; }
-.home .opinion__intro .call-note { font-size: 17px; color: var(--ink-600); margin: 12px auto 0; }
+.home .opinion__intro .call-note { max-width: 60ch; font-size: 17px; color: var(--ink-600); margin: 12px auto 0; }
 .home #our-advisors { margin-top: 28px; }
 .home #our-advisors h3 { margin: 26px 0 10px; }
 .home #our-advisors p { margin-bottom: 10px; }
@@ -849,7 +849,7 @@ main .tool-room { max-width: 768px; }
 .site-footer .footer__legal { margin-top: 24px; }
 @media (max-width: 640px) {
   .home .opinion { padding-block: 44px 42px; }
-  .home .opinion__intro h1 { font-size: clamp(32px,9.75vw,51px); margin: 14px 0 20px; }
+  .home .opinion__intro h1 { font-size: clamp(32px,9.75vw,51px); text-wrap: balance; margin: 14px 0 20px; }
   .home .opinion__intro .eyebrow { font-size: 12px; }
   .home .opinion__intro .lead, .home .opinion__intro p { font-size: 20px; line-height: 1.42; }
   .home .opinion__intro .call-note { font-size: 16px; }
@@ -893,4 +893,13 @@ main .tool-picker { margin: 10px 0 20px; }
   .planning-guide main .grid > .card + .card { padding-top: 6pt; }
   .planning-guide main .worksheet-lines { min-height: 38pt; }
   .planning-guide main .worksheet-lines--large { min-height: 90pt; }
+}
+
+@media (max-width: 480px) {
+  .site-header .mobile-call { font-size: 15px; padding: 10px; white-space: nowrap; }
+  .site-header .site-header__logo { width: min(36vw, calc(100vw - 248px)); min-width: 100px; }
+}
+@media (max-width: 360px) {
+  .site-header .mobile-call { font-size: 14px; padding-inline: 7px; }
+  .site-header .site-header__logo { width: calc(100vw - 218px); }
 }
