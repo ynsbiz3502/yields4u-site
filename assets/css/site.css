@@ -749,3 +749,148 @@ h2 + .lead { margin-top: 12px; }
   .tools .worksheet-result output { font-size: 16pt; }
   .tools .family-list label { break-inside: avoid; }
 }
+
+/* One reading column. Keep the header independent of the text measure. */
+main .container, .next-steps .container, .site-footer .container { max-width: 732px; }
+main .container[style*="max-width"] { max-width: 732px !important; }
+main .measure { max-width: 100%; }
+main .container.measure { max-width: 732px; }
+main :is(.grid,.hero__grid,.split,.two-up,.news,.team,.home-books__grid,.home-book,.founder-note,.short-steps,.bucket-strip,.worksheet,.booking__intro,.step,.step__cols),
+main .team .person:not(.person--text), main .person--text .person__body,
+.next-steps .container, .site-footer .footer__grid {
+  grid-template-columns: minmax(0,1fr);
+}
+main .press-list { columns: 1; }
+main .btn-row, .tools .tool-buttons, main .resource-links { flex-direction: column; align-items: flex-start; gap: 12px; }
+main .btn-row { margin-top: 22px; }
+main .resource-links { gap: 0; margin: 0; }
+main .resource-links a { padding: 7px 0; min-height: 0; }
+main .section, main .hero--page { padding-block: clamp(36px, 4vw, 58px); }
+main .section h2, main .hero h1 { text-wrap: balance; }
+main .section h2 { margin-bottom: 18px; }
+main .section-head h2 { margin-bottom: 0; }
+main .hero .lead { margin-bottom: 16px; }
+main p, main li { text-wrap: pretty; }
+main .card, main .news-item, main .home-book, main .team .person, main .team .person:not(.person--text), main .bucket-strip > div {
+  border: 0; border-radius: 0; box-shadow: none; background: transparent; padding: 0;
+}
+main .grid, main .news, main .team, main .bucket-strip, main .home-books__grid { gap: 30px; }
+main .grid > .card + .card, main .news-item + .news-item, main .home-book + .home-book,
+main .team .person + .person, main .bucket-strip > div + div { padding-top: 28px; border-top: 1px solid var(--paper-200); }
+main .hero__grid, main .two-up, main .split { gap: 32px; }
+main .hero__visual, main .hero__visual figure, main .firm-photo { width: 100%; max-width: none; margin: 0; }
+main .firm-photo img { width: 100%; height: auto; border-radius: 5px; }
+main .firm-photo figcaption { font-size: 15px; line-height: 1.45; margin-top: 8px; color: var(--ink-600); }
+main .team .person:not(.person--text) img, main .founder-note img { width: 112px; float: none; margin: 0; }
+main .person--text .person__body { padding: 0; gap: 12px; }
+main .person__body p { max-width: 60ch; }
+main .home-book__cover { margin: 0; }
+main .bucket-art { float: none; margin: 0; zoom: .78; }
+main .tax-example { gap: 18px; }
+main .tax-example > div { padding: 0; background: transparent; border: none; }
+main .step { display: block; }
+main .step .numeral { display: block; margin-bottom: 10px; }
+main .short-steps { gap: 21px; margin-top: 24px; }
+main .short-steps li { border: 0; padding: 0 0 0 40px; }
+main .short-steps li::before { position: absolute; left: 0; top: 1px; }
+main .short-steps h3 { margin: 0 0 5px; font-size: 20px; }
+main .short-steps p { font-size: 19px; }
+main .faq summary { font-size: 20px; align-items: flex-start; }
+main .faq details[open] { padding-bottom: 22px; }
+main .faq.sample { margin-top: 22px; border-top: 1px solid var(--paper-200); }
+main .faq.sample a { display: inline-block; margin-top: 14px; }
+main .next-steps { padding-block: 46px; }
+main .next-steps .container { justify-items: center; gap: 12px; text-align: center; }
+main .next-steps h2, main .next-steps p { margin: 0; }
+main .next-steps .btn { justify-self: center; margin-top: 12px; }
+main .btn--gold, .nav .btn--gold { box-shadow: none; }
+main .page-index { margin-top: 20px; }
+main .page-index > summary { cursor: pointer; color: var(--gold-700); font-weight: 600; }
+main .page-index[open] > summary { margin-bottom: 12px; }
+main .nested-topic { margin: 12px 0; }
+main .nested-topic > summary { font-size: 20px; font-weight: 600; cursor: pointer; padding: 10px 0; }
+main .nested-topic[open] > summary { margin-bottom: 12px; }
+main .nested-topic > p:last-child { margin-bottom: 0; }
+
+/* Give the question and the invitation a quiet first screen. */
+.home .opinion { padding-block: clamp(54px, 5.3vw, 84px); text-align: center; }
+.home .opinion__intro .eyebrow { font-size: 13px; line-height: 1.5; text-wrap: balance; }
+.home .opinion__intro h1 { font-size: clamp(36px,5.3vw,70px); line-height: 1.04; margin: 18px 0 28px; }
+.home .opinion__intro p { max-width: 47ch; font-size: 21px; line-height: 1.48; margin: 0 auto 15px; text-wrap: balance; }
+.home .opinion__intro .lead { font-size: 23px; color: var(--ink-900); }
+.home .opinion__intro .btn { margin-top: 15px; }
+.home .opinion__intro .call-note { font-size: 17px; color: var(--ink-600); margin: 12px auto 0; }
+.home #our-advisors { margin-top: 28px; }
+.home #our-advisors h3 { margin: 26px 0 10px; }
+.home #our-advisors p { margin-bottom: 10px; }
+.home #the-plan .more-questions { display: inline-block; margin: 20px 0 0; }
+.home .next-steps { background: var(--paper-50); }
+.home .site-header .mobile-call, .home .site-header .nav__book { display: none; }
+.home .nav-toggle { margin-left: auto; }
+.home .site-header .nav.is-open .nav__book { display: block; order: initial; margin: 13px 0 0; }
+
+/* Use the compact scheduler view on wide screens too. */
+main .booking__intro { display: block; text-align: center; padding-block: 30px 10px; }
+main .booking__intro p { text-wrap: balance; }
+main .booking__intro #calendar-label { font-size: 16px; color: var(--ink-600); margin-top: 12px; }
+main .calendar-shell { max-width: 640px; }
+main .calendar-help { font-size: 16px; padding: 16px 16px 20px; }
+main .tool-nav { flex-direction: column; align-items: flex-start; gap: 0; }
+main .tool-nav a { padding-block: 6px; }
+main .tool-room { max-width: 768px; }
+.site-footer .footer__grid { gap: 0; }
+.site-footer .footer__brand { margin-bottom: 14px; }
+.site-footer .footer__brand img { width: 180px; padding: 6px; }
+.site-footer .footer__brand p { margin-bottom: 8px; }
+.site-footer details { border-top: 1px solid var(--ink-700); padding: 12px 0; }
+.site-footer summary { font-size: 17px; color: var(--paper-0); cursor: pointer; }
+.site-footer details ul { padding: 14px 0 6px 18px; }
+.site-footer .footer__utility { margin-top: 15px; flex-direction: column; align-items: flex-start; gap: 8px; }
+.site-footer .footer__legal { margin-top: 24px; }
+@media (max-width: 640px) {
+  .home .opinion { padding-block: 44px 42px; }
+  .home .opinion__intro h1 { font-size: clamp(32px,9.75vw,51px); margin: 14px 0 20px; }
+  .home .opinion__intro .eyebrow { font-size: 12px; }
+  .home .opinion__intro .lead, .home .opinion__intro p { font-size: 20px; line-height: 1.42; }
+  .home .opinion__intro .call-note { font-size: 16px; }
+  main .short-steps li { padding-left: 34px; }
+  main .short-steps p { font-size: 18px; }
+  main .booking__intro { padding: 22px 20px 0; }
+  main .section h2 { font-size: 30px; }
+}
+@media print {
+  .tools main .worksheet, .planning-guide main .grid--2 { grid-template-columns: 1fr; gap: 8pt; }
+  .planning-guide main .grid--2 .card { padding: 6pt 0; }
+  .planning-guide main .section { padding: 10pt 0; }
+  .planning-guide main .worksheet-lines { height: 24pt; }
+  .tools main .worksheet label { margin-bottom: 5pt; }
+  .tools main .worksheet-result { padding: 8pt; }
+}
+main .creds { flex-direction: column; align-items: flex-start; }
+main .reading-topic[open] > summary { margin-bottom: 18px; }
+main .reading-topic > .grid, main .reading-topic > .home-books__grid, main .reading-topic > .news { margin-block: 18px; }
+main .reading-topic .resource-card a { align-self: flex-start; }
+.home #get-started, .home #is-this-you, .home #the-plan { text-align: left; }
+main .faq details > .measure { width: 100%; }
+main .faq .plan-expand { margin-top: 12px; }
+main .faq .plan-expand summary { font-size: 18px; }
+main .faq .plan-expand details { padding-left: 14px; }
+main .faq .plan-expand details:last-child { border-bottom: 0; }
+main .faq .two-up { display: block; }
+main .faq #family { margin-top: 24px; }
+main .service-options { margin-block: 28px; }
+main .service-options .card p:last-child { margin-bottom: 0; }
+main .service-options .price { margin: 4px 0 10px; }
+main .faq .tax-example > div { padding: 10px 0; }
+main .faq .tax-example .price { margin-top: 4px; }
+main .cta-band .btn-row { align-items: center; }
+main .tool-picker { margin: 10px 0 20px; }
+@media print {
+  .planning-guide main .hero { padding: 0 0 6pt; }
+  .planning-guide main .hero .lead, .planning-guide main .card p, .planning-guide main .card li { font-size: 11pt; line-height: 1.3; margin-bottom: 4pt; }
+  .planning-guide main .section h2 { font-size: 18pt; margin: 0 0 8pt; }
+  .planning-guide main .grid--2 { gap: 4pt; }
+  .planning-guide main .grid > .card + .card { padding-top: 6pt; }
+  .planning-guide main .worksheet-lines { min-height: 38pt; }
+  .planning-guide main .worksheet-lines--large { min-height: 90pt; }
+}

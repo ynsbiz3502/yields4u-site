@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/yields4u-site/assets/css/colors_and_type.css?v=ae2fcd4f">
-<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=439b6d7e">
+<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=46a2c6f5">
 </head>
 <body class="booking">
 <a class="skip" href="#main">Skip to content</a>
@@ -39,23 +39,14 @@
 </header>
 <main id="main">
 <section class="booking__intro container" aria-labelledby="booking-title">
-  <div>
-    <div class="eyebrow">Free Intro Call &middot; 15 minutes on Zoom</div>
-    <h1 id="booking-title">What happens on the call?</h1>
-    <p id="focus-line">Bring one question you’d like a second opinion on. We’ll explain how we’d check it.</p>
-    <p>You’ll meet with Justin Koehler or Chaya First. No paperwork. Your spouse or partner is welcome.</p>
-  </div>
-  <aside>
-    <div class="intro-faces">
-      <span><img src="/yields4u-site/assets/img/team-justin-koehler.webp" width="56" height="56" alt=""><img src="/yields4u-site/assets/img/team-chaya-first.webp" width="56" height="56" alt=""></span>
-      <p><strong>Our financial advisors</strong></p>
-    </div>
-    <p id="calendar-label">The calendar says “Free Retirement and Tax SWOT Analysis.” This call is the introduction. You decide afterward whether you’d like the free written review.</p>
-  </aside>
+  <div class="eyebrow">Free 15-minute Zoom call</div>
+  <h1 id="booking-title">When’s a good time?</h1>
+  <p id="focus-line">Bring one question for Justin or Chaya. No paperwork needed.</p>
+  <p id="calendar-label">The calendar says “Free Retirement and Tax SWOT Analysis.” This is the first conversation. The written review is optional.</p>
 </section>
 <div class="calendar-shell">
-  <p class="calendar-help"><a class="text-link" id="calendar-link" href="https://calendly.com/yields4u/intro-call-swot-analysis" target="_blank" rel="noopener">Open Calendly in a new tab</a> or <a class="text-link" href="mailto:hello@yields4u.com?subject=Intro%20Call">email us</a>.</p>
   <div id="calendar" aria-label="Available appointments"></div>
+  <p class="calendar-help"><a class="text-link" id="calendar-link" href="https://calendly.com/yields4u/intro-call-swot-analysis" target="_blank" rel="noopener">Open Calendly in a new tab</a> or <a class="text-link" href="mailto:hello@yields4u.com?subject=Intro%20Call">email us</a>.</p>
 </div>
 </main>
 <footer class="site-footer">
@@ -68,35 +59,30 @@
         <p><strong>Our Mission:</strong> Helping one million people retire with financial security.</p>
         <p><a href="mailto:hello@yields4u.com">hello@yields4u.com</a></p>
       </div>
-      <div>
-        <h4>The plan</h4>
+      <details>
+        <summary>Planning and fees</summary>
         <ul>
           <li><a href="/yields4u-site/the-321-retirement-plan/">The 321 Retirement Plan</a></li>
-          <li><a href="/yields4u-site/resources/">Retirement resources</a></li>
-          <li><a href="/yields4u-site/frequently-asked-questions/">FAQ</a></li>
+          <li><a href="/yields4u-site/the-321-retirement-plan/#fees">Services and fees</a></li>
+          <li><a href="/yields4u-site/about/">Meet our team</a></li>
+          <li><a href="/yields4u-site/frequently-asked-questions/">Frequently asked questions</a></li>
           <li><a href="/yields4u-site/book-a-call/">Book my free 15-minute call</a></li>
         </ul>
-      </div>
-      <div>
-        <h4>Before you decide</h4>
+      </details>
+      <details>
+        <summary>Guides and resources</summary>
         <ul>
-          <li><a href="/yields4u-site/the-321-retirement-plan/#fees">Services and fees</a></li>
+          <li><a href="/yields4u-site/resources/">All resources</a></li>
+          <li><a href="/yields4u-site/retirement-tools/#roth">Calculators</a></li>
           <li><a href="/yields4u-site/before-we-meet/">What happens in our meetings</a></li>
           <li><a href="/yields4u-site/planning-together/">A guide to talk it over together</a></li>
           <li><a href="/yields4u-site/why-we-generally-hate-annuities/">How we think about annuities</a></li>
+          <li><a href="https://yields4u.com/login">Course log in</a></li>
         </ul>
-      </div>
-      <div>
-        <h4>Firm</h4>
-        <ul>
-          <li><a href="/yields4u-site/about/">Meet our team</a></li>
-          <li><a href="https://adviserinfo.sec.gov/firm/summary/317662" rel="noopener">Form ADV &amp; Form CRS</a></li>
-          <li><a href="mailto:hello@yields4u.com">Contact</a></li>
-        </ul>
-      </div>
+      </details>
     </div>
     <nav class="footer__utility" aria-label="Additional links">
-      <a href="https://yields4u.com/login">Course log in</a>
+      <a href="https://adviserinfo.sec.gov/firm/summary/317662" rel="noopener">Form ADV &amp; Form CRS</a>
       <a href="https://yields4u.com/pages/privacy-policy">Privacy</a>
       <a href="https://yields4u.com/pages/terms">Terms</a>
     </nav>
@@ -151,7 +137,7 @@
   const topics = {
     income: 'Which account will pay the bills when your paycheck stops? Let’s start there.',
     family: 'If you couldn’t handle the money tomorrow, what would your family need help with first?',
-    roth: 'Thinking of moving IRA money to a Roth? Whose tax bill do you want to lower? Let’s start there.'
+    roth: 'Thinking of a Roth conversion? Bring your question. No paperwork needed.'
   };
   const selected = new URLSearchParams(location.search).get('topic');
   const topic = Object.hasOwn(topics, selected) ? selected : 'retirement';
@@ -159,7 +145,7 @@
   if (topic !== 'retirement') document.getElementById('focus-line').textContent = topics[topic];
   if (topic === 'roth') {
     link.href = 'https://calendly.com/d/cp3g-vqy-rt6/free-roth-conversion-analysis';
-    document.getElementById('calendar-label').textContent = 'The calendar says “Free Roth Conversion Analysis.” This first call is an introduction. We’ll explain how we’d compare converting with leaving the money in your IRA.';
+    document.getElementById('calendar-label').textContent = 'The calendar says “Free Roth Conversion Analysis.” We’ll start by talking through what you’d like us to check.';
   }
   const url = new URL(link.href);
   url.searchParams.set('utm_source', 'yields4u');
