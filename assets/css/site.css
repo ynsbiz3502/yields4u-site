@@ -818,22 +818,17 @@ main .nested-topic > p:last-child { margin-bottom: 0; }
 .home .opinion__intro h1 { font-size: clamp(36px,5.1vw,56px); line-height: 1.1; margin: 18px 0 28px; }
 .home .opinion__intro p { max-width: 47ch; font-size: 21px; line-height: 1.48; margin: 0 auto 15px; text-wrap: balance; }
 .home .opinion__intro .lead { font-size: 23px; color: var(--ink-900); }
-.home .opinion__intro .btn { margin-top: 15px; }
-.home .opinion__intro .call-note { max-width: 60ch; font-size: 17px; color: var(--ink-600); margin: 12px auto 0; }
-.home #is-this-you .call-note { max-width: 56ch; font-size: 17px; line-height: 1.45; color: var(--ink-600); margin: 12px 0 0; }
-.home #our-advisors { margin-top: 34px; }
 .home #sample-review strong { color: var(--gold-700); }
+.home #next-step { padding: 0; background: transparent; }
+.home #next-step p { margin: 0 0 16px; }
+.home #next-step h3 { margin: 28px 0 12px; font-size: clamp(21px,2.1vw,24px); }
+.home #our-advisors .text-link { display: inline-block; margin-top: 18px; }
+.home #next-step .btn { margin-top: 4px; }
+.home .more-questions { display: inline-block; margin: 20px 0 0; }
+.home main .opinion__intro > p:last-child { margin-bottom: 0; }
 @media(max-width:640px) {
-  .home #is-this-you > .container > .btn { width: 100%; }
-  .home #is-this-you .call-note { font-size: 16px; }
+  .home #next-step .btn { width: 100%; }
 }
-.home #our-advisors h3 { margin: 26px 0 10px; }
-.home #our-advisors p { margin-bottom: 10px; }
-.home #the-plan .more-questions { display: inline-block; margin: 20px 0 0; }
-.home .next-steps { background: var(--paper-50); }
-.home .site-header .mobile-call, .home .site-header .nav__book { display: none; }
-.home .nav-toggle { margin-left: auto; }
-.home .site-header .nav.is-open .nav__book { display: block; order: initial; margin: 13px 0 0; }
 
 /* Use the compact scheduler view on wide screens too. */
 main .booking__intro { display: block; text-align: center; padding-block: 30px 10px; }
@@ -866,7 +861,6 @@ main .tool-room { max-width: 768px; }
   .home .opinion__intro h1 { font-size: clamp(32px,9.75vw,51px); text-wrap: balance; margin: 14px 0 20px; }
   .home .opinion__intro .eyebrow { font-size: 12px; }
   .home .opinion__intro .lead, .home .opinion__intro p { font-size: 20px; line-height: 1.42; }
-  .home .opinion__intro .call-note { font-size: 16px; }
   main .short-steps li { padding-left: 34px; }
   main .short-steps p { font-size: 18px; }
   main .booking__intro { padding: 22px 20px 0; }
@@ -884,7 +878,7 @@ main .creds { flex-direction: column; align-items: flex-start; }
 main .reading-topic[open] > summary { margin-bottom: 18px; }
 main .reading-topic > .grid, main .reading-topic > .home-books__grid, main .reading-topic > .news { margin-block: 18px; }
 main .reading-topic .resource-card a { align-self: flex-start; }
-.home #get-started, .home #is-this-you, .home #the-plan { text-align: left; }
+.home #get-started, .home #second-opinion, .home #the-plan { text-align: left; }
 main .faq details > .measure { width: 100%; }
 main .faq .plan-expand { margin-top: 12px; }
 main .faq .plan-expand summary { font-size: 18px; }
