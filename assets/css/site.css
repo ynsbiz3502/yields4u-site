@@ -822,7 +822,7 @@ main .nested-topic > p:last-child { margin-bottom: 0; }
 .home .opinion__intro .call-note { max-width: 60ch; font-size: 17px; color: var(--ink-600); margin: 12px auto 0; }
 .home #is-this-you .call-note { max-width: 56ch; font-size: 17px; line-height: 1.45; color: var(--ink-600); margin: 12px 0 0; }
 .home #our-advisors { margin-top: 34px; }
-.home #sample-review strong { color: var(--gold-700); white-space: nowrap; }
+.home #sample-review strong { color: var(--gold-700); }
 @media(max-width:640px) {
   .home #is-this-you > .container > .btn { width: 100%; }
   .home #is-this-you .call-note { font-size: 16px; }
