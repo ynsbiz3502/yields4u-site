@@ -820,7 +820,13 @@ main .nested-topic > p:last-child { margin-bottom: 0; }
 .home .opinion__intro .lead { font-size: 23px; color: var(--ink-900); }
 .home .opinion__intro .btn { margin-top: 15px; }
 .home .opinion__intro .call-note { max-width: 60ch; font-size: 17px; color: var(--ink-600); margin: 12px auto 0; }
-.home #our-advisors { margin-top: 28px; }
+.home #is-this-you .call-note { max-width: 56ch; font-size: 17px; line-height: 1.45; color: var(--ink-600); margin: 12px 0 0; }
+.home #our-advisors { margin-top: 34px; }
+.home #sample-review strong { color: var(--gold-700); white-space: nowrap; }
+@media(max-width:640px) {
+  .home #is-this-you > .container > .btn { width: 100%; }
+  .home #is-this-you .call-note { font-size: 16px; }
+}
 .home #our-advisors h3 { margin: 26px 0 10px; }
 .home #our-advisors p { margin-bottom: 10px; }
 .home #the-plan .more-questions { display: inline-block; margin: 20px 0 0; }
@@ -834,6 +840,14 @@ main .booking__intro { display: block; text-align: center; padding-block: 30px 1
 main .booking__intro p { text-wrap: balance; }
 main .booking__intro #calendar-label { font-size: 16px; color: var(--ink-600); margin-top: 12px; }
 main .calendar-shell { max-width: 640px; }
+/* Leave space below the dates for Calendly’s own consent controls, including in six-week months. */
+.booking #calendar, .booking #calendar iframe { min-height: 800px; }
+@media(max-width:560px) {
+  .booking #calendar, .booking #calendar iframe { min-height: 915px; }
+}
+@media(max-width:360px) {
+  .booking #calendar, .booking #calendar iframe { min-height: 970px; }
+}
 main .calendar-help { font-size: 16px; padding: 16px 16px 20px; }
 main .tool-nav { flex-direction: column; align-items: flex-start; gap: 0; }
 main .tool-nav a { padding-block: 6px; }
