@@ -1,4 +1,4 @@
-// Only campaign labels go to the calendar. Keep them in this tab for the visit.
+// Keep campaign labels in this tab. Only allow predefined journey and appointment topics.
 (() => {
   const query = new URLSearchParams(location.search);
   const storageKey = 'yields4u:campaign';
@@ -22,7 +22,37 @@
   window.yfyCampaign = labels;
 
   const main = document.getElementById('main');
-  const selectedExample = query.get('example');
+  const topics = {couple:'family', investor:'diy', solo:'solo'};
+  const examples = {family:'couple', diy:'investor', solo:'solo'};
+  const requested = query.get('example');
+  const isBooking = location.pathname.endsWith('/book-a-call/');
+  const topic = query.get('topic');
+  const selectedExample = main.dataset.journey ||
+    (isBooking && Object.hasOwn(examples, topic) ? examples[topic] :
+    Object.hasOwn(topics, requested) ? requested : location.hash === '#stress-test' ? 'investor' : '');
+  window.yfyExample = selectedExample;
+  const suffix = selectedExample && selectedExample !== 'couple' ? selectedExample + '/' : '';
+  // Only carry the selected example in links. A fresh visit starts with no saved preference.
+  function connectLinks() {
+    document.querySelectorAll('a[href]').forEach(link => {
+      const dest = new URL(link.href);
+      if (dest.origin !== location.origin || !/^https?:$/.test(dest.protocol)) return;
+      const path = dest.pathname;
+      if (link.hasAttribute('data-sheet') || link.hasAttribute('data-compare')) {
+        dest.pathname = path.replace(/(decision-sheet|sample-review)\/(?:solo\/|investor\/)?$/, '$1/' + suffix);
+        link.href = dest.href;
+        return;
+      }
+      if (!selectedExample || dest.searchParams.has('example') || link.getAttribute('href').startsWith('#')) return;
+      if (path.endsWith('/book-a-call/')) {
+        if (!dest.searchParams.has('topic')) dest.searchParams.set('topic', topics[selectedExample]);
+      } else if (!/\/(before-we-meet|the-321-retirement-plan|retirement-tools|about|frequently-asked-questions)\/$/.test(path)) return;
+      dest.searchParams.set('example',selectedExample);
+      link.href = dest.href;
+    });
+  }
+  connectLinks();
+  document.addEventListener('yfy:journey',connectLinks);
   main.querySelectorAll('.example-links a[data-example]').forEach(link => {
     if (link.dataset.example === selectedExample) {
       link.setAttribute('aria-current', 'true');
@@ -35,7 +65,7 @@
     (window.dataLayer = window.dataLayer || []).push({event, context, ...labels, ...extra});
   };
   if (video) {
-    video.addEventListener('play', () => track('walkthrough_started', 'home'), {once:true});
+    video.addEventListener('play', () => track('walkthrough_started', selectedExample || 'home'), {once:true});
     video.closest('details').addEventListener('toggle', e => {
       if (!e.target.open) video.pause();
     });
@@ -52,13 +82,15 @@
       const context = placement?.id || placement?.tagName.toLowerCase() || 'site';
       const selected = new URL(link.href).searchParams.get('topic');
       const topic = ['family', 'income', 'roth', 'management', 'diy', 'solo', 'rmd', 'social-security'].includes(selected) ? selected : 'retirement';
-      track('booking_clicked', context, {topic});
+      track('booking_clicked', context, {topic, example:selectedExample});
+    } else if (link.protocol === 'tel:' || link.hasAttribute('data-callback')) {
+      track(link.protocol === 'tel:' ? 'office_phone_click' : 'callback_draft_click', selectedExample || 'site');
     } else if (link.hasAttribute('data-resume')) {
-      track('questions_call_request_click', 'review');
+      track('questions_call_request_click', selectedExample || 'review');
     } else if (link.closest('.personal-paths')) {
       track('guide_open_click', link.pathname.split('/').filter(Boolean).pop());
-    } else if (link.pathname.endsWith('/sample-review.pdf')) {
-      track('guide_download_click', 'sample');
+    } else if (/\/(sample|decision)-[a-z]+\.pdf$/.test(link.pathname)) {
+      track('guide_download_click', selectedExample || 'sample');
     } else if (link.closest('.copy-request')) {
       const action = link.hasAttribute('download') ? 'guide_download_click' :
         link.hasAttribute('data-follow-up') ? 'follow_up_request_click' : 'copy_requested_click';

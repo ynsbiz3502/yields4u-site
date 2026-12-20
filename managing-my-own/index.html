@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/yields4u-site/assets/css/colors_and_type.css?v=ae2fcd4f">
-<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=d79c9a8b">
+<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=d1ae121a">
 </head>
 <body class="reader-guide">
 <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +37,7 @@
     </nav>
   </div>
 </header>
-<main id="main">
+<main id="main" data-journey="investor">
 <section class="hero hero--page">
   <div class="container measure">
     <div class="eyebrow">Managing your own investments</div>
@@ -58,10 +58,12 @@
     <p><a class="text-link" href="/yields4u-site/retirement-tools/#roth">Change the amount and both tax rates &rarr;</a></p>
     <h3>“I’ll sell $36,000 a year.”</h3>
     <p>Say you own 1,000 shares at $100. You’d sell 360. If the price fell to $75 first, you’d need 480. That leaves 120 fewer shares to participate in a recovery. We’d test what you could draw from cash instead and when you’d have to refill it.</p>
+    <p><a class="text-link" href="/yields4u-site/retirement-tools/#stress-test">What if the market drops before my CD comes due? Try the numbers &rarr;</a></p>
     <h3>“I own three funds.”</h3>
     <p>Suppose the same company makes up 10% of two $100,000 funds. You’ve got $20,000 in that company before we even look at the third fund. We’d check the holdings, what you paid and what a sale could cost in taxes before changing anything.</p>
     <p><strong>What if somebody else takes over?</strong> Write down which account pays next month’s bills, how to refill it and whom to call. Have them walk you through it without the spreadsheet. <a class="text-link" href="/yields4u-site/retirement-tools/#family">Try the five-minute checklist.</a></p>
-    <p>You can keep trading yourself, leave some accounts where they are or ask us to handle the investments. <a class="text-link" href="/yields4u-site/sample-review/investor/#choices">See what changes for $1 million of a $1.5 million portfolio.</a></p>
+    <p>You can keep trading yourself, leave some accounts where they are or ask us to handle the investments. <a class="text-link" href="/yields4u-site/sample-review/investor/#compare">Compare what you’d pay and what you’d still do yourself.</a></p>
+    <p><a class="text-link" href="/yields4u-site/decision-sheet/investor/">Write down the rules someone else could follow &rarr;</a></p>
   </div>
 </section>
 <section class="section" id="help">
@@ -97,7 +99,22 @@
     <p>In our <a class="text-link" href="https://reports.adviserinfo.sec.gov/reports/ADV/317662/PDF/317662.pdf#page=6" target="_blank" rel="noopener">September 25, 2026 filing, Item 5.F</a>, we reported managing 96 accounts. One person can have several accounts. That count doesn’t tell you how the investments did.</p>
     <p>We’re fiduciaries. We have to put your interests first. We don’t earn commissions. We helped launch two funds, which creates a potential conflict if we recommend them. You don’t have to own either. <a class="text-link" href="/yields4u-site/about/#our-investment-work">Check our roles and disclosures</a>.</p>
     <p><a class="text-link" href="/yields4u-site/about/#our-record">Check Leibel’s registration, verify his tax credential with the IRS and look up your advisor &rarr;</a></p>
-    <p><a class="text-link" href="/yields4u-site/about/#team">Meet Justin, Chaya and the team &rarr;</a></p>
+    <div class="faq">
+      <details id="meet-advisors"><summary>Meet Justin and Chaya in 30 seconds</summary>
+        <p>Here’s who you’ll meet on Zoom. All the words are on screen.</p>
+        <video class="review-film" controls playsinline preload="none" poster="/yields4u-site/assets/media/introductions.webp" width="1080" height="1080" aria-label="Meet the advisors who lead your first conversation" aria-describedby="advisor-intro-text">
+          <source src="/yields4u-site/assets/media/introductions.mp4" type="video/mp4">
+        </video>
+        <p id="advisor-intro-text"><a href="/yields4u-site/about/#justin-koehler">Justin Koehler</a> guides first calls, reviews and tax checkups. <a href="/yields4u-site/about/#chaya-first">Chaya First</a> leads reviews and can be your main advisor. You can bring someone you trust. No paperwork for your first call.</p>
+      </details>
+      <details><summary>What happens when my advisor is away?</summary>
+        <p>Before you hire us, ask us to put your advisor’s name, the backup contact and how to reach them on your sheet. If you’re missing a payment, call the office and tell us when you expected it. Don’t email account numbers.</p>
+        <p><a class="text-link" href="/yields4u-site/decision-sheet/" data-sheet>Print the names and numbers I’ll need &rarr;</a></p>
+      </details>
+    </div>
+    <p>When Leibel’s dad died, the family found a beneficiary form he’d signed but never sent in. That’s why we ask who’s actually on file. <a class="text-link" href="/yields4u-site/#beneficiaries">How we work with your attorney &rarr;</a></p>
+    <p><a class="text-link" href="/yields4u-site/about/#team">Meet the team &rarr;</a></p>
+    <p>Prefer the phone? <a class="text-link" href="tel:+14109144894">Call (410) 914-4894</a> or <a class="text-link" data-callback href="mailto:hello@yields4u.com?subject=Please%20call%20me&amp;body=Please%20call%20me%20at%20____.%20A%20good%20time%20and%20time%20zone%20are%20____.">ask for a call by email</a>. Just include a number and a good time to reach you.</p>
   </div>
 </section>
 <section class="section section--ink cta-band">
@@ -118,6 +135,7 @@
         <p>Fee-only financial advisors for retirement income, investments and taxes.</p>
         <p><strong>Our Mission:</strong> Helping one million people retire with financial security.</p>
         <p><a href="mailto:hello@yields4u.com">hello@yields4u.com</a></p>
+        <p><a href="tel:+14109144894">(410) 914-4894</a></p>
       </div>
       <details>
         <summary>Planning and fees</summary>
@@ -154,7 +172,7 @@
     </div>
   </div>
 </footer>
-<script src="/yields4u-site/assets/js/visits.js?v=8bee3076"></script>
+<script src="/yields4u-site/assets/js/visits.js?v=f606ae46"></script>
 <script>
   (function () {
     // Open the correct topic before positioning an incoming deep link.

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/yields4u-site/assets/css/colors_and_type.css?v=ae2fcd4f">
-<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=d79c9a8b">
+<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=d1ae121a">
 </head>
 <body class="booking">
 <a class="skip" href="#main">Skip to content</a>
@@ -44,6 +44,17 @@
   <p id="focus-line">“Are we missing anything?” is plenty to get us started. Justin or Chaya will guide the conversation. Come together or on your own.</p>
   <p id="next-call">No paperwork. You decide afterward if you’d like a free written retirement and tax review.</p>
   <p id="choose-management" hidden><a class="text-link" href="?topic=management">Looking for someone to manage your investments?</a></p>
+  <details class="call-agenda">
+    <summary>What would you like to talk about?</summary>
+    <p>Pick a starting point if you like. It goes with your appointment. No personal figures needed.</p>
+    <nav aria-label="Choose a starting point">
+      <a href="?topic=family">Planning together</a>
+      <a href="?topic=diy">I manage my investments</a>
+      <a href="?topic=solo">Planning on my own</a>
+      <a href="?topic=management">Managing my investments for me</a>
+      <a href="?topic=retirement">I’m still figuring it out</a>
+    </nav>
+  </details>
   <p id="calendar-label">Calendly calls this the “Free Retirement and Tax SWOT Analysis.” It’s the same 15-minute call.</p>
   <p id="reviewed">Already had your review? <a class="text-link" href="/yields4u-site/before-we-meet/#questions">Ask for your Questions Call.</a></p>
 </section>
@@ -54,7 +65,7 @@
     <p><a class="text-link" href="/yields4u-site/before-we-meet/">What happens when we meet &rarr;</a></p>
     <p><a id="after-booking" class="text-link" href="/yields4u-site/sample-review/">See an example of the written review</a></p>
   </div>
-  <p class="calendar-help" id="calendar-options"><a class="text-link" id="calendar-link" href="https://calendly.com/yields4u/intro-call-swot-analysis" target="_blank" rel="noopener">Open Calendly in a new tab</a> or <a class="text-link" id="call-email" href="mailto:hello@yields4u.com?subject=Intro%20Call">email us</a>.</p>
+  <p class="calendar-help" id="calendar-options"><a class="text-link" id="calendar-link" href="https://calendly.com/yields4u/intro-call-swot-analysis" target="_blank" rel="noopener">Open Calendly</a> &nbsp; · &nbsp; <a class="text-link" href="tel:+14109144894">(410) 914-4894</a> &nbsp; · &nbsp; <a class="text-link" id="call-email" data-callback href="mailto:hello@yields4u.com?subject=Intro%20Call">Email for a call</a></p>
   <div id="calendar" aria-label="Available appointments"></div>
 </div>
 </main>
@@ -67,6 +78,7 @@
         <p>Fee-only financial advisors for retirement income, investments and taxes.</p>
         <p><strong>Our Mission:</strong> Helping one million people retire with financial security.</p>
         <p><a href="mailto:hello@yields4u.com">hello@yields4u.com</a></p>
+        <p><a href="tel:+14109144894">(410) 914-4894</a></p>
       </div>
       <details>
         <summary>Planning and fees</summary>
@@ -103,7 +115,7 @@
     </div>
   </div>
 </footer>
-<script src="/yields4u-site/assets/js/visits.js?v=8bee3076"></script>
+<script src="/yields4u-site/assets/js/visits.js?v=f606ae46"></script>
 <script>
   (function () {
     // Open the correct topic before positioning an incoming deep link.
@@ -163,11 +175,13 @@
   const link = document.getElementById('calendar-link');
   const follow = document.getElementById('after-booking');
   const guides = {solo: ['solo/', 'See how we’d work out the cost of help at home'], diy: ['investor/', 'See what we’d check before selling investments']};
-  if (Object.hasOwn(guides, topic)) {
-    follow.href += guides[topic][0];
-    follow.textContent = guides[topic][1];
+  const example = window.yfyExample || '';
+  const focus = {couple:'family', investor:'diy', solo:'solo'}[example] || topic;
+  if (Object.hasOwn(guides, focus)) {
+    follow.href += guides[focus][0];
+    follow.textContent = guides[focus][1];
   }
-  if (topic === 'family') {
+  if (focus === 'family') {
     follow.href = '../planning-together/';
     follow.textContent = 'Compare notes with your partner';
   }
@@ -192,9 +206,30 @@
     document.getElementById('next-call').textContent = 'No paperwork for this call. You decide afterward if you’d like the free Roth conversion analysis.';
     document.getElementById('calendar-label').hidden = true;
   }
+  const prompts = {couple:'What would each of us still have to do?',investor:'Which accounts would I keep managing?',solo:'Who would help me if a payment was late?'};
+  const agenda = document.querySelector('.call-agenda');
+  if (topic === 'roth') agenda.hidden = true;
+  if (example && topic === 'management') {
+    document.getElementById('booking-title').innerHTML = example === 'couple' ? '“Would you manage <em>our investments?”</em>' : '“Would you manage <em>my investments?”</em>';
+    document.getElementById('focus-line').textContent = '“' + prompts[example] + '” Justin or Chaya will talk through the accounts, your choices and the fee.';
+  }
+  agenda.querySelectorAll('a').forEach(a => {
+    const dest = new URL(a.href);
+    const next = dest.searchParams.get('topic');
+    dest.searchParams.delete('example');
+    if (next === 'management' && example) dest.searchParams.set('example', example);
+    a.href = dest.href;
+    if (next === topic) a.setAttribute('aria-current','page');
+  });
+  const email = document.getElementById('call-email');
+  const request = new URL(email.href);
+  if (example) request.searchParams.set('subject',request.searchParams.get('subject') + ' – ' + prompts[example]);
+  request.searchParams.set('body','Please call me at ____. A good time and time zone are ____.');
+  email.href = request.href.replaceAll('+','%20');
   const url = new URL(link.href);
   const tags = {utm_source:'yields4u', utm_medium:'website', utm_campaign:'second_opinion',
                 utm_content:topic, ...window.yfyCampaign, utm_term:topic};
+  if (example && topic !== focus) tags.utm_term = topic + '_' + example;
   Object.entries(tags).forEach(([key, value]) => url.searchParams.set(key, value));
   link.href = url.href;
   url.searchParams.set('primary_color','8a5612');
@@ -206,7 +241,7 @@
     const events = {'calendly.event_type_viewed':'calendar_viewed', 'calendly.date_and_time_selected':'time_selected', 'calendly.event_scheduled':'intro_booked'};
     const name = event.data && event.data.event;
     if (Object.hasOwn(events, name)) {
-      (window.dataLayer = window.dataLayer || []).push({event:events[name], topic, ...tags});
+      (window.dataLayer = window.dataLayer || []).push({event:events[name], topic, example, ...tags});
       if (name === 'calendly.event_scheduled') {
         document.getElementById('calendar-options').hidden = true;
         document.getElementById('reviewed').hidden = true;
