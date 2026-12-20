@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/yields4u-site/assets/css/colors_and_type.css?v=ae2fcd4f">
-<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=5e9ee227">
+<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=1d06dcc0">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,11 +59,11 @@
     <div class="team__group">
       <div class="eyebrow">Your advisors</div>
       <div class="team">
-        <div class="person">
+        <div class="person" id="justin-koehler">
           <img src="/yields4u-site/assets/img/team-justin-koehler.webp" alt="Justin Koehler" width="480" height="480" loading="lazy">
           <div class="person__body"><h3>Justin Koehler</h3><p class="person__role">Financial Advisor</p><p>Justin guides you through the first call, your retirement review and tax checkups. He’s based in Omaha, Nebraska.</p></div>
         </div>
-        <div class="person">
+        <div class="person" id="chaya-first">
           <img src="/yields4u-site/assets/img/team-chaya-first.webp" alt="Chaya First" width="480" height="480" loading="lazy">
           <div class="person__body"><h3>Chaya First</h3><p class="person__role">Financial Advisor</p><p>Chaya handles Intro Calls and retirement reviews. She can be your main advisor. She’s working toward her Enrolled Agent credential. And yes, she’s Leibel’s sister.</p></div>
         </div>
@@ -71,6 +71,7 @@
     </div>
 
 
+    <p><a class="text-link" href="/yields4u-site/#walkthrough">See how we’d work through one family’s decision &rarr;</a></p>
     <div class="team__group">
       <div class="eyebrow">Senior team</div>
       <div class="team">
@@ -125,7 +126,7 @@
     <span class="gold-rule"></span>
     <div class="founder-note">
       <img src="/yields4u-site/assets/img/leibel-headshot-current.webp" alt="Leibel Sternbach, founder of Yields For You" width="1254" height="1254" loading="lazy">
-      <p class="lead">A million is an odd goal for a firm that takes on a handful of new families a year. How on earth do I expect to do that?</p>
+      <p class="lead">Am I going to sit down with a million people? How on earth would I do that?</p>
     </div>
     <p>Well, you can read a book I wrote, listen to Freddie and me on the podcast or take one of our classes. And if something you learned helps you make a better decision about your retirement, I’ll count that. Even if we never meet.</p>
     <p>Why financial security? I’ve skipped meals. I’ve worried about paying the rent. I’ve gone without medicine because I couldn’t afford it. I know what it feels like to have too little money. And I’ve seen, in my own family, what can happen when you have plenty.</p>
@@ -262,6 +263,7 @@
     </div>
   </div>
 </footer>
+<script src="/yields4u-site/assets/js/visits.js?v=b43dcbb4"></script>
 <script>
   (function () {
     // Open the correct topic before positioning an incoming deep link.
@@ -272,6 +274,10 @@
     }
     revealTarget();
     window.addEventListener('hashchange', revealTarget);
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest('a[href^="#"]');
+      if (link && link.hash && link.hash === location.hash) revealTarget();
+    });
     var button = document.querySelector('.nav-toggle');
     var nav = document.getElementById('site-nav');
     if (!button || !nav) return;

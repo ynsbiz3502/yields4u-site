@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/yields4u-site/assets/css/colors_and_type.css?v=ae2fcd4f">
-<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=5e9ee227">
+<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=1d06dcc0">
 </head>
 <body class="booking">
 <a class="skip" href="#main">Skip to content</a>
@@ -42,7 +42,8 @@
   <div class="eyebrow">Free 15-minute Zoom call</div>
   <h1 id="booking-title">Your Retirement <em>Second Opinion</em></h1>
   <p id="focus-line">“Are we missing anything?” is plenty to get us started. Justin or Chaya will guide the conversation. Come together or on your own.</p>
-  <p id="calendar-label">No paperwork. After the call, you decide if you’d like a free written retirement and tax review.</p>
+  <p id="next-call">No paperwork. You decide afterward if you’d like a free written retirement and tax review.</p>
+  <p id="calendar-label">Calendly calls this the “Free Retirement and Tax SWOT Analysis.” It’s the same 15-minute call.</p>
 </section>
 <div class="calendar-shell">
   <div id="calendar" aria-label="Available appointments"></div>
@@ -94,6 +95,7 @@
     </div>
   </div>
 </footer>
+<script src="/yields4u-site/assets/js/visits.js?v=b43dcbb4"></script>
 <script>
   (function () {
     // Open the correct topic before positioning an incoming deep link.
@@ -104,6 +106,10 @@
     }
     revealTarget();
     window.addEventListener('hashchange', revealTarget);
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest('a[href^="#"]');
+      if (link && link.hash && link.hash === location.hash) revealTarget();
+    });
     var button = document.querySelector('.nav-toggle');
     var nav = document.getElementById('site-nav');
     if (!button || !nav) return;
@@ -145,13 +151,14 @@
   if (topic !== 'retirement') document.getElementById('focus-line').textContent = topics[topic];
   if (topic === 'roth') {
     link.href = 'https://calendly.com/d/cp3g-vqy-rt6/free-roth-conversion-analysis';
-    document.getElementById('calendar-label').textContent = 'No paperwork for the first call. You can decide afterward if you’d like the free Roth conversion analysis.';
+    document.getElementById('booking-title').innerHTML = 'Your Roth <em>Conversion Analysis</em>';
+    document.getElementById('next-call').textContent = 'No paperwork for this call. You decide afterward if you’d like the free Roth conversion analysis.';
+    document.getElementById('calendar-label').hidden = true;
   }
   const url = new URL(link.href);
-  url.searchParams.set('utm_source', 'yields4u');
-  url.searchParams.set('utm_medium', 'website');
-  url.searchParams.set('utm_campaign', 'second_opinion');
-  url.searchParams.set('utm_content', topic);
+  const tags = {utm_source:'yields4u', utm_medium:'website', utm_campaign:'second_opinion',
+                utm_content:topic, ...window.yfyCampaign};
+  Object.entries(tags).forEach(([key, value]) => url.searchParams.set(key, value));
   link.href = url.href;
   url.searchParams.set('primary_color','8a5612');
   url.searchParams.set('hide_event_type_details','1');
@@ -161,11 +168,9 @@
     if (!frame || event.origin !== 'https://calendly.com' || event.source !== frame.contentWindow) return;
     const events = {'calendly.event_type_viewed':'calendar_viewed', 'calendly.date_and_time_selected':'time_selected', 'calendly.event_scheduled':'intro_booked'};
     const name = event.data && event.data.event;
-    // The shared event name appears again on Calendly’s final contact form.
-    if (topic !== 'roth' && name === 'calendly.date_and_time_selected') {
-      document.getElementById('calendar-label').textContent = 'Calendly calls this the “Free Retirement and Tax SWOT Analysis.” It’s the same 15-minute conversation.';
+    if (Object.hasOwn(events, name)) {
+      (window.dataLayer = window.dataLayer || []).push({event:events[name], topic, ...tags});
     }
-    if (Object.hasOwn(events, name)) (window.dataLayer = window.dataLayer || []).push({event:events[name], topic:topic});
   });
   const script = document.createElement('script');
   script.src = 'https://assets.calendly.com/assets/external/widget.js';

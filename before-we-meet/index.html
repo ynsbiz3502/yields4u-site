@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/yields4u-site/assets/css/colors_and_type.css?v=ae2fcd4f">
-<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=5e9ee227">
+<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=1d06dcc0">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -161,6 +161,7 @@
     </div>
   </div>
 </footer>
+<script src="/yields4u-site/assets/js/visits.js?v=b43dcbb4"></script>
 <script>
   (function () {
     // Open the correct topic before positioning an incoming deep link.
@@ -171,6 +172,10 @@
     }
     revealTarget();
     window.addEventListener('hashchange', revealTarget);
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest('a[href^="#"]');
+      if (link && link.hash && link.hash === location.hash) revealTarget();
+    });
     var button = document.querySelector('.nav-toggle');
     var nav = document.getElementById('site-nav');
     if (!button || !nav) return;

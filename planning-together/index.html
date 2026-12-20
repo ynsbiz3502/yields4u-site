@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/yields4u-site/assets/css/colors_and_type.css?v=ae2fcd4f">
-<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=5e9ee227">
+<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=1d06dcc0">
 </head>
 <body class="planning-guide">
 <a class="skip" href="#main">Skip to content</a>
@@ -45,7 +45,7 @@
     <span class="gold-rule"></span>
     <p class="lead">Each of you gets a copy. Answer for yourself as if you were the one left to handle the money. Then compare notes.</p>
     <div class="btn-row print-hide"><button class="btn btn--outline" type="button" data-print-guide>Print this guide</button><a class="text-link" href="/yields4u-site/before-we-meet/">What happens in our meetings</a></div>
-    <p class="caption print-hide" style="margin-top:16px">Print a copy, jot down your questions and bring the ones you’d like us to go over.</p>
+    <p class="copy-request print-hide"><a class="text-link" href="mailto:hello@yields4u.com?subject=Please%20send%20me%20a%20blank%20partner%20guide">Ask us to email you a blank partner guide &rarr;</a></p>
   </div>
 </section>
 <section class="section">
@@ -86,14 +86,15 @@
     <div class="worksheet-lines worksheet-lines--large" aria-hidden="true"></div>
     <p>If your answers are miles apart, bring both sets. That’s a good place for us to start.</p>
     <p class="print-hide"><a class="text-link" href="/yields4u-site/the-321-retirement-plan/#see-the-work">See how we work through an example &rarr;</a></p>
-    <p class="print-hide"><a class="text-link" href="/yields4u-site/questions-call/#next-conversation">Already had your review? Here’s what comes next &rarr;</a></p>
+    <p id="next-conversation"><strong>Already had your review?</strong> Reply to your advisor’s email or use the link they sent you for your <a href="/yields4u-site/before-we-meet/#questions">Questions Call</a>. You don’t need another Intro Call.</p>
+    <p class="print-return">Yields For You &middot; <a href="mailto:hello@yields4u.com">hello@yields4u.com</a><br>Free 15-minute call &middot; <a href="https://ynsbiz3502.github.io/yields4u-site/book-a-call/?topic=family&amp;utm_source=print&amp;utm_medium=worksheet">ynsbiz3502.github.io/yields4u-site/book-a-call/</a></p>
   </div>
 </section>
 <section class="section section--ink cta-band print-hide">
   <div class="container">
     <h2>What came up <em>when you compared notes?</em></h2>
     <p class="lead">Tell us what you’d like a hand with. We’ll explain where we’d start.</p>
-    <div class="btn-row"><a class="btn btn--gold" href="/yields4u-site/book-a-call/">Get my free second opinion</a></div>
+    <div class="btn-row"><a class="btn btn--gold" href="/yields4u-site/book-a-call/?topic=family">Get my free second opinion</a></div>
     <p class="cta-band__fine">Fifteen minutes on Zoom. No paperwork. No obligation.</p>
   </div>
 </section>
@@ -143,6 +144,7 @@
     </div>
   </div>
 </footer>
+<script src="/yields4u-site/assets/js/visits.js?v=b43dcbb4"></script>
 <script>
   (function () {
     // Open the correct topic before positioning an incoming deep link.
@@ -153,6 +155,10 @@
     }
     revealTarget();
     window.addEventListener('hashchange', revealTarget);
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest('a[href^="#"]');
+      if (link && link.hash && link.hash === location.hash) revealTarget();
+    });
     var button = document.querySelector('.nav-toggle');
     var nav = document.getElementById('site-nav');
     if (!button || !nav) return;

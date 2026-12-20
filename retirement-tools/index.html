@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/yields4u-site/assets/css/colors_and_type.css?v=ae2fcd4f">
-<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=5e9ee227">
+<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=1d06dcc0">
 </head>
 <body class="tools">
 <a class="skip" href="#main">Skip to content</a>
@@ -53,7 +53,7 @@
     <p>Would you come out ahead by paying tax now to move money from a traditional IRA to a Roth IRA? That move is called a Roth conversion. Try the sample figures. Then change the amount and tax rates and compare the results.</p>
     <a class="text-link external-tool" target="_blank" rel="noopener" href="https://api1.myinvestmentoffice.com/rest/v2/Yields4u/RothCalculator/index.beta">Open the calculator in a new tab &rarr;</a>
     <div class="tool-frame"></div>
-    <div class="tool-end"><h3>Does the answer surprise you?</h3><p>Let’s compare what you might pay if you convert with what you or your family might pay if you leave the IRA alone.</p><a href="/yields4u-site/book-a-call/?topic=roth" class="btn btn--gold">Get my free second opinion</a></div>
+    <div class="tool-end"><h3>Which account would pay the tax?</h3><p>Are you counting on that same money for next year’s bills? Let’s talk it through before you move the money.</p><a href="/yields4u-site/book-a-call/?topic=roth" class="btn btn--gold">Talk through my Roth decision</a><p class="tool-reading"><a class="text-link" href="/yields4u-site/resources/#roth-reading">Read the three Roth questions &rarr;</a></p></div>
   </section>
   <section class="tool" id="income" aria-labelledby="income-heading">
     <h2 id="income-heading">Your retirement paycheck</h2>
@@ -74,6 +74,8 @@
     </div>
     <p>Your figures stay in this browser tab. We don’t receive or save them.</p>
     <div class="tool-buttons" hidden><button class="btn btn--outline print-tool" type="button">Print worksheet</button><button type="button" class="reset-tool">Clear amounts</button></div>
+    <p class="copy-request print-hide"><a class="text-link" href="mailto:hello@yields4u.com?subject=Please%20send%20me%20a%20blank%20paycheck%20worksheet">Ask us to email you a blank paycheck worksheet &rarr;</a></p>
+    <p class="print-return">Yields For You &middot; <a href="mailto:hello@yields4u.com">hello@yields4u.com</a><br>Free 15-minute call &middot; <a href="https://ynsbiz3502.github.io/yields4u-site/book-a-call/?topic=income&amp;utm_source=print&amp;utm_medium=worksheet">ynsbiz3502.github.io/yields4u-site/book-a-call/</a></p>
     <div class="tool-end"><h3>Where would you take the money from?</h3><p>Savings? Your IRA? A little of each? Let’s talk through what each choice would mean for you.</p><a href="/yields4u-site/book-a-call/?topic=income" class="btn btn--gold">Get my free second opinion</a></div>
   </section>
   <section class="tool" id="family" aria-labelledby="family-heading">
@@ -89,6 +91,8 @@
     </div>
     <p id="progress" aria-live="polite"></p>
     <div class="tool-buttons" hidden><button type="button" class="btn btn--outline print-tool">Print checklist</button><button type="button" class="reset-tool">Clear checks</button></div>
+    <p class="copy-request print-hide"><a class="text-link" href="mailto:hello@yields4u.com?subject=Please%20send%20me%20a%20blank%20family%20checklist">Ask us to email you a blank family checklist &rarr;</a></p>
+    <p class="print-return">Yields For You &middot; <a href="mailto:hello@yields4u.com">hello@yields4u.com</a><br>Free 15-minute call &middot; <a href="https://ynsbiz3502.github.io/yields4u-site/book-a-call/?topic=family&amp;utm_source=print&amp;utm_medium=worksheet">ynsbiz3502.github.io/yields4u-site/book-a-call/</a></p>
     <div class="tool-end"><h3>Where did one of you say “I don’t know”?</h3><p>Bring that question to your free 15-minute call. We’ll start there.</p><a href="/yields4u-site/book-a-call/?topic=family" class="btn btn--gold">Get my free second opinion</a></div>
   </section>
   <section class="tool" id="rmd" aria-labelledby="rmd-heading">
@@ -153,6 +157,7 @@
     </div>
   </div>
 </footer>
+<script src="/yields4u-site/assets/js/visits.js?v=b43dcbb4"></script>
 <script>
   (function () {
     // Open the correct topic before positioning an incoming deep link.
@@ -163,6 +168,10 @@
     }
     revealTarget();
     window.addEventListener('hashchange', revealTarget);
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest('a[href^="#"]');
+      if (link && link.hash && link.hash === location.hash) revealTarget();
+    });
     var button = document.querySelector('.nav-toggle');
     var nav = document.getElementById('site-nav');
     if (!button || !nav) return;
