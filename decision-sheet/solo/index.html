@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My emergency contact sheet | Yields For You</title>
+<title>My private financial worksheet | Yields For You</title>
 <meta name="description" content="Keep this sheet somewhere safe. Ask your bank and attorney who can act for you. Being on this list gives someone no authority over your money.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://yields4u.com/decision-sheet/solo/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yields For You">
-<meta property="og:title" content="My emergency contact sheet | Yields For You">
+<meta property="og:title" content="My private financial worksheet | Yields For You">
 <meta property="og:description" content="Keep this sheet somewhere safe. Ask your bank and attorney who can act for you. Being on this list gives someone no authority over your money.">
 <meta property="og:url" content="https://yields4u.com/decision-sheet/solo/">
 <meta property="og:image" content="https://yields4u.com/assets/img/leibel-headshot-featured.webp">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/yields4u-site/assets/css/colors_and_type.css?v=ae2fcd4f">
-<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=3c59c54e">
+<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=7bdd65ca">
 </head>
 <body class="decision-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -40,10 +40,11 @@
 <main id="main" data-journey="solo">
 <section class="hero hero--page">
   <div class="container measure">
-    <div class="eyebrow">Yields For You &nbsp; / &nbsp; My emergency contact sheet</div>
+    <div class="eyebrow">Yields For You &nbsp; / &nbsp; My private financial worksheet</div>
     <h1>“Who can I <em>call for help?”</em></h1>
     <p class="lead">Keep this sheet somewhere safe. Ask your bank and attorney who can act for you. Being on this list gives someone no authority over your money.</p>
-    <p>Leave passwords, account numbers and private documents off this page.</p>
+    <p>Keep this copy private. Leave off passwords and account numbers.</p>
+    <p class="print-hide"><a class="text-link" target="_blank" rel="noopener" href="/yields4u-site/phone-list/">Open a separate phone list to share &rarr;</a> It starts blank in a new tab.</p>
     <p class="print-hide"><a class="text-link" href="/yields4u-site/after-your-review/solo/">See a completed example &rarr;</a></p>
     <p hidden class="print-hide" id="write-note">Type on the lines below. Your answers stay on this page. Print or save a PDF before leaving.</p>
     <div class="btn-row print-hide"><a class="btn btn--gold" href="/yields4u-site/assets/guides/decision-solo.pdf" download>Download a blank copy</a><a class="text-link" href="/yields4u-site/sample-review/solo/#compare">Compare advisors &rarr;</a></div>
@@ -59,6 +60,8 @@
     <h2>Who’s taking care <em>of what?</em></h2>
     <p id="paper-choice">Circle the choice that fits today. Keep things as they are &nbsp; / &nbsp; Get help with planning &nbsp; / &nbsp; Hand over some of the investing &nbsp; / &nbsp; Decide later</p>
     <div class="answer-lines">
+      <p>What will the advisor check and when? <span></span></p>
+      <p>How will I know it’s been done? <span></span></p>
       <p>What stays where it is <span></span></p>
       <p>What we’d move and who approves it <span></span></p>
       <p>Current cost per year <span></span> Proposed total <span></span></p>
@@ -134,7 +137,7 @@
     </div>
   </div>
 </footer>
-<script src="/yields4u-site/assets/js/visits.js?v=f5f449a4"></script>
+<script src="/yields4u-site/assets/js/visits.js?v=ccdec13c"></script>
 <script>
   (function () {
     // Open the correct topic before positioning an incoming deep link.
@@ -202,20 +205,23 @@
   }
   document.getElementById('write-note').hidden = false;
   const choice = document.getElementById('paper-choice');
-  const printed = choice.textContent;
   const picker = document.createElement('select');
-  const prompt = document.createElement('label');
-  prompt.className = 'sheet-choice print-hide';
-  prompt.append('Which choice fits today?', picker);
-  picker.add(new Option('Still thinking it over', ''));
-  for (const option of printed.slice(printed.indexOf('.') + 1).split('/')) {
-    picker.add(new Option(option.trim(), option.trim()));
+  let showChoice;
+  if (choice) {
+    const printed = choice.textContent;
+    const prompt = document.createElement('label');
+    prompt.className = 'sheet-choice print-hide';
+    prompt.append('Which choice fits today?', picker);
+    picker.add(new Option('Still thinking it over', ''));
+    for (const option of printed.slice(printed.indexOf('.') + 1).split('/')) {
+      picker.add(new Option(option.trim(), option.trim()));
+    }
+    showChoice = () => { choice.textContent = picker.value ? 'Today I’d choose to ' + picker.value.toLowerCase() + '.' : printed; };
+    picker.onchange = showChoice;
+    window.addEventListener('pageshow', showChoice);
+    choice.classList.add('on-paper');
+    choice.before(prompt);
   }
-  const showChoice = () => { choice.textContent = picker.value ? 'Today I’d choose to ' + picker.value.toLowerCase() + '.' : printed; };
-  picker.onchange = showChoice;
-  window.addEventListener('pageshow', showChoice);
-  choice.classList.add('on-paper');
-  choice.before(prompt);
   const actions = document.createElement('div');
   actions.className = 'print-hide sheet-actions';
   const print = document.createElement('button');
@@ -229,8 +235,10 @@
   clear.textContent = 'Clear my answers';
   clear.addEventListener('click', () => {
     if (!window.confirm('Clear your answers from this page?')) return;
-    picker.value = '';
-    showChoice();
+    if (choice) {
+      picker.value = '';
+      showChoice();
+    }
     document.querySelectorAll('.answer-lines input').forEach(input => {
       input.value = '';
       input.dispatchEvent(new Event('input'));

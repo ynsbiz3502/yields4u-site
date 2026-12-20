@@ -978,7 +978,7 @@ main .tool-picker { margin: 10px 0 20px; }
   .review-page main .print-return a { text-decoration: underline; }
 }
 .example-links { margin-block: 22px; }
-.review-page .hero p.print-hide a { white-space: nowrap; display: inline-block; margin: 0 4px 3px 0; }
+.review-page .hero p.print-hide a { white-space: normal; display: inline-block; margin: 0 4px 3px 0; }
 .review-page .hero p.print-hide { max-width: 31ch; }
 main .booking__intro #reviewed { font-size: 16px; margin-block: 8px; }
 main .booking__intro #reviewed a { display: inline-block; }
@@ -1060,7 +1060,11 @@ main #calendar-options a { white-space:nowrap; }
 }
 @media print {
   .decision-page main .answer-lines {margin:0 0 8pt;}
-  .decision-page main .answer-lines p {margin-top:10pt; break-inside:avoid;}
+  .decision-page main .answer-lines p {margin-top:7.5pt; break-inside:avoid;}
+  .phone-page main .answer-lines p {margin-top:32pt; font-size:14pt;}
+  .phone-page main .answer-lines {margin-bottom:26pt;}
+  .phone-page main .lead, .phone-page main p {font-size:15pt;}
+  .phone-page main .print-return {margin-top:24pt; font-size:16pt;}
   .decision-page .answer-lines label {display:flex; align-items:baseline; gap:6pt; flex:1;}
   .decision-page .answer-lines label span {min-height:1.12em; overflow-wrap:anywhere; font-weight:600;}
   .decision-page .double-line label:first-child {flex:1.5;}
@@ -1068,4 +1072,22 @@ main #calendar-options a { white-space:nowrap; }
   .case-page main .case-terms, .case-page main .case-note {font-size:10pt; margin:4pt 0;}
   .case-page main .case-terms {padding-top:5pt;}
   .case-page main p {font-size:12pt; line-height:1.27; margin:5pt 0;}
+}
+
+/* Cost comparison and the choices after a review. */
+.cost-actions {margin:20px 0 28px; padding-block:18px; border-block:1px solid var(--border);}
+.cost-actions p:first-child {margin-top:0;}
+.cost-actions p:last-child {margin-bottom:0;}
+#fee-tool [hidden], #fee-tool[hidden], [data-one-email][hidden] {display:none !important;}
+#fee-tool select, .review-reminder select {display:block; width:100%; margin:8px 0 16px; padding:10px; background:white; color:var(--ink-900); font:inherit; font-weight:400; border:1px solid var(--ink-500); border-radius:5px;}
+#fee-tool > div {min-width:0;}
+#fee-tool input {margin-top:6px;}
+#fee-tool .hint, #fee-numbers span {font-size:1rem;}
+#fee-tool .fee-extras {margin-top:16px;}
+#fee-tool summary {cursor:pointer; font-weight:600; color:var(--gold-700);}
+#fee-tool .worksheet-result {overflow-wrap:anywhere;}
+#fee-tool .worksheet-result p {margin-block:16px 0;}
+@media print {
+  .case-page .cost-actions {display:none !important;}
+  .fee-page #fee-reset {display:none;}
 }

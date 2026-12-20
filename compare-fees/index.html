@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare the annual cost of investment management | Yields For You</title>
+<meta name="description" content="See what it could cost to have us manage some of your investments. Compare a written offer with planning, your current advisor or doing it yourself.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://yields4u.com/compare-fees/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Yields For You">
+<meta property="og:title" content="Compare the annual cost of investment management | Yields For You">
+<meta property="og:description" content="See what it could cost to have us manage some of your investments. Compare a written offer with planning, your current advisor or doing it yourself.">
+<meta property="og:url" content="https://yields4u.com/compare-fees/">
+<meta property="og:image" content="https://yields4u.com/assets/img/leibel-headshot-featured.webp">
+<link rel="icon" type="image/png" href="/yields4u-site/assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/yields4u-site/assets/css/colors_and_type.css?v=ae2fcd4f">
+<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=7bdd65ca">
+</head>
+<body class="fee-page">
+<a class="skip" href="#main">Skip to content</a>
+<div class="draft-bar">Draft preview &middot; For review only</div>
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-header__logo" href="/yields4u-site/" aria-label="Yields For You home"><img src="/yields4u-site/assets/img/logo-full-name.png" alt="Yields For You" width="2172" height="724"></a>
+    <a class="mobile-call" href="/yields4u-site/book-a-call/" aria-label="Get my free second opinion">Second opinion</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="/yields4u-site/#get-started">Who We Help</a>
+      <a href="/yields4u-site/the-321-retirement-plan/" aria-current="page">Our Services</a>
+      <a href="/yields4u-site/about/">Our Team</a>
+      <a href="/yields4u-site/the-321-retirement-plan/#fees">Fees</a>
+      <a href="/yields4u-site/resources/">Resources</a>
+      <a class="btn btn--gold nav__book" href="/yields4u-site/book-a-call/">Get my free second opinion</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="hero hero--page">
+  <div class="container measure">
+    <div class="eyebrow">Planning and investment management</div>
+    <h1>“What am I paying <em>somebody else to do?”</em></h1>
+    <span class="gold-rule"></span>
+    <p class="lead">Say you’d like us to manage your IRA. You’re happy to leave the rest where it is. Let’s compare the cost on just that IRA.</p>
+    <p>Our first call and initial review are free. <a class="text-link" href="#terms">See our fees and how billing works &darr;</a></p>
+  </div>
+</section>
+<section class="section section--alt" id="compare">
+  <div class="container">
+    <h2>“How much <em>for a year?”</em></h2>
+    <p>Try the example or use your written quotes. Leave out accounts that stay the same either way. Your numbers stay on this page.</p>
+    <noscript>With a steady $1 million, $1,000 in fund expenses and no extras, planning at $500 a month would total $7,000 for a year. At an assumed 1% including planning, management would total $11,000. Turn on JavaScript to change these figures.</noscript>
+    <div class="worksheet" id="fee-tool" hidden>
+      <div>
+        <label>Compare our management with
+          <select id="alternative">
+            <option value="plan">Planning at $500 a month</option>
+            <option value="advisor">My current advisor</option>
+            <option value="self">Managing it myself</option>
+          </select>
+        </label>
+        <label id="current-label" hidden>My advisor’s annual fee ($)<input id="current" inputmode="decimal" type="text" value="9,000" autocomplete="off"></label>
+        <label>Amount we’d manage ($)<input id="amount" inputmode="decimal" type="text" value="1,000,000" autocomplete="off"></label>
+        <label>Annual management rate (%)<input id="rate" inputmode="decimal" type="text" value="1" autocomplete="off" aria-describedby="rate-note"></label>
+        <p class="hint" id="rate-note">For this retirement service, our annual rate is 0.5% to 1.5%. Use the effective rate on your quote. Enter 1 for 1%.</p>
+        <details class="fee-extras">
+          <summary>Change fund costs and other charges</summary>
+          <p>Start with $1,000 in fund expenses on each side. Replace those amounts if you change the balance or the investments. Include any trading, account and extra planning costs for the year. Count each cost once.</p>
+          <label>Other annual costs with the first choice ($)<input id="old-costs" type="text" value="1,000" inputmode="decimal" autocomplete="off"></label>
+          <label>Other annual costs with our management ($)<input id="new-costs" type="text" value="1,000" inputmode="decimal" autocomplete="off"></label>
+        </details>
+        <button type="button" class="clear-sheet" id="fee-reset">Reset the example</button>
+      </div>
+      <div class="worksheet-result" aria-live="polite" aria-atomic="true">
+        <div class="eyebrow">One year on the same accounts</div>
+        <output id="fee-gap" for="alternative current amount rate old-costs new-costs"></output>
+        <div id="fee-numbers">
+          <p><strong id="first-label"></strong><br><span id="first-total"></span></p>
+          <p><strong>With our investment management</strong><br><span id="second-total"></span></p>
+          <p id="kept-work"></p>
+        </div>
+      </div>
+    </div>
+    <p><a class="text-link" href="#billing">How we bill and how to stop</a> &nbsp; · &nbsp; <a class="text-link" href="#fit">Can we work together?</a></p>
+    <p>We hold the balance steady for a year. These examples assume the management fee covers the planning shown. Your written agreement sets the rate, the work and any extras. This comparison leaves out investment returns and taxes.</p>
+    <p id="task-question"><strong>What would you like us to take over?</strong> Say you’d like someone to watch the cash in your IRA and arrange the withdrawals you approve.</p>
+    <div class="btn-row">
+      <a class="btn btn--gold" href="/yields4u-site/book-a-call/?topic=management">Talk about managing my investments</a>
+      <a class="text-link" href="/yields4u-site/before-we-meet/#proposal">Had your review? Go over my proposal &rarr;</a>
+    </div>
+  </div>
+</section>
+<section class="section" id="terms">
+  <div class="container">
+    <h2>What’s <em>included?</em></h2>
+    <p><strong>Planning is $500 a month.</strong> That’s $6,000 a year. We put the plan in writing, help you carry it out and review it each year. You make the trades and arrange the payments.</p>
+    <p><strong>Investment management for the retirement service described here is 0.5% to 1.5% a year,</strong> based on the services provided and assets under management. We manage the accounts you choose, plan withdrawals and review taxes with you before year-end. Ask which planning work your fee covers.</p>
+    <p><strong>Why have I seen other rates?</strong> Our March 2026 firm brochure lists a wider typical range of 0.20% to 2.5% for retail investment management. Ask us to put your fee in dollars next to the work you want us to do.</p>
+    <div class="faq">
+      <details id="fit"><summary>Do I need $1 million? What if I live out of state?</summary>
+        <p>No. We don’t have a minimum account size. You can start with one account and keep others where they are. Tell us your state and the kind of help you want. We’ll check whether we can work with you there. No balance or account number needed.</p>
+        <p>We’re registered in New York. <a class="text-link" data-fit href="mailto:hello@yields4u.com?subject=Can%20we%20work%20together%3F&amp;body=I%20live%20in%20____.%20I%20would%20like%20to%20ask%20about%20____.%20Can%20you%20work%20with%20me%20here%3F">Ask about my state by email</a> or <a class="text-link" href="tel:+14109144894">call (410) 914-4894</a>.</p>
+      </details>
+      <details id="billing"><summary>When do I pay? Can I stop?</summary>
+        <p>For investment management we bill monthly, after the month ends, using the average daily balance. You can ask for the calculation. Fund expenses, trading costs and outside managers’ fees may be separate. A technology fee of up to $5 per account per month may apply.</p>
+        <p>To end management, give at least 30 calendar days’ written notice. Without that notice, a closing fee of up to $50 may apply to accounts over $1,000. Before closing, agree who will handle your next withdrawal. Check your own agreement for the terms that apply to you.</p>
+      </details>
+      <details id="quarter"><summary>How do I know someone’s checking?</summary>
+        <p>Our founder, Leibel Sternbach, reviews managed accounts quarterly against your investment instructions and the risk you’re comfortable taking. That review is separate from a meeting with you.</p>
+        <p>You can ask us for a written report. Compare it with your custodian’s statement and trade confirmations. Ask us about anything that doesn’t match.</p>
+      </details>
+    </div>
+    <p><a class="text-link" href="https://files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=1028047" target="_blank" rel="noopener">Read our March 26, 2026 firm brochure (PDF)</a>. See pages 9–11 for fees and minimums and page 22 for account reviews. <a class="text-link" href="https://adviserinfo.sec.gov/firm/summary/317662" target="_blank" rel="noopener">Check the latest filing</a>.</p>
+    <p><a data-after class="text-link" href="/yields4u-site/after-your-review/#cost">See a decision with the numbers filled in &rarr;</a></p>
+    <p><a class="text-link" href="/yields4u-site/the-321-retirement-plan/#year-one">What happens the first year? &rarr;</a></p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <img src="/yields4u-site/assets/img/logo-full-name.png" alt="Yields For You" width="2172" height="724">
+        <p class="footer__tagline">Low Risk. Low Volatility Retirement Solutions Designed for Your Peace of Mind.</p>
+        <p>Fee-only financial advisors for retirement income, investments and taxes.</p>
+        <p><strong>Our Mission:</strong> Helping one million people retire with financial security.</p>
+        <p><a href="mailto:hello@yields4u.com">hello@yields4u.com</a></p>
+        <p><a href="tel:+14109144894">(410) 914-4894</a></p>
+      </div>
+      <details>
+        <summary>Planning and fees</summary>
+        <ul>
+          <li><a href="/yields4u-site/the-321-retirement-plan/">The 321 Retirement Plan</a></li>
+          <li><a href="/yields4u-site/the-321-retirement-plan/#fees">Services and fees</a></li>
+          <li><a href="/yields4u-site/about/">Meet our team</a></li>
+          <li><a href="/yields4u-site/frequently-asked-questions/">Frequently asked questions</a></li>
+          <li><a href="/yields4u-site/book-a-call/">Get my free second opinion</a></li>
+        </ul>
+      </details>
+      <details>
+        <summary>Guides and resources</summary>
+        <ul>
+          <li><a href="/yields4u-site/resources/">All resources</a></li>
+          <li><a href="/yields4u-site/retirement-tools/#roth">Calculators</a></li>
+          <li><a href="/yields4u-site/before-we-meet/">What happens in our meetings</a></li>
+          <li><a href="/yields4u-site/planning-together/">A guide to talk it over together</a></li>
+          <li><a href="/yields4u-site/why-we-generally-hate-annuities/">How we think about annuities</a></li>
+          <li><a href="https://yields4u.com/login">Course log in</a></li>
+        </ul>
+      </details>
+    </div>
+    <nav class="footer__utility" aria-label="Additional links">
+      <a href="https://adviserinfo.sec.gov/firm/summary/317662" rel="noopener">Form ADV &amp; Form CRS</a>
+      <a href="https://yields4u.com/pages/privacy-policy">Privacy</a>
+      <a href="https://yields4u.com/pages/terms">Terms</a>
+    </nav>
+    <div class="footer__legal">
+      <p>Advisory services are offered through Yields For You, LLC, an investment adviser registered with the State of New York (CRD #317662). Registration does not imply a certain level of skill or training. Information on this site is educational and general in nature. It is not individualized investment, tax or legal advice and is not an offer to buy or sell any security.</p>
+      <p>All investing involves risk, including possible loss of principal. No strategy, including the 321 Retirement Plan, can guarantee a profit, protect against loss in a declining market, or ensure that retirement goals are met. Examples are hypothetical and for illustration only. Roth conversions are taxable events; whether one makes sense depends on your full situation.</p>
+      <p>Yields for You Fund Management, Inc. is the financial sponsor of the YFYA and RSMV exchange-traded funds. Leibel Sternbach is a portfolio manager of YFYA, and Ryan Borer is a portfolio manager of RSMV. This creates a potential conflict of interest when those funds are recommended; they are never a required part of any client plan. See our Form ADV Part 2A for details on fees, services and conflicts.</p>
+      <p>&copy; 2026 Yields For You, LLC. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+<script src="/yields4u-site/assets/js/visits.js?v=ccdec13c"></script>
+<script>
+  (function () {
+    // Open the correct topic before positioning an incoming deep link.
+    function revealTarget() {
+      var target = document.getElementById(location.hash.slice(1));
+      if (!target) return;
+      for (var d = target.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+    }
+    revealTarget();
+    window.addEventListener('hashchange', revealTarget);
+    document.addEventListener('click', function (event) {
+      var link = event.target.closest('a[href^="#"]');
+      if (link && link.hash && link.hash === location.hash) revealTarget();
+    });
+    var button = document.querySelector('.nav-toggle');
+    var nav = document.getElementById('site-nav');
+    if (!button || !nav) return;
+    function closeNav() {
+      nav.classList.remove('is-open');
+      button.setAttribute('aria-expanded', 'false');
+    }
+    button.addEventListener('click', function () {
+      var open = nav.classList.toggle('is-open');
+      button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', function (event) {
+      if (!nav.contains(event.target) && !button.contains(event.target)) closeNav();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+        closeNav();
+        button.focus();
+      }
+    });
+    document.addEventListener('focusin', function(event) {
+      if (!nav.contains(event.target) && event.target !== button) closeNav();
+    });
+    nav.addEventListener('click', function (event) {
+      if (event.target.closest('a')) closeNav();
+    });
+  })();
+</script>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const tool = byId('fee-tool');
+  const other = byId('alternative');
+  const example = window.yfyExample;
+  const questions = {
+    couple: 'If one of you were in the hospital, who would call the other to make sure next month’s bills were covered?',
+    investor: 'Who would catch a cash shortfall, compare the shares you could sell and check the withdrawal went through?',
+    solo: 'If you needed help at home for longer than you expected, who would make the first call and check what you had left?'
+  };
+  if (Object.hasOwn(questions,example)) {
+    byId('task-question').lastChild.textContent = ' ' + questions[example];
+  }
+  const format = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2});
+  const money = cents => format.format(cents / 100);
+  function breakdown(fee, extras) {
+    return money(fee) + ' in fees + ' + money(extras) + ' in other costs = ' + money(fee + extras);
+  }
+  function calculate() {
+    const advisor = other.value === 'advisor';
+    byId('current-label').hidden = !advisor;
+    const amounts = {};
+    let error = '';
+    for (const input of tool.querySelectorAll('input')) {
+      const id = input.id;
+      if (id === 'current' && !advisor) {
+        input.removeAttribute('aria-invalid');
+        continue;
+      }
+      const raw = input.value.trim();
+      const rate = id === 'rate';
+      const number = Number(raw.replaceAll(',',''));
+      const valid = rate
+        ? /^(?:\d+|\d*\.\d{1,4})$/.test(raw) && number > 0 && number <= 100
+        : /^(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?|\.\d{1,2})$/.test(raw)
+          && number < 1e12 && (id !== 'amount' || number > 0);
+      input.setAttribute('aria-invalid', String(!valid));
+      if (!valid && !error) {
+        error = rate ? 'Enter a rate above 0 and up to 100, like 0.75.'
+          : id === 'amount' ? 'Enter the amount we’d manage, like 250,000.'
+          : id === 'current' ? 'Enter your advisor’s annual fee in dollars, or 0.'
+          : 'Check the other costs below “Change fund costs”. Use dollars, or 0.';
+      }
+      amounts[id] = Math.round(number * (rate ? 10000 : 100));
+    }
+    byId('fee-numbers').hidden = !!error;
+    if (error) {
+      byId('fee-gap').textContent = error;
+      return;
+    }
+    const first = advisor ? amounts.current : other.value === 'plan' ? 600000 : 0;
+    // Split whole millions of cents from the remainder before multiplying to keep cents exact.
+    const second = Math.floor(amounts.amount / 1000000) * amounts.rate +
+      Math.round((amounts.amount % 1000000) * amounts.rate / 1000000);
+    const gap = second + amounts['new-costs'] - first - amounts['old-costs'];
+    byId('fee-gap').textContent = gap === 0 ? 'The same cost for the year.' :
+      'Our management would cost ' + money(Math.abs(gap)) + (gap > 0 ? ' more' : ' less') + ' for the year.';
+    byId('first-label').textContent = other.selectedOptions[0].text;
+    byId('first-total').textContent = breakdown(first, amounts['old-costs']);
+    byId('second-total').textContent = breakdown(second, amounts['new-costs']);
+    byId('kept-work').textContent = advisor
+      ? 'Ask both of us who would notice a shortfall and who would call you.'
+      : other.value === 'plan' ? 'With planning, you still place the trades. With management, we do that within your instructions.'
+      : 'On your own, you plan the withdrawals, place the trades and check that the money arrived.';
+  }
+  function reset() {
+    other.value = example === 'couple' ? 'advisor' : 'plan';
+    for (const input of tool.querySelectorAll('input')) input.value = input.defaultValue;
+    calculate();
+  }
+  tool.addEventListener('input', calculate);
+  tool.addEventListener('change', calculate);
+  window.addEventListener('pageshow', calculate);
+  byId('fee-reset').addEventListener('click', reset);
+  reset();
+  tool.hidden = false;
+})();
+</script>
+</body>
+</html>

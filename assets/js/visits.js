@@ -46,13 +46,45 @@
       if (!selectedExample || dest.searchParams.has('example') || link.getAttribute('href').startsWith('#')) return;
       if (path.endsWith('/book-a-call/')) {
         if (!dest.searchParams.has('topic')) dest.searchParams.set('topic', topics[selectedExample]);
-      } else if (!/\/(before-we-meet|the-321-retirement-plan|retirement-tools|about|frequently-asked-questions)\/$/.test(path)) return;
+      } else if (!/\/(before-we-meet|the-321-retirement-plan|retirement-tools|about|frequently-asked-questions|compare-fees)\/$/.test(path)) return;
       dest.searchParams.set('example',selectedExample);
       link.href = dest.href;
     });
   }
   connectLinks();
   document.addEventListener('yfy:journey',connectLinks);
+  // Preserve the introductory invitation on guides. Keep the header aligned with a later decision.
+  const questions = main.querySelector('details#questions');
+  const management = main.querySelector('a[href*="topic=management"]:not(.print-return a)');
+  const headers = [...document.querySelectorAll('.mobile-call, .nav__book')].map(link => ({
+    link, href:link.href, text:link.textContent, label:link.getAttribute('aria-label')
+  }));
+  function updateHeader() {
+    const comparing = management && (document.body.matches('.case-page, .fee-page') ||
+      (main.querySelector('#year-walk') && ['#fees','#fee-example','#year-one'].includes(location.hash)) ||
+      (document.body.matches('.review-page') && ['#choices','#compare'].includes(location.hash)));
+    for (const {link, href, text, label} of headers) {
+      const compact = link.classList.contains('mobile-call');
+      if (questions?.open) {
+        link.href = '#questions';
+        link.textContent = compact ? 'Your review' : 'Your Questions Call';
+        link.setAttribute('aria-label','Your Questions Call and proposal');
+      } else if (comparing) {
+        link.href = management.href;
+        link.textContent = compact ? 'Talk investments' : 'Talk about management';
+        link.setAttribute('aria-label','Talk about investment management');
+      } else {
+        link.href = href;
+        link.textContent = text;
+        if (label) link.setAttribute('aria-label',label);
+        else link.removeAttribute('aria-label');
+      }
+    }
+  }
+  questions?.addEventListener('toggle',updateHeader);
+  window.addEventListener('hashchange',updateHeader);
+  document.addEventListener('yfy:journey',updateHeader);
+  updateHeader();
   main.querySelectorAll('.example-links a[data-example]').forEach(link => {
     if (link.dataset.example === selectedExample) {
       link.setAttribute('aria-current', 'true');
@@ -96,6 +128,14 @@
       track('booking_clicked', context, {topic, example:selectedExample});
     } else if (link.protocol === 'tel:' || link.hasAttribute('data-callback')) {
       track(link.protocol === 'tel:' ? 'office_phone_click' : 'callback_draft_click', selectedExample || 'site');
+    } else if (link.hasAttribute('data-one-email')) {
+      track('single_follow_up_draft_click', selectedExample || 'review');
+    } else if (link.hasAttribute('data-fit')) {
+      track('state_question_draft_click', selectedExample || 'site');
+    } else if (link.origin === location.origin && link.pathname.endsWith('/compare-fees/')) {
+      track('compare_fees_click', selectedExample || 'site');
+    } else if (link.pathname.endsWith('/phone-list.pdf')) {
+      track('phone_list_download_click', selectedExample || 'solo');
     } else if (link.hasAttribute('data-proposal')) {
       track('proposal_draft_click', selectedExample || 'review');
     } else if (link.hasAttribute('data-resume')) {

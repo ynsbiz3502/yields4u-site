@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/yields4u-site/assets/css/colors_and_type.css?v=ae2fcd4f">
-<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=3c59c54e">
+<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=7bdd65ca">
 </head>
 <body class="decision-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -59,6 +59,8 @@
     <h2>Who’s taking care <em>of what?</em></h2>
     <p id="paper-choice">Circle the choice that fits today. Keep things as they are &nbsp; / &nbsp; Get help with planning &nbsp; / &nbsp; Hand over some of the investing &nbsp; / &nbsp; Decide later</p>
     <div class="answer-lines">
+      <p>What will the advisor check and when? <span></span></p>
+      <p>How will I know it’s been done? <span></span></p>
       <p>What stays where it is <span></span></p>
       <p>What we’d move and who approves it <span></span></p>
       <p>Current cost per year <span></span> Proposed total <span></span></p>
@@ -134,7 +136,7 @@
     </div>
   </div>
 </footer>
-<script src="/yields4u-site/assets/js/visits.js?v=f5f449a4"></script>
+<script src="/yields4u-site/assets/js/visits.js?v=ccdec13c"></script>
 <script>
   (function () {
     // Open the correct topic before positioning an incoming deep link.
@@ -202,20 +204,23 @@
   }
   document.getElementById('write-note').hidden = false;
   const choice = document.getElementById('paper-choice');
-  const printed = choice.textContent;
   const picker = document.createElement('select');
-  const prompt = document.createElement('label');
-  prompt.className = 'sheet-choice print-hide';
-  prompt.append('Which choice fits today?', picker);
-  picker.add(new Option('Still thinking it over', ''));
-  for (const option of printed.slice(printed.indexOf('.') + 1).split('/')) {
-    picker.add(new Option(option.trim(), option.trim()));
+  let showChoice;
+  if (choice) {
+    const printed = choice.textContent;
+    const prompt = document.createElement('label');
+    prompt.className = 'sheet-choice print-hide';
+    prompt.append('Which choice fits today?', picker);
+    picker.add(new Option('Still thinking it over', ''));
+    for (const option of printed.slice(printed.indexOf('.') + 1).split('/')) {
+      picker.add(new Option(option.trim(), option.trim()));
+    }
+    showChoice = () => { choice.textContent = picker.value ? 'Today I’d choose to ' + picker.value.toLowerCase() + '.' : printed; };
+    picker.onchange = showChoice;
+    window.addEventListener('pageshow', showChoice);
+    choice.classList.add('on-paper');
+    choice.before(prompt);
   }
-  const showChoice = () => { choice.textContent = picker.value ? 'Today I’d choose to ' + picker.value.toLowerCase() + '.' : printed; };
-  picker.onchange = showChoice;
-  window.addEventListener('pageshow', showChoice);
-  choice.classList.add('on-paper');
-  choice.before(prompt);
   const actions = document.createElement('div');
   actions.className = 'print-hide sheet-actions';
   const print = document.createElement('button');
@@ -229,8 +234,10 @@
   clear.textContent = 'Clear my answers';
   clear.addEventListener('click', () => {
     if (!window.confirm('Clear your answers from this page?')) return;
-    picker.value = '';
-    showChoice();
+    if (choice) {
+      picker.value = '';
+      showChoice();
+    }
     document.querySelectorAll('.answer-lines input').forEach(input => {
       input.value = '';
       input.dispatchEvent(new Event('input'));
