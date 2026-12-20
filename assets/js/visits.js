@@ -22,6 +22,14 @@
   window.yfyCampaign = labels;
 
   const main = document.getElementById('main');
+  const selectedExample = query.get('example');
+  main.querySelectorAll('.example-links a[data-example]').forEach(link => {
+    if (link.dataset.example === selectedExample) {
+      link.setAttribute('aria-current', 'true');
+      const item = link.closest('li');
+      item.parentElement.prepend(item);
+    }
+  });
   const video = main.querySelector('.review-film');
   const track = (event, context, extra = {}) => {
     (window.dataLayer = window.dataLayer || []).push({event, context, ...labels, ...extra});
@@ -43,8 +51,14 @@
       const placement = link.closest('header, footer, [id="next-step"], .opinion, section.tool, details, main');
       const context = placement?.id || placement?.tagName.toLowerCase() || 'site';
       const selected = new URL(link.href).searchParams.get('topic');
-      const topic = ['family', 'income', 'roth', 'management'].includes(selected) ? selected : 'retirement';
+      const topic = ['family', 'income', 'roth', 'management', 'diy', 'solo', 'rmd', 'social-security'].includes(selected) ? selected : 'retirement';
       track('booking_clicked', context, {topic});
+    } else if (link.hasAttribute('data-resume')) {
+      track('questions_call_request_click', 'review');
+    } else if (link.closest('.personal-paths')) {
+      track('guide_open_click', link.pathname.split('/').filter(Boolean).pop());
+    } else if (link.pathname.endsWith('/sample-review.pdf')) {
+      track('guide_download_click', 'sample');
     } else if (link.closest('.copy-request')) {
       const action = link.hasAttribute('download') ? 'guide_download_click' :
         link.hasAttribute('data-follow-up') ? 'follow_up_request_click' : 'copy_requested_click';

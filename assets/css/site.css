@@ -948,3 +948,46 @@ main .tool-picker { margin: 10px 0 20px; }
   .site-header .mobile-call { font-size: 14px; padding-inline: 7px; }
   .site-header .site-header__logo { width: calc(100vw - 218px); }
 }
+/* Keep the same reading width and type through the household guides. */
+.home main .opinion__intro .lead .text-link { font: inherit; color: inherit; text-decoration: underline; text-decoration-color: var(--gold-500, #ad7525); text-underline-offset: .18em; }
+.home main .opinion__intro .lead .text-link:hover { color: #865414; }
+.personal-paths { margin: 22px 0 0; border-top: 1px solid var(--border); }
+.personal-paths a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--border); color: var(--ink-900); font-weight: 600; text-decoration: none; }
+.personal-paths a:hover, .personal-paths a:focus { text-decoration: underline; text-underline-offset: 4px; }
+.personal-paths span { color: #865414; font-size: 22px; }
+.reader-guide main h3, .review-reminder h3 { margin-top: 1.5em; }
+.reader-guide main .management-link, .review-reminder { margin-top: 24px; }
+.reader-guide .cta-band a:not(.btn), .review-page .cta-band a:not(.btn) { color: white; text-decoration: underline; }
+.reader-guide .cta-band__fine, .review-page .cta-band p { margin-top: 16px; }
+.answer-lines p { display: flex; align-items: baseline; gap: .5em; margin-block: 1.4em; }
+.answer-lines span { flex: 1; border-bottom: 1px solid currentColor; }
+.review-reminder label, .review-reminder input { display: block; }
+.review-reminder input { margin: 12px 0; padding: 9px; max-width: 100%; font: inherit; background: white; color: inherit; border: 1px solid var(--ink-700); border-radius: 5px; }
+#booked { background: var(--paper-100); padding: 24px; margin-block: 16px; }
+#booked[hidden], #save-reminder[hidden] { display: none; }
+#booked p { margin: 12px 0; }
+@media print {
+  .review-page .site-header, .review-page .site-footer, .review-page .draft-bar, .review-page .print-hide, .review-page .skip { display: none !important; }
+  .review-page main, .review-page main section, .review-page main .container { display: block; background: white; color: #18293b; min-height: 0; padding: 0; margin: 0; width: 100%; max-width: none; text-align: left; }
+  .review-page main h1 { font-size: 23pt; line-height: 1.08; margin: 3pt 0; }
+  .review-page main h2 { font-size: 16pt; line-height: 1.15; margin: 9pt 0 3pt; }
+  .review-page main .eyebrow { font-size: 9pt; margin: 0; }
+  .review-page main p, .review-page main .lead { font-size: 11.8pt; line-height: 1.31; margin: 5pt 0; max-width: none; }
+  .review-page main .answer-lines p { margin-top: 12pt; }
+  .review-page main .print-return { margin-top: 9pt; font-size: 10pt; text-align: center; }
+  .review-page main .print-return a { text-decoration: underline; }
+}
+.example-links { margin-block: 22px; }
+.review-page .hero p.print-hide a { white-space: nowrap; display: inline-block; margin: 0 4px 3px 0; }
+.review-page .hero p.print-hide { max-width: 31ch; }
+main .booking__intro #reviewed { font-size: 16px; margin-block: 8px; }
+main .booking__intro #reviewed a { display: inline-block; }
+main #calendar-options { padding-block: 0 13px; }
+main #calendar-options[hidden], .booking #reviewed[hidden] { display: none; }
+.example-links a[aria-current] { color: var(--ink-900); font-weight: 700; }
+.example-links a[aria-current]::before { content: "→ "; }
+.review-page main .sample-cost { padding-top: 1em; border-top: 1px solid var(--border); }
+@media print {
+  .review-page main .sample-cost { padding-top: 5pt; }
+  .review-page main p, .review-page main .lead { font-size: 11.5pt; }
+}

@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/yields4u-site/assets/css/colors_and_type.css?v=ae2fcd4f">
-<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=472c9271">
+<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=d79c9a8b">
 </head>
 <body class="tools">
 <a class="skip" href="#main">Skip to content</a>
@@ -28,7 +28,7 @@
     <a class="mobile-call" href="/yields4u-site/book-a-call/" aria-label="Get my free second opinion">Second opinion</a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
-      <a href="/yields4u-site/#is-this-you">Who We Help</a>
+      <a href="/yields4u-site/#get-started">Who We Help</a>
       <a href="/yields4u-site/the-321-retirement-plan/">Our Services</a>
       <a href="/yields4u-site/about/">Our Team</a>
       <a href="/yields4u-site/the-321-retirement-plan/#fees">Fees</a>
@@ -50,10 +50,29 @@
   </div>
   <section class="tool" id="roth" aria-labelledby="roth-heading">
     <h2 id="roth-heading">Roth conversion calculator</h2>
-    <p>Would you come out ahead by paying tax now to move money from a traditional IRA to a Roth IRA? That move is called a Roth conversion. Try the sample figures. Then change the amount and tax rates and compare the results.</p>
-    <a class="text-link external-tool" target="_blank" rel="noopener" href="https://api1.myinvestmentoffice.com/rest/v2/Yields4u/RothCalculator/index.beta">Open the calculator in a new tab &rarr;</a>
-    <div class="tool-frame"></div>
-    <div class="tool-end"><h3>Which account would pay the tax?</h3><p>Are you counting on that same money for next year’s bills? Let’s talk it through before you move the money.</p><a href="/yields4u-site/book-a-call/?topic=roth" class="btn btn--gold">Talk through my Roth decision</a><p class="tool-reading"><a class="text-link" href="/yields4u-site/resources/#roth-reading">Read the three Roth questions &rarr;</a></p></div>
+    <p>Suppose you move money from a traditional IRA to a Roth IRA. What would the federal income tax be on that same taxable amount now or later? Try changing the example.</p>
+    <div class="worksheet decision">
+      <div>
+        <label>Taxable amount ($)<input id="roth-0" type="text" inputmode="decimal" autocomplete="off" value="40000"></label>
+        <label>Tax rate now (%)<input id="roth-1" type="text" inputmode="decimal" autocomplete="off" value="24"></label>
+        <label>Tax rate later (%)<input id="roth-2" type="text" inputmode="decimal" autocomplete="off" value="12"></label>
+      </div>
+      <div class="worksheet-result" aria-live="polite" aria-atomic="true">
+        <div class="eyebrow">With those numbers</div>
+        <output for="roth-0 roth-1 roth-2"></output>
+        <p class="working"></p>
+      </div>
+    </div>
+    <p>Your figures stay in this tab. We don’t receive or save them.</p>
+    <div class="tool-buttons" hidden><button type="button" class="btn btn--outline print-tool">Print my example</button><button class="reset-tool restore" type="button">Restore example</button></div>
+    <p>We multiply the same amount by each rate. This assumes one rate on every dollar and leaves out growth, tax brackets, state taxes, Medicare premiums and the cost of paying tax early. It can’t tell you whether to convert. <a class="text-link" href="https://www.irs.gov/publications/p590a" target="_blank" rel="noopener">IRS rules on conversions</a>.</p>
+    <div class="tool-end">
+      <h3>Which account would pay the tax?</h3>
+      <p>Would that leave enough for next year’s bills? We’d check both, then revisit the decision with you before year-end.</p>
+      <a href="/yields4u-site/book-a-call/?topic=roth" class="btn btn--gold">Talk through my Roth decision</a>
+      <p class="tool-reading"><a class="text-link" href="/yields4u-site/sample-review/">See the written review and what we’d handle &rarr;</a></p>
+      <p class="tool-reading"><a class="text-link" href="/yields4u-site/resources/#roth-reading">Read the three Roth questions &rarr;</a></p>
+    </div>
   </section>
   <section class="tool" id="income" aria-labelledby="income-heading">
     <h2 id="income-heading">Your retirement paycheck</h2>
@@ -127,19 +146,56 @@
   </section>
   <section class="tool" id="rmd" aria-labelledby="rmd-heading">
     <h2 id="rmd-heading">Required withdrawal calculator</h2>
-    <p>How much might you have to take out of your retirement accounts each year, whether you need it or not? Replace the sample numbers to estimate your required minimum distributions (RMDs).</p>
-    <a class="text-link external-tool" target="_blank" rel="noopener" href="https://api1.myinvestmentoffice.com/rest/v2/Yields4u/RMDCalculator/index.beta">Open the calculator in a new tab &rarr;</a>
-    <div class="tool-frame"></div>
-    <div class="tool-end"><h3>How much of that withdrawal would you keep after taxes?</h3><a href="/yields4u-site/book-a-call/?topic=income" class="btn btn--gold">Get my free second opinion</a></div>
+    <p>Already required to take money out of your own traditional IRA this year? Estimate one year’s required minimum distribution (RMD) for one account. Use the example or change the figures.</p>
+    <div class="worksheet decision">
+      <div>
+        <label>Last December 31 balance ($)<input id="rmd-0" type="text" inputmode="decimal" autocomplete="off" value="530000"></label>
+        <label>Age at the end of this year (73–130)<input id="rmd-1" type="text" inputmode="numeric" autocomplete="off" value="73"></label>
+        <label>Already taken toward this RMD ($)<input id="rmd-2" type="text" inputmode="decimal" autocomplete="off" value="5000"></label>
+      </div>
+      <div class="worksheet-result" aria-live="polite" aria-atomic="true">
+        <div class="eyebrow">With those numbers</div>
+        <output for="rmd-0 rmd-1 rmd-2"></output>
+        <p class="working"></p>
+      </div>
+    </div>
+    <p>Your figures stay in this tab. We don’t receive or save them.</p>
+    <div class="tool-buttons" hidden><button type="button" class="btn btn--outline print-tool">Print my example</button><button class="reset-tool restore" type="button">Restore example</button></div>
+    <p>We divide the previous year-end balance by the factor for your age. Use only if IRS Table III applies. Exclude inherited accounts and situations where your spouse is your sole beneficiary and more than ten years younger. Check first-year timing, other IRAs and balance adjustments with your advisor. <a class="text-link" href="https://www.irs.gov/publications/p590b" target="_blank" rel="noopener">IRS Publication 590-B, Appendix B, Table III</a>.</p>
+    <div class="tool-end">
+      <h3>How much would you keep after taxes?</h3>
+      <p>We’d check what you’ve already taken, where the balance could come from and what you need for bills. If we manage the account, we plan the withdrawals with you each year.</p>
+      <a href="/yields4u-site/book-a-call/?topic=rmd" class="btn btn--gold">Talk about my withdrawal</a>
+      <p class="tool-reading"><a class="text-link" href="/yields4u-site/sample-review/">See the written review and what we’d handle &rarr;</a></p>
+    </div>
   </section>
   <section class="tool" id="social-security" aria-labelledby="ss-heading">
     <h2 id="ss-heading">Social Security calculator</h2>
-    <p>Still deciding when to start collecting? Replace the sample figures with yours. Try two different starting ages and compare the estimated monthly checks.</p>
-    <a class="text-link external-tool" target="_blank" rel="noopener" href="https://api1.myinvestmentoffice.com/rest/v2/Yields4u/SocialSecurity/index.beta">Open the calculator in a new tab &rarr;</a>
-    <div class="tool-frame"></div>
-    <div class="tool-end"><h3>What pays the bills while you wait?</h3><a href="/yields4u-site/book-a-call/?topic=income" class="btn btn--gold">Get my free second opinion</a></div>
+    <p>What would waiting mean for your monthly checks? Use two benefit estimates from Social Security in today’s dollars. The figures below are just an example.</p>
+    <div class="worksheet decision">
+      <div>
+        <label>Earlier starting age (62–69)<input id="social-security-0" type="text" inputmode="numeric" autocomplete="off" value="62"></label>
+        <label>Earlier monthly check ($)<input id="social-security-1" type="text" inputmode="decimal" autocomplete="off" value="1750"></label>
+        <label>Later starting age (63–70)<input id="social-security-2" type="text" inputmode="numeric" autocomplete="off" value="67"></label>
+        <label>Later monthly check ($)<input id="social-security-3" type="text" inputmode="decimal" autocomplete="off" value="2500"></label>
+      </div>
+      <div class="worksheet-result" aria-live="polite" aria-atomic="true">
+        <div class="eyebrow">With those numbers</div>
+        <output for="social-security-0 social-security-1 social-security-2 social-security-3"></output>
+        <p class="working"></p>
+      </div>
+    </div>
+    <p>Your figures stay in this tab. We don’t receive or save them.</p>
+    <div class="tool-buttons" hidden><button type="button" class="btn btn--outline print-tool">Print my example</button><button class="reset-tool restore" type="button">Restore example</button></div>
+    <p>We compare cumulative checks at whole starting ages using fixed monthly amounts. We leave out inflation, investment returns, earnings limits, taxes and family benefits. The point where the totals meet doesn’t decide when you should claim. <a class="text-link" href="https://www.ssa.gov/benefits/calculators/" target="_blank" rel="noopener">Find your Social Security estimates</a>.</p>
+    <div class="tool-end">
+      <h3>What pays the bills while you wait?</h3>
+      <p>We’d compare which investments you’d use for those months, the taxes involved and what would be left. If we manage them, we adjust the withdrawals when the checks start.</p>
+      <a href="/yields4u-site/book-a-call/?topic=social-security" class="btn btn--gold">Talk about Social Security</a>
+      <p class="tool-reading"><a class="text-link" href="/yields4u-site/sample-review/">See the written review and what we’d handle &rarr;</a></p>
+    </div>
   </section>
-  <noscript>Open each calculator using its link above. To calculate your monthly gap on paper, subtract your monthly income from your spending.</noscript>
+  <noscript>Turn on JavaScript to run the calculators. To calculate your monthly gap on paper, subtract your monthly income from your spending.</noscript>
 </div>
 </main>
 <footer class="site-footer">
@@ -187,7 +243,7 @@
     </div>
   </div>
 </footer>
-<script src="/yields4u-site/assets/js/visits.js?v=4be3b867"></script>
+<script src="/yields4u-site/assets/js/visits.js?v=8bee3076"></script>
 <script>
   (function () {
     // Open the correct topic before positioning an incoming deep link.
@@ -244,18 +300,11 @@
       if (a.hash === '#' + panel.id) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
-    const box = panel.querySelector('.tool-frame');
-    if (box && !box.firstChild) {
-      const frame = document.createElement('iframe');
-      frame.title = panel.querySelector('h2').textContent;
-      frame.src = panel.querySelector('.external-tool').href;
-      box.appendChild(frame);
-    }
   }
   selectTool();
   window.addEventListener('hashchange', selectTool);
   const money = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',maximumFractionDigits:2,minimumFractionDigits:0});
-  const amounts = [...document.querySelectorAll('.worksheet input')];
+  const amounts = [...document.querySelectorAll('#income .worksheet input')];
   function calculate() {
     const values = amounts.map(input => {
       const raw = input.value.trim().replace(/^\$\s*/, '');
@@ -280,12 +329,69 @@
   amounts.forEach(input => input.addEventListener('input', calculate));
   checks.forEach(input => input.addEventListener('change', progress));
   document.querySelectorAll('.print-tool').forEach(btn => btn.onclick = () => window.print());
-  document.querySelectorAll('.reset-tool').forEach(btn => btn.onclick = () => {
+  document.querySelectorAll('.reset-tool:not(.restore)').forEach(btn => btn.onclick = () => {
     const section = btn.closest('section');
     section.querySelectorAll('input').forEach(input => { if (input.type === 'checkbox') input.checked = false; else input.value = ''; });
     calculate();
     progress();
     section.querySelector('input').focus();
+  });
+  const factors = [26.5,25.5,24.6,23.7,22.9,22,21.1,20.2,19.4,18.5,17.7,16.8,16,15.2,14.4,13.7,12.9,12.2,11.5,10.8,10.1,9.5,8.9,8.4,7.8,7.3,6.8,6.4,6,5.6,5.2,4.9,4.6,4.3,4.1,3.9,3.7,3.5,3.4,3.3,3.1,3,2.9,2.8,2.7,2.5,2.3,2];
+  const dollars = n => money.format(n);
+  document.querySelectorAll('.decision').forEach(box => {
+    const type = box.closest('section').id;
+    const inputs = [...box.querySelectorAll('input')];
+    const result = box.querySelector('output');
+    const note = box.querySelector('.working');
+    const rules = {
+      'roth': [[0],[0,100],[0,100]],
+      'rmd': [[0],[73,130,true],[0]],
+      'social-security': [[62,69,true],[0.01],[63,70,true],[0.01]]
+    }[type];
+    function update() {
+      const values = inputs.map((input, i) => {
+        const [min, max = 999999999, integer] = rules[i];
+        const raw = input.value.trim();
+        const n = Number(raw.replace(/,/g,''));
+        const ok = (integer ? /^\d+$/ : /^(?:\d+|\d{1,3}(?:,\d{3}){1,2})(?:\.\d{1,2})?$/).test(raw) && n >= min && n <= max;
+        input.setAttribute('aria-invalid', String(!ok));
+        return ok ? n : NaN;
+      });
+      const [a,b,c,d] = values;
+      note.textContent = '';
+      if (values.some(Number.isNaN)) {
+        const index = values.findIndex(Number.isNaN);
+        const [lo,hi = 999999999,integer] = rules[index];
+        result.textContent = 'Check ' + inputs[index].parentElement.textContent.trim().toLowerCase() + '. Enter ' + (integer ? 'a whole number' : 'a number') + ' from ' + lo + ' to ' + hi + '.';
+      } else if (type === 'roth') {
+        result.textContent = dollars(a*b/100) + ' now or ' + dollars(a*c/100) + ' later.';
+        const delta = Math.round(a*b) - Math.round(a*c);
+        note.textContent = delta ? 'At those rates, you’d pay ' + dollars(Math.abs(delta)/100) + (delta > 0 ? ' more now.' : ' less now.') : 'The estimated tax is the same either way.';
+      } else if (type === 'rmd') {
+        const factor = factors[Math.min(b,120)-73];
+        const total = Math.ceil(Math.round(a*100)*10/Math.round(factor*10))/100;
+        result.textContent = dollars(Math.max(0,total-c)) + ' left to take for this estimate.';
+        note.textContent = dollars(a) + ' ÷ ' + factor + ' = ' + dollars(total) + ' for the year, rounded up to the cent. You entered ' + dollars(c) + ' already taken.';
+      } else if (c <= a) {
+        inputs[2].setAttribute('aria-invalid','true');
+        result.textContent = 'Choose a later starting age higher than the first one.';
+      } else {
+        const months = (c-a)*12;
+        const skipped = Math.round(b*100)*months;
+        const difference = Math.round(d*100)-Math.round(b*100);
+        result.textContent = dollars(skipped/100) + ' in checks you’d pass up over ' + months + ' months.';
+        const catchup = Math.ceil(skipped/difference);
+        note.textContent = difference <= 0 ? 'The later start never catches up with those amounts.' :
+          'At ' + dollars(difference/100) + ' more per month, ' + (catchup > (120-c)*12 ? 'the later start would still be behind at age 120.' : 'the later start catches up after ' + catchup + ' payments, around age ' + (c+Math.floor(catchup/12)) + (catchup%12 ? ' and ' + catchup%12 + (catchup%12 === 1 ? ' month' : ' months') : '') + '.');
+      }
+    }
+    box.addEventListener('input',update);
+    box.closest('section').querySelector('.restore').onclick = () => {
+      inputs.forEach(input => { input.value = input.defaultValue; });
+      update();
+      inputs[0].focus();
+    };
+    update();
   });
   progress();
   calculate();

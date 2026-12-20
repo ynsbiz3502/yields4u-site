@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/yields4u-site/assets/css/colors_and_type.css?v=ae2fcd4f">
-<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=472c9271">
+<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=d79c9a8b">
 </head>
 <body class="booking">
 <a class="skip" href="#main">Skip to content</a>
@@ -28,7 +28,7 @@
     <a class="mobile-call" href="/yields4u-site/book-a-call/" aria-label="Get my free second opinion">Second opinion</a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
-      <a href="/yields4u-site/#is-this-you">Who We Help</a>
+      <a href="/yields4u-site/#get-started">Who We Help</a>
       <a href="/yields4u-site/the-321-retirement-plan/">Our Services</a>
       <a href="/yields4u-site/about/">Our Team</a>
       <a href="/yields4u-site/the-321-retirement-plan/#fees">Fees</a>
@@ -45,11 +45,17 @@
   <p id="next-call">No paperwork. You decide afterward if you’d like a free written retirement and tax review.</p>
   <p id="choose-management" hidden><a class="text-link" href="?topic=management">Looking for someone to manage your investments?</a></p>
   <p id="calendar-label">Calendly calls this the “Free Retirement and Tax SWOT Analysis.” It’s the same 15-minute call.</p>
+  <p id="reviewed">Already had your review? <a class="text-link" href="/yields4u-site/before-we-meet/#questions">Ask for your Questions Call.</a></p>
 </section>
 <div class="calendar-shell">
+  <div id="booked" class="container measure" hidden tabindex="-1" role="status">
+    <h2>You’re <em>on the calendar.</em></h2>
+    <p>Look for your Zoom link in the confirmation email. No paperwork for this call.</p>
+    <p><a class="text-link" href="/yields4u-site/before-we-meet/">What happens when we meet &rarr;</a></p>
+    <p><a id="after-booking" class="text-link" href="/yields4u-site/sample-review/">See an example of the written review</a></p>
+  </div>
+  <p class="calendar-help" id="calendar-options"><a class="text-link" id="calendar-link" href="https://calendly.com/yields4u/intro-call-swot-analysis" target="_blank" rel="noopener">Open Calendly in a new tab</a> or <a class="text-link" id="call-email" href="mailto:hello@yields4u.com?subject=Intro%20Call">email us</a>.</p>
   <div id="calendar" aria-label="Available appointments"></div>
-  <p class="calendar-help"><a class="text-link" id="calendar-link" href="https://calendly.com/yields4u/intro-call-swot-analysis" target="_blank" rel="noopener">Open Calendly in a new tab</a> or <a class="text-link" id="call-email" href="mailto:hello@yields4u.com?subject=Intro%20Call">email us</a>.</p>
-  <p class="calendar-help" id="reviewed" hidden>Already had your review? <a class="text-link" href="/yields4u-site/before-we-meet/#questions">Here’s how to pick up where we left off.</a></p>
 </div>
 </main>
 <footer class="site-footer">
@@ -97,7 +103,7 @@
     </div>
   </div>
 </footer>
-<script src="/yields4u-site/assets/js/visits.js?v=4be3b867"></script>
+<script src="/yields4u-site/assets/js/visits.js?v=8bee3076"></script>
 <script>
   (function () {
     // Open the correct topic before positioning an incoming deep link.
@@ -143,6 +149,10 @@
 <script>
 (function () {
   const topics = {
+    diy: 'Tell Justin or Chaya what you’d like to keep doing yourself. We’ll start with one assumption and how to test it. Leave the spreadsheet at home.',
+    solo: 'You can meet Justin or Chaya on your own or bring someone you trust. We’ll start with the decision you’d like help with first.',
+    rmd: 'Justin or Chaya will ask what you’ve already taken out this year and how the rest of your withdrawal fits in with your bills and taxes.',
+    'social-security': 'Tell Justin or Chaya which two starting ages you’re weighing. We’ll talk through what would pay the bills in between.',
     management: 'Tell Justin or Chaya what you’d like us to take off your plate. We’ll talk about which accounts we’d manage, what you’d still decide and how we’d work out your fee.',
     income: 'Justin or Chaya will ask how you cover your bills today and explain what we’d check if the market dropped. No questions to prepare.',
     family: 'Justin or Chaya will start with what each of you would have to live on alone. Come together or on your own. No questions to prepare.',
@@ -151,9 +161,25 @@
   const selected = new URLSearchParams(location.search).get('topic');
   const topic = Object.hasOwn(topics, selected) ? selected : 'retirement';
   const link = document.getElementById('calendar-link');
+  const follow = document.getElementById('after-booking');
+  const guides = {solo: ['solo/', 'See how we’d work out the cost of help at home'], diy: ['investor/', 'See what we’d check before selling investments']};
+  if (Object.hasOwn(guides, topic)) {
+    follow.href += guides[topic][0];
+    follow.textContent = guides[topic][1];
+  }
+  if (topic === 'family') {
+    follow.href = '../planning-together/';
+    follow.textContent = 'Compare notes with your partner';
+  }
   if (topic !== 'retirement') document.getElementById('focus-line').textContent = topics[topic];
   document.getElementById('choose-management').hidden = topic !== 'retirement';
-  document.getElementById('reviewed').hidden = !['management', 'retirement'].includes(topic);
+  const headings = {diy:'A second set of <em>eyes</em>', solo:'Planning <em>on my own</em>', family:'Planning <em>together</em>', income:'My retirement <em>paycheck</em>', rmd:'My required <em>withdrawal</em>', 'social-security':'When to start <em>Social Security</em>'};
+  if (Object.hasOwn(headings, topic)) {
+    const title = document.getElementById('booking-title');
+    title.innerHTML = headings[topic];
+    document.title = title.textContent + ' | Yields For You';
+    document.getElementById('call-email').href = 'mailto:hello@yields4u.com?subject=' + encodeURIComponent('Intro Call – ' + title.textContent);
+  }
   if (topic === 'management') {
     document.title = 'Talk about investment management | Yields For You';
     document.getElementById('booking-title').innerHTML = '“Would you manage <em>our investments?”</em>';
@@ -181,6 +207,14 @@
     const name = event.data && event.data.event;
     if (Object.hasOwn(events, name)) {
       (window.dataLayer = window.dataLayer || []).push({event:events[name], topic, ...tags});
+      if (name === 'calendly.event_scheduled') {
+        document.getElementById('calendar-options').hidden = true;
+        document.getElementById('reviewed').hidden = true;
+        const next = document.getElementById('booked');
+        next.hidden = false;
+        next.focus({preventScroll:true});
+        next.scrollIntoView({block:'center'});
+      }
     }
   });
   const script = document.createElement('script');
