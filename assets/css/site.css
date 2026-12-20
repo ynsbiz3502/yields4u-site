@@ -830,6 +830,25 @@ main .nested-topic > p:last-child { margin-bottom: 0; }
 .home .review-film { width: 100%; height: auto; display: block; margin-top: 16px; border-radius: 5px; background: var(--paper-50); }
 .home #ongoing > div > a { display: inline-block; margin-top: 4px; }
 main .copy-request, main .tool-reading { margin: 18px 0 0; }
+.home #next-step .management-link { margin: 16px 0 0; }
+.home .management-link a { display: inline-block; padding-block: 5px; }
+main .copy-request details { text-align: left; margin-top: 12px; }
+main .copy-request summary { cursor: pointer; color: var(--gold-700); font-weight: 600; padding-block: 8px; }
+main .copy-request details p { margin: 12px 0; font-size: 18px; line-height: 1.5; }
+main .copy-request details .request-help { color: var(--ink-600); font-size: 16px; }
+main .booking__intro #choose-management { font-size: 17px; margin: 12px 0; }
+main .booking__intro #choose-management a { font-size: inherit; }
+main #changing-advisors .faq { margin-block: 22px; }
+main #roth-reading > p + h3 { margin-top: 28px; }
+main #roth-reading > h3 { margin-bottom: 10px; }
+main #fees h3#fee-example, main #fee-example ~ h3 { margin-bottom: 12px; }
+main .paper-notes { display: none; }
+@media print {
+  .tools .online-only, .tools .worksheet:has(#spending:placeholder-shown) #paycheck-result { display: none; }
+  .tools #family .paper-notes, .tools .worksheet:has(#spending:placeholder-shown) .paper-notes { display: block; }
+  .tools .worksheet input::placeholder { color: transparent; }
+  .tools main .paper-notes p { margin-block: 10pt; font-size: 11pt; }
+}
 main .print-return { display: none; }
 main #next-call { font-size: 17px; }
 @media print {
@@ -886,7 +905,7 @@ main .tool-room { max-width: 768px; }
 }
 @media print {
   .tools main .worksheet, .planning-guide main .grid--2 { grid-template-columns: 1fr; gap: 8pt; }
-  .planning-guide main .grid--2 .card { padding: 6pt 0; }
+  .planning-guide main .grid--2 .card { padding: 6pt 8pt; }
   .planning-guide main .section { padding: 10pt 0; }
   .planning-guide main .worksheet-lines { height: 24pt; }
   .tools main .worksheet label { margin-bottom: 5pt; }

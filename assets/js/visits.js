@@ -23,8 +23,8 @@
 
   const main = document.getElementById('main');
   const video = main.querySelector('.review-film');
-  const track = (event, context) => {
-    (window.dataLayer = window.dataLayer || []).push({event, context, ...labels});
+  const track = (event, context, extra = {}) => {
+    (window.dataLayer = window.dataLayer || []).push({event, context, ...labels, ...extra});
   };
   if (video) {
     video.addEventListener('play', () => track('walkthrough_started', 'home'), {once:true});
@@ -42,9 +42,13 @@
     if (link.origin === location.origin && link.pathname.endsWith('/book-a-call/')) {
       const placement = link.closest('header, footer, [id="next-step"], .opinion, section.tool, details, main');
       const context = placement?.id || placement?.tagName.toLowerCase() || 'site';
-      track('booking_clicked', context);
+      const selected = new URL(link.href).searchParams.get('topic');
+      const topic = ['family', 'income', 'roth', 'management'].includes(selected) ? selected : 'retirement';
+      track('booking_clicked', context, {topic});
     } else if (link.closest('.copy-request')) {
-      track('copy_requested_click', link.closest('.tool')?.id || 'guide');
+      const action = link.hasAttribute('download') ? 'guide_download_click' :
+        link.hasAttribute('data-follow-up') ? 'follow_up_request_click' : 'copy_requested_click';
+      track(action, link.closest('.copy-request').dataset.guide);
     }
   });
 })();

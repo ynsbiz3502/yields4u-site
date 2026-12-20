@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/yields4u-site/assets/css/colors_and_type.css?v=ae2fcd4f">
-<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=1d06dcc0">
+<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=472c9271">
 </head>
 <body class="booking">
 <a class="skip" href="#main">Skip to content</a>
@@ -43,11 +43,13 @@
   <h1 id="booking-title">Your Retirement <em>Second Opinion</em></h1>
   <p id="focus-line">“Are we missing anything?” is plenty to get us started. Justin or Chaya will guide the conversation. Come together or on your own.</p>
   <p id="next-call">No paperwork. You decide afterward if you’d like a free written retirement and tax review.</p>
+  <p id="choose-management" hidden><a class="text-link" href="?topic=management">Looking for someone to manage your investments?</a></p>
   <p id="calendar-label">Calendly calls this the “Free Retirement and Tax SWOT Analysis.” It’s the same 15-minute call.</p>
 </section>
 <div class="calendar-shell">
   <div id="calendar" aria-label="Available appointments"></div>
-  <p class="calendar-help"><a class="text-link" id="calendar-link" href="https://calendly.com/yields4u/intro-call-swot-analysis" target="_blank" rel="noopener">Open Calendly in a new tab</a> or <a class="text-link" href="mailto:hello@yields4u.com?subject=Intro%20Call">email us</a>.</p>
+  <p class="calendar-help"><a class="text-link" id="calendar-link" href="https://calendly.com/yields4u/intro-call-swot-analysis" target="_blank" rel="noopener">Open Calendly in a new tab</a> or <a class="text-link" id="call-email" href="mailto:hello@yields4u.com?subject=Intro%20Call">email us</a>.</p>
+  <p class="calendar-help" id="reviewed" hidden>Already had your review? <a class="text-link" href="/yields4u-site/before-we-meet/#questions">Here’s how to pick up where we left off.</a></p>
 </div>
 </main>
 <footer class="site-footer">
@@ -95,7 +97,7 @@
     </div>
   </div>
 </footer>
-<script src="/yields4u-site/assets/js/visits.js?v=b43dcbb4"></script>
+<script src="/yields4u-site/assets/js/visits.js?v=4be3b867"></script>
 <script>
   (function () {
     // Open the correct topic before positioning an incoming deep link.
@@ -141,6 +143,7 @@
 <script>
 (function () {
   const topics = {
+    management: 'Tell Justin or Chaya what you’d like us to take off your plate. We’ll talk about which accounts we’d manage, what you’d still decide and how we’d work out your fee.',
     income: 'Justin or Chaya will ask how you cover your bills today and explain what we’d check if the market dropped. No questions to prepare.',
     family: 'Justin or Chaya will start with what each of you would have to live on alone. Come together or on your own. No questions to prepare.',
     roth: 'We’ll start by looking at whose taxes a Roth conversion might lower. Yours? Your spouse’s? Your children’s? No questions to prepare.'
@@ -149,6 +152,14 @@
   const topic = Object.hasOwn(topics, selected) ? selected : 'retirement';
   const link = document.getElementById('calendar-link');
   if (topic !== 'retirement') document.getElementById('focus-line').textContent = topics[topic];
+  document.getElementById('choose-management').hidden = topic !== 'retirement';
+  document.getElementById('reviewed').hidden = !['management', 'retirement'].includes(topic);
+  if (topic === 'management') {
+    document.title = 'Talk about investment management | Yields For You';
+    document.getElementById('booking-title').innerHTML = '“Would you manage <em>our investments?”</em>';
+    document.getElementById('next-call').textContent = 'No paperwork. You don’t have to move any money to talk with us.';
+    document.getElementById('call-email').href = 'mailto:hello@yields4u.com?subject=I%E2%80%99d%20like%20to%20talk%20about%20investment%20management';
+  }
   if (topic === 'roth') {
     link.href = 'https://calendly.com/d/cp3g-vqy-rt6/free-roth-conversion-analysis';
     document.getElementById('booking-title').innerHTML = 'Your Roth <em>Conversion Analysis</em>';
@@ -157,7 +168,7 @@
   }
   const url = new URL(link.href);
   const tags = {utm_source:'yields4u', utm_medium:'website', utm_campaign:'second_opinion',
-                utm_content:topic, ...window.yfyCampaign};
+                utm_content:topic, ...window.yfyCampaign, utm_term:topic};
   Object.entries(tags).forEach(([key, value]) => url.searchParams.set(key, value));
   link.href = url.href;
   url.searchParams.set('primary_color','8a5612');
