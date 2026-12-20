@@ -1041,3 +1041,31 @@ main #calendar-options a { white-space:nowrap; }
   .decision-page main .print-return a { text-decoration:underline; }
   .share-bar { print-color-adjust:exact; }
 }
+
+/* A completed Questions Call example and its companion worksheet. */
+.case-page .case-note {font-size:1rem; line-height:1.5; margin-top:16px;}
+.case-page .case-terms {font-size:1rem; border-top:1px solid var(--border); padding-top:16px;}
+.case-page .year-choice {margin: 24px 0 0;}
+.case-page .cta-band .text-link {color: var(--paper-0);}
+.listen-in audio {width:100%; max-width:480px; display:block; margin-block:14px;}
+.sheet-actions {display:flex; flex-direction:column; align-items:flex-start; gap:10px; margin:16px 0 32px;}
+.clear-sheet {background:transparent; color:var(--gold-700); padding:10px 0; cursor:pointer; font:inherit; font-weight:600; text-decoration:underline; border:0;}
+@media screen {
+  .decision-page .on-paper {display:none;}
+  .decision-page .sheet-choice {display:block; font-weight:600;}
+  .decision-page .answer-lines p:has(label) {display:block;}
+  .decision-page .answer-lines label {display:block; font-weight:600; margin-top:20px;}
+  .decision-page .answer-lines label span {display:none;}
+  .decision-page .answer-lines input, .decision-page .sheet-choice select {display:block; width:100%; margin-top:6px; padding:9px 10px; font:400 18px/1.5 var(--font-sans); color:var(--ink-900); background:var(--paper-0); border:1px solid var(--border-strong); border-radius:var(--radius-md);}
+}
+@media print {
+  .decision-page main .answer-lines {margin:0 0 8pt;}
+  .decision-page main .answer-lines p {margin-top:10pt; break-inside:avoid;}
+  .decision-page .answer-lines label {display:flex; align-items:baseline; gap:6pt; flex:1;}
+  .decision-page .answer-lines label span {min-height:1.12em; overflow-wrap:anywhere; font-weight:600;}
+  .decision-page .double-line label:first-child {flex:1.5;}
+  .decision-page .answer-lines input {display:none;}
+  .case-page main .case-terms, .case-page main .case-note {font-size:10pt; margin:4pt 0;}
+  .case-page main .case-terms {padding-top:5pt;}
+  .case-page main p {font-size:12pt; line-height:1.27; margin:5pt 0;}
+}

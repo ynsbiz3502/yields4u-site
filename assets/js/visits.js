@@ -38,8 +38,8 @@
       const dest = new URL(link.href);
       if (dest.origin !== location.origin || !/^https?:$/.test(dest.protocol)) return;
       const path = dest.pathname;
-      if (link.hasAttribute('data-sheet') || link.hasAttribute('data-compare')) {
-        dest.pathname = path.replace(/(decision-sheet|sample-review)\/(?:solo\/|investor\/)?$/, '$1/' + suffix);
+      if (link.matches('[data-sheet], [data-compare], [data-after]')) {
+        dest.pathname = path.replace(/(decision-sheet|sample-review|after-your-review)\/(?:solo\/|investor\/)?$/, '$1/' + suffix);
         link.href = dest.href;
         return;
       }
@@ -60,10 +60,21 @@
       item.parentElement.prepend(item);
     }
   });
-  const video = main.querySelector('.review-film');
   const track = (event, context, extra = {}) => {
     (window.dataLayer = window.dataLayer || []).push({event, context, ...labels, ...extra});
   };
+  main.querySelectorAll('details[data-listen]').forEach(panel => {
+    const player = panel.querySelector('audio');
+    player.addEventListener('play', () => track('episode_started', selectedExample), {once:true});
+    panel.addEventListener('toggle', () => { if (!panel.open) player.pause(); });
+  });
+  if (document.body.classList.contains('case-page')) {
+    track('completed_example_view', selectedExample);
+    main.querySelector('[data-change]').addEventListener('toggle', e => {
+      if (e.target.open) track('assumption_opened', selectedExample);
+    });
+  }
+  const video = main.querySelector('.review-film');
   if (video) {
     video.addEventListener('play', () => track('walkthrough_started', selectedExample || 'home'), {once:true});
     video.closest('details').addEventListener('toggle', e => {
@@ -85,11 +96,15 @@
       track('booking_clicked', context, {topic, example:selectedExample});
     } else if (link.protocol === 'tel:' || link.hasAttribute('data-callback')) {
       track(link.protocol === 'tel:' ? 'office_phone_click' : 'callback_draft_click', selectedExample || 'site');
+    } else if (link.hasAttribute('data-proposal')) {
+      track('proposal_draft_click', selectedExample || 'review');
     } else if (link.hasAttribute('data-resume')) {
       track('questions_call_request_click', selectedExample || 'review');
     } else if (link.closest('.personal-paths')) {
       track('guide_open_click', link.pathname.split('/').filter(Boolean).pop());
-    } else if (/\/(sample|decision)-[a-z]+\.pdf$/.test(link.pathname)) {
+    } else if (link.origin === location.origin && link.pathname.includes('/after-your-review/')) {
+      track('completed_example_click', selectedExample || 'site');
+    } else if (/\/(sample|decision|after)-[a-z]+\.pdf$/.test(link.pathname)) {
       track('guide_download_click', selectedExample || 'sample');
     } else if (link.closest('.copy-request')) {
       const action = link.hasAttribute('download') ? 'guide_download_click' :

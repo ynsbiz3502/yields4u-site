@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/yields4u-site/assets/css/colors_and_type.css?v=ae2fcd4f">
-<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=d1ae121a">
+<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=3c59c54e">
 </head>
 <body class="booking">
 <a class="skip" href="#main">Skip to content</a>
@@ -46,7 +46,7 @@
   <p id="choose-management" hidden><a class="text-link" href="?topic=management">Looking for someone to manage your investments?</a></p>
   <details class="call-agenda">
     <summary>What would you like to talk about?</summary>
-    <p>Pick a starting point if you like. It goes with your appointment. No personal figures needed.</p>
+    <p>Pick a starting point if you like. We’ll include the topic when you open the calendar. Keep your financial details for the conversation.</p>
     <nav aria-label="Choose a starting point">
       <a href="?topic=family">Planning together</a>
       <a href="?topic=diy">I manage my investments</a>
@@ -55,14 +55,16 @@
       <a href="?topic=retirement">I’m still figuring it out</a>
     </nav>
   </details>
-  <p id="calendar-label">Calendly calls this the “Free Retirement and Tax SWOT Analysis.” It’s the same 15-minute call.</p>
+  <p id="calendar-label"><strong>Free Retirement and Tax SWOT Analysis</strong> is the name on your calendar. It’s your 15-minute Intro Call.</p>
   <p id="reviewed">Already had your review? <a class="text-link" href="/yields4u-site/before-we-meet/#questions">Ask for your Questions Call.</a></p>
 </section>
 <div class="calendar-shell">
   <div id="booked" class="container measure" hidden tabindex="-1" role="status">
     <h2>You’re <em>on the calendar.</em></h2>
     <p>Look for your Zoom link in the confirmation email. No paperwork for this call.</p>
+    <p id="bring-question" hidden></p>
     <p><a class="text-link" href="/yields4u-site/before-we-meet/">What happens when we meet &rarr;</a></p>
+    <p id="booked-example" hidden><a data-after class="text-link" href="/yields4u-site/after-your-review/">See how we’d handle it &rarr;</a></p>
     <p><a id="after-booking" class="text-link" href="/yields4u-site/sample-review/">See an example of the written review</a></p>
   </div>
   <p class="calendar-help" id="calendar-options"><a class="text-link" id="calendar-link" href="https://calendly.com/yields4u/intro-call-swot-analysis" target="_blank" rel="noopener">Open Calendly</a> &nbsp; · &nbsp; <a class="text-link" href="tel:+14109144894">(410) 914-4894</a> &nbsp; · &nbsp; <a class="text-link" id="call-email" data-callback href="mailto:hello@yields4u.com?subject=Intro%20Call">Email for a call</a></p>
@@ -115,7 +117,7 @@
     </div>
   </div>
 </footer>
-<script src="/yields4u-site/assets/js/visits.js?v=f606ae46"></script>
+<script src="/yields4u-site/assets/js/visits.js?v=f5f449a4"></script>
 <script>
   (function () {
     // Open the correct topic before positioning an incoming deep link.
@@ -207,6 +209,12 @@
     document.getElementById('calendar-label').hidden = true;
   }
   const prompts = {couple:'What would each of us still have to do?',investor:'Which accounts would I keep managing?',solo:'Who would help me if a payment was late?'};
+  if (example && topic !== 'roth') {
+    const question = document.getElementById('bring-question');
+    question.textContent = 'One question to bring along if you like. “' + prompts[example] + '”';
+    question.hidden = false;
+    document.getElementById('booked-example').hidden = false;
+  }
   const agenda = document.querySelector('.call-agenda');
   if (topic === 'roth') agenda.hidden = true;
   if (example && topic === 'management') {
@@ -217,9 +225,21 @@
     const dest = new URL(a.href);
     const next = dest.searchParams.get('topic');
     dest.searchParams.delete('example');
+    // A manager comparison should keep both the service and household choice.
     if (next === 'management' && example) dest.searchParams.set('example', example);
+    if (topic === 'management' && ['family','diy','solo'].includes(next)) {
+      const kind = {family:'couple',diy:'investor',solo:'solo'}[next];
+      dest.searchParams.set('topic', 'management');
+      dest.searchParams.set('example', kind);
+      a.textContent = prompts[kind];
+      if (kind === example) a.setAttribute('aria-current','page');
+    }
+    if (topic === 'management' && next === 'management') {
+      a.textContent = 'Talk through the fee and the work';
+      dest.searchParams.delete('example');
+    }
     a.href = dest.href;
-    if (next === topic) a.setAttribute('aria-current','page');
+    if (next === topic && !(topic === 'management' && example)) a.setAttribute('aria-current','page');
   });
   const email = document.getElementById('call-email');
   const request = new URL(email.href);

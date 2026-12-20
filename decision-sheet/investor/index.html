@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/yields4u-site/assets/css/colors_and_type.css?v=ae2fcd4f">
-<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=d1ae121a">
+<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=3c59c54e">
 </head>
 <body class="decision-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -44,7 +44,9 @@
     <h1>“Could someone else <em>follow my plan?”</em></h1>
     <p class="lead">Give someone you trust the instructions below. Ask them to explain the next withdrawal without opening your spreadsheet.</p>
     <p>Leave passwords, account numbers and private documents off this page.</p>
-    <div class="btn-row print-hide"><a class="btn btn--gold" href="/yields4u-site/assets/guides/decision-investor.pdf" download>Download my one-page guide</a><a class="text-link" href="/yields4u-site/sample-review/investor/#compare">See a completed example &rarr;</a></div>
+    <p class="print-hide"><a class="text-link" href="/yields4u-site/after-your-review/investor/">See a completed example &rarr;</a></p>
+    <p hidden class="print-hide" id="write-note">Type on the lines below. Your answers stay on this page. Print or save a PDF before leaving.</p>
+    <div class="btn-row print-hide"><a class="btn btn--gold" href="/yields4u-site/assets/guides/decision-investor.pdf" download>Download a blank copy</a><a class="text-link" href="/yields4u-site/sample-review/investor/#compare">Compare advisors &rarr;</a></div>
   </div>
 </section>
 <section class="section">
@@ -55,12 +57,16 @@
       <p>Who watches what I keep elsewhere? <span></span></p>
     </div>
     <h2>Who’s taking care <em>of what?</em></h2>
-    <p>Circle the choice that fits today. Keep things as they are &nbsp; / &nbsp; Get help with planning &nbsp; / &nbsp; Hand over some of the investing &nbsp; / &nbsp; Decide later</p>
+    <p id="paper-choice">Circle the choice that fits today. Keep things as they are &nbsp; / &nbsp; Get help with planning &nbsp; / &nbsp; Hand over some of the investing &nbsp; / &nbsp; Decide later</p>
     <div class="answer-lines">
       <p>What stays where it is <span></span></p>
       <p>What we’d move and who approves it <span></span></p>
       <p>Current cost per year <span></span> Proposed total <span></span></p>
       <p>What’s included and what costs extra <span></span></p>
+    </div>
+    <div class="answer-lines">
+      <p>Who checks what arrived at Schwab? <span></span></p>
+      <p>What pays the bills during the move? <span></span></p>
     </div>
     <h2>If a deposit <em>doesn’t arrive</em></h2>
     <p>Check the date and amount against your statement. Call the advisor or institution responsible using a number you’ve verified. Ask them to trace the payment before anyone sends it again. Write down who will call you back and when.</p>
@@ -74,6 +80,7 @@
     <p>Yields For You &nbsp; · &nbsp; <a href="tel:+14109144894">(410) 914-4894</a> &nbsp; · &nbsp; <a href="mailto:hello@yields4u.com">hello@yields4u.com</a></p>
     <p class="print-return"><a href="/yields4u-site/before-we-meet/?example=investor#questions">Back to your Questions Call</a> &nbsp; · &nbsp; <a href="/yields4u-site/book-a-call/?topic=management&amp;utm_source=print&amp;utm_medium=guide&amp;utm_campaign=decision">Talk about investment management</a></p>
     <div class="print-hide">
+      <p><a class="text-link" href="/yields4u-site/after-your-review/investor/#transfer">What if only part of the transfer arrives? &rarr;</a></p>
       <p><a class="text-link" href="/yields4u-site/before-we-meet/?example=investor#questions">Already had your review? Pick up where we left off &rarr;</a></p>
       <p><a class="text-link" href="/yields4u-site/the-321-retirement-plan/?example=investor#year-one">What would the first year look like? &rarr;</a></p>
       <p><a class="btn btn--gold" href="/yields4u-site/book-a-call/?topic=management">Talk about managing my investments</a></p>
@@ -127,7 +134,7 @@
     </div>
   </div>
 </footer>
-<script src="/yields4u-site/assets/js/visits.js?v=f606ae46"></script>
+<script src="/yields4u-site/assets/js/visits.js?v=f5f449a4"></script>
 <script>
   (function () {
     // Open the correct topic before positioning an incoming deep link.
@@ -169,6 +176,70 @@
       if (event.target.closest('a')) closeNav();
     });
   })();
+</script>
+<script>
+(() => {
+  const areas = document.querySelectorAll('.answer-lines p');
+  // The blank worksheet works on paper even without scripting. Keep typed answers out of links and events.
+  for (const row of areas) {
+    const fields = [...row.querySelectorAll('span')];
+    if (fields.length > 1) row.classList.add('double-line');
+    for (const field of fields) {
+      const prompt = field.previousSibling;
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.autocomplete = 'off';
+      input.spellcheck = false;
+      input.maxLength = fields.length === 1 ? 74 : 34;
+      const label = document.createElement('label');
+      prompt.before(label);
+      label.append(prompt, input, field);
+      field.setAttribute('aria-hidden','true');
+      const update = () => { field.textContent = input.value; };
+      input.addEventListener('input', update);
+      window.addEventListener('pageshow', update);
+    }
+  }
+  document.getElementById('write-note').hidden = false;
+  const choice = document.getElementById('paper-choice');
+  const printed = choice.textContent;
+  const picker = document.createElement('select');
+  const prompt = document.createElement('label');
+  prompt.className = 'sheet-choice print-hide';
+  prompt.append('Which choice fits today?', picker);
+  picker.add(new Option('Still thinking it over', ''));
+  for (const option of printed.slice(printed.indexOf('.') + 1).split('/')) {
+    picker.add(new Option(option.trim(), option.trim()));
+  }
+  const showChoice = () => { choice.textContent = picker.value ? 'Today I’d choose to ' + picker.value.toLowerCase() + '.' : printed; };
+  picker.onchange = showChoice;
+  window.addEventListener('pageshow', showChoice);
+  choice.classList.add('on-paper');
+  choice.before(prompt);
+  const actions = document.createElement('div');
+  actions.className = 'print-hide sheet-actions';
+  const print = document.createElement('button');
+  print.type = 'button';
+  print.className = 'btn btn--gold';
+  print.textContent = 'Print or save my copy';
+  print.addEventListener('click', () => window.print());
+  const clear = document.createElement('button');
+  clear.type = 'button';
+  clear.className = 'clear-sheet';
+  clear.textContent = 'Clear my answers';
+  clear.addEventListener('click', () => {
+    if (!window.confirm('Clear your answers from this page?')) return;
+    picker.value = '';
+    showChoice();
+    document.querySelectorAll('.answer-lines input').forEach(input => {
+      input.value = '';
+      input.dispatchEvent(new Event('input'));
+    });
+    document.querySelector('.answer-lines input').focus();
+  });
+  actions.append(print, clear);
+  document.querySelector('.print-return').before(actions);
+})();
 </script>
 </body>
 </html>
