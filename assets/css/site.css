@@ -451,7 +451,7 @@ h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--gold-700); }
 @media (max-width: 600px) { .concerns { grid-template-columns: 1fr; } }
 
 /* ---------- 321 Plan: advisor photos, collapsed diagram ---------- */
-.advisor-pair { display: flex; gap: var(--space-4); margin: var(--space-4) 0; }
+.advisor-pair { display: flex; gap: 24px; margin: 24px 0; }
 .advisor-pair figure { margin: 0; text-align: center; font-size: 14px; color: var(--fg-muted); }
 .advisor-pair img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto 6px; }
 .plan-detail { margin-top: var(--space-5); }
@@ -825,8 +825,7 @@ main .nested-topic > p:last-child { margin-bottom: 0; }
 @media (max-width: 640px) {
   main details[id] { scroll-margin-top: 72px; }
 }
-.home .advisor-pair { gap: 24px; }
-.home .advisor-pair a { display: block; font: 600 17px/1.3 var(--font-body); color: var(--gold-700); }
+.advisor-pair a { display: block; font: 600 17px/1.3 var(--font-body); color: var(--gold-700); }
 .home .review-film { width: 100%; height: auto; display: block; margin-top: 16px; border-radius: 5px; background: var(--paper-50); }
 .home #ongoing > div > a { display: inline-block; margin-top: 4px; }
 main .copy-request, main .tool-reading { margin: 18px 0 0; }
@@ -859,7 +858,6 @@ main #next-call { font-size: 17px; }
 .home #next-step { padding: 0; background: transparent; }
 .home #next-step p { margin: 0 0 16px; }
 .home #next-step h3 { margin: 28px 0 12px; font-size: clamp(21px,2.1vw,24px); }
-.home #our-advisors .text-link { display: inline-block; margin-top: 18px; }
 .home #next-step .btn { margin-top: 4px; }
 .home .more-questions { display: inline-block; margin: 20px 0 0; }
 .home main .opinion__intro > p:last-child { margin-bottom: 0; }
@@ -1090,4 +1088,88 @@ main #calendar-options a { white-space:nowrap; }
 @media print {
   .case-page .cost-actions {display:none !important;}
   .fee-page #fee-reset {display:none;}
+}
+
+/* A single photo at the turn in each household's story. */
+.story-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.67;
+  object-fit: cover;
+  object-position: 50% 45%;
+  margin-block: 24px;
+  border-radius: 6px;
+}
+.home .story-photo { aspect-ratio: 1.96; object-position: 50% 22%; }
+.reader-guide [data-journey="solo"] .story-photo { aspect-ratio: 1.55; object-position: 50% 60%; }
+@media (max-width:600px) {
+  .story-photo { aspect-ratio: 1.5; margin-block: 21px; }
+  .home .story-photo { aspect-ratio: 1.7; }
+}
+
+.home .advisor-pair { justify-content: center; margin: 20px auto 10px; }
+.home main .opinion__intro .call-note { margin-top: 10px; }
+.first-call-team { margin: 24px 0; }
+main .first-call-team .team .person:not(.person--text) {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  column-gap: 22px;
+}
+main .first-call-team .team .person:not(.person--text) img { width: 100px; }
+.exchange-photo { margin: 20px 0; }
+.exchange-photo img { border-radius: 5px; }
+@media (max-width:600px) {
+  main .first-call-team .team .person:not(.person--text) { display: block; }
+  main .first-call-team .team .person:not(.person--text) img { width: 68px; float: left; margin: 0 15px 12px 0; }
+  .first-call-team .person__body h3 { padding-top: 7px; }
+  .first-call-team .person__body .person__role + p { clear: both; }
+  .home .advisor-pair img { width: 62px; height: 62px; margin-bottom: 4px; }
+  .home .advisor-pair { margin-top: 16px; }
+}
+
+/* Small, screen-only illustrations of the figures in each review. */
+.example-figure {
+  margin: 24px 0;
+  padding: clamp(16px, 3vw, 24px);
+  background: var(--paper-0);
+  border: 1px solid var(--paper-200);
+  border-radius: 6px;
+  font: 400 18px/1.35 var(--font-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-800);
+}
+.example-figure figcaption { font: 600 21px/1.3 var(--font-serif); color: var(--ink-900); }
+.example-figure figcaption span { display: block; margin-top: 4px; font: 600 16px/1.3 var(--font-body); color: var(--gold-700); }
+.example-figure dl { margin: 16px 0 0; }
+.example-figure dd { margin: 0; }
+.example-figure dl > div { display: flex; gap: 12px; align-items: baseline; }
+.example-figure dl > div + div { margin-top: 8px; }
+.money-strip { display: flex; gap: 2px; margin-top: 16px; height: 19px; border-radius: 3px; overflow: hidden; }
+.money-strip i, .money-key dt::before, .share-counts i { background: var(--ink-800); }
+.money-strip i:nth-child(2), .money-key div:nth-child(2) dt::before, .share-counts div:nth-child(2) i { background: var(--gold-400); }
+.money-strip i:nth-child(3), .money-key div:nth-child(3) dt::before { background: #57777c; }
+.money-key dt::before { content: ""; display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 9px; }
+.money-key dd, .share-counts dd:first-of-type { margin-left: auto; font-weight: 600; }
+.example-figure .share-counts > div { flex-wrap: wrap; row-gap: 5px; }
+.share-counts dd:last-child { flex-basis: 100%; height: 12px; border-radius: 2px; background: var(--paper-200); }
+.share-counts i { display: block; height: 100%; border-radius: inherit; }
+.example-figure .calendar-notes > div { align-items: center; gap: 18px; }
+.calendar-notes dt { flex: 0 0 58px; text-align: center; border-radius: 5px; background: var(--gold-300); font: 700 13px/1.6 var(--font-sans); border: 1px solid var(--gold-300); text-transform: uppercase; overflow: hidden; }
+.calendar-notes b { display: block; font: 600 26px/1.34 var(--font-body); background: white; }
+.example-figure .calendar-notes > div + div { margin-top: 18px; }
+.example-figure .example-list > div { border-top: 1px solid var(--paper-200); padding-top: 10px; }
+.example-list dt { flex: 0 0 34%; font-weight: 600; color: var(--gold-700); }
+.sheet-detail { width: 100%; margin-top: 16px; border-collapse: collapse; text-align: left; }
+.sheet-detail th, .sheet-detail td { padding: 8px 10px; border: 1px solid var(--paper-200); }
+.sheet-detail thead, .sheet-detail th[scope="row"] { background: var(--paper-100); }
+.sheet-detail tbody { background: var(--gold-50); }
+.sheet-detail strong { display: block; color: var(--gold-700); font-size: 16px; }
+@media (max-width:480px) {
+  .example-figure { font-size: 17px; }
+  .example-figure .example-list > div { display: block; }
+  .sheet-detail th, .sheet-detail td { padding: 7px 5px; }
+}
+@media print {
+  .story-photo, .advisor-pair { display: none; }
 }
