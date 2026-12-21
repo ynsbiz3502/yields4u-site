@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your Retirement Second Opinion | Yields For You</title>
+<title>Free 15-minute intro call | Yields For You</title>
 <meta name="description" content="Pick a time for a free 15-minute Zoom call. Justin or Chaya will guide the conversation. No questions to prepare. No paperwork. The free written review is optional.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://yields4u.com/book-a-call/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yields For You">
-<meta property="og:title" content="Your Retirement Second Opinion | Yields For You">
+<meta property="og:title" content="Free 15-minute intro call | Yields For You">
 <meta property="og:description" content="Pick a time for a free 15-minute Zoom call. Justin or Chaya will guide the conversation. No questions to prepare. No paperwork. The free written review is optional.">
 <meta property="og:url" content="https://yields4u.com/book-a-call/">
 <meta property="og:image" content="https://yields4u.com/assets/img/leibel-headshot-featured.webp">
@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/yields4u-site/assets/css/colors_and_type.css?v=ae2fcd4f">
-<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=de27000e">
+<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=8a782217">
 </head>
 <body class="booking">
 <a class="skip" href="#main">Skip to content</a>
@@ -25,7 +25,7 @@
 <header class="site-header">
   <div class="container site-header__inner">
     <a class="site-header__logo" href="/yields4u-site/" aria-label="Yields For You home"><img src="/yields4u-site/assets/img/logo-full-name.png" alt="Yields For You" width="2172" height="724"></a>
-    <a class="mobile-call" href="/yields4u-site/book-a-call/" aria-label="Get my free second opinion">Second opinion</a>
+    <a class="mobile-call" href="/yields4u-site/book-a-call/" aria-label="Book my free 15-minute call">Free intro call</a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="/yields4u-site/#get-started">Who We Help</a>
@@ -33,19 +33,19 @@
       <a href="/yields4u-site/about/">Our Team</a>
       <a href="/yields4u-site/the-321-retirement-plan/#fees">Fees</a>
       <a href="/yields4u-site/resources/">Resources</a>
-      <a class="btn btn--gold nav__book" href="/yields4u-site/book-a-call/">Get my free second opinion</a>
+      <a href="/yields4u-site/before-we-meet/#questions">Had your review?</a>
+      <a class="btn btn--gold nav__book" href="/yields4u-site/book-a-call/">Book my free 15-minute call</a>
     </nav>
   </div>
 </header>
 <main id="main">
 <section class="booking__intro container" aria-labelledby="booking-title">
-  <div class="eyebrow">Free 15-minute Zoom call</div>
-  <h1 id="booking-title">Your Retirement <em>Second Opinion</em></h1>
-  <p id="focus-line">“Are we missing anything?” is plenty to get us started. Justin or Chaya will guide the conversation. Come together or on your own.</p>
-  <p id="next-call">No paperwork. You decide afterward if you’d like a free written retirement and tax review.</p>
-  <p id="choose-management" hidden><a class="text-link" href="?topic=management">Looking for someone to manage your investments?</a></p>
+  <div class="eyebrow" id="booking-topic">Your retirement second opinion</div>
+  <h1 id="booking-title">Choose a time for your <em>free 15-minute intro call</em></h1>
+  <p id="focus-line">Meet Justin or Chaya on Zoom. No paperwork.</p>
+  <p id="next-call">Then decide if you’d like a free written retirement and tax review.</p>
   <details class="call-agenda">
-    <summary>What would you like to talk about?</summary>
+    <summary>Choose a topic (optional)</summary>
     <p>Pick a starting point if you like. We’ll include the topic when you open the calendar. Keep your financial details for the conversation.</p>
     <nav aria-label="Choose a starting point">
       <a href="?topic=family">Planning together</a>
@@ -55,10 +55,12 @@
       <a href="?topic=retirement">I’m still figuring it out</a>
     </nav>
   </details>
-  <p id="calendar-label"><strong>Free Retirement and Tax SWOT Analysis</strong> is the name on your calendar. It’s your 15-minute Intro Call.</p>
-  <p id="reviewed">Already had your review? <a class="text-link" href="/yields4u-site/before-we-meet/#questions">Ask for your Questions Call.</a></p>
 </section>
 <div class="calendar-shell">
+  <p id="calendar-label">Your invite calls this meeting “Free Retirement and Tax SWOT Analysis.”</p>
+  <p id="loading-calendar" role="status" hidden>Loading available times…</p>
+  <div id="calendar" aria-label="Available appointments"></div>
+  <p id="calendar-fallback" role="status" hidden>Having trouble seeing the calendar? Choose a time directly or contact us below.</p>
   <div id="booked" class="container measure" hidden tabindex="-1" role="status">
     <h2>You’re <em>on the calendar.</em></h2>
     <p>Look for your Zoom link in the confirmation email. No paperwork for this call.</p>
@@ -67,8 +69,9 @@
     <p id="booked-example" hidden><a data-after class="text-link" href="/yields4u-site/after-your-review/">See how we’d handle it &rarr;</a></p>
     <p><a id="after-booking" class="text-link" href="/yields4u-site/sample-review/">See an example of the written review</a></p>
   </div>
-  <p class="calendar-help" id="calendar-options"><a class="text-link" id="calendar-link" href="https://calendly.com/yields4u/intro-call-swot-analysis" target="_blank" rel="noopener">Open Calendly</a> &nbsp; · &nbsp; <a class="text-link" href="tel:+14109144894">(410) 914-4894</a> &nbsp; · &nbsp; <a class="text-link" id="call-email" data-callback href="mailto:hello@yields4u.com?subject=Intro%20Call">Email for a call</a></p>
-  <div id="calendar" aria-label="Available appointments"></div>
+  <p class="calendar-help" id="calendar-options"><a class="btn btn--gold" id="calendar-link" href="https://calendly.com/yields4u/intro-call-swot-analysis" target="_blank" rel="noopener">Choose a time on Calendly</a><br>
+    <a class="text-link" href="tel:+14109144894">(410) 914-4894</a> &nbsp; · &nbsp; <a class="text-link" id="call-email" data-callback href="mailto:hello@yields4u.com?subject=Intro%20Call">Email for a call</a></p>
+  <p id="reviewed">Already had your review? <a class="text-link" href="/yields4u-site/before-we-meet/#questions">Ask for your Questions Call.</a></p>
 </div>
 </main>
 <footer class="site-footer">
@@ -76,8 +79,8 @@
     <div class="footer__grid">
       <div class="footer__brand">
         <img src="/yields4u-site/assets/img/logo-full-name.png" alt="Yields For You" width="2172" height="724">
-        <p class="footer__tagline">Low Risk. Low Volatility Retirement Solutions Designed for Your Peace of Mind.</p>
-        <p>Fee-only financial advisors for retirement income, investments and taxes.</p>
+        <p class="footer__tagline">We plan retirement income, manage investments and review taxes with you.</p>
+        <p>Fee-only financial advisors for retirees.</p>
         <p><strong>Our Mission:</strong> Helping one million people retire with financial security.</p>
         <p><a href="mailto:hello@yields4u.com">hello@yields4u.com</a></p>
         <p><a href="tel:+14109144894">(410) 914-4894</a></p>
@@ -89,7 +92,7 @@
           <li><a href="/yields4u-site/the-321-retirement-plan/#fees">Services and fees</a></li>
           <li><a href="/yields4u-site/about/">Meet our team</a></li>
           <li><a href="/yields4u-site/frequently-asked-questions/">Frequently asked questions</a></li>
-          <li><a href="/yields4u-site/book-a-call/">Get my free second opinion</a></li>
+          <li><a href="/yields4u-site/book-a-call/">Book my free 15-minute call</a></li>
         </ul>
       </details>
       <details>
@@ -117,7 +120,7 @@
     </div>
   </div>
 </footer>
-<script src="/yields4u-site/assets/js/visits.js?v=ccdec13c"></script>
+<script src="/yields4u-site/assets/js/visits.js?v=fa62676b"></script>
 <script>
   (function () {
     // Open the correct topic before positioning an incoming deep link.
@@ -187,24 +190,28 @@
     follow.href = '../planning-together/';
     follow.textContent = 'Compare notes with your partner';
   }
-  if (topic !== 'retirement') document.getElementById('focus-line').textContent = topics[topic];
-  document.getElementById('choose-management').hidden = topic !== 'retirement';
+  if (topic !== 'retirement') {
+    document.getElementById('focus-line').textContent = topics[topic];
+    document.getElementById('next-call').textContent = 'Meet on Zoom. No paperwork. A free written review is optional afterward.';
+  }
   const headings = {diy:'A second set of <em>eyes</em>', solo:'Planning <em>on my own</em>', family:'Planning <em>together</em>', income:'My retirement <em>paycheck</em>', rmd:'My required <em>withdrawal</em>', 'social-security':'When to start <em>Social Security</em>'};
   if (Object.hasOwn(headings, topic)) {
-    const title = document.getElementById('booking-title');
+    const title = document.getElementById('booking-topic');
     title.innerHTML = headings[topic];
-    document.title = title.textContent + ' | Yields For You';
+    document.title = 'Free 15-minute intro call | ' + title.textContent + ' | Yields For You';
     document.getElementById('call-email').href = 'mailto:hello@yields4u.com?subject=' + encodeURIComponent('Intro Call – ' + title.textContent);
   }
   if (topic === 'management') {
-    document.title = 'Talk about investment management | Yields For You';
-    document.getElementById('booking-title').innerHTML = '“Would you manage <em>our investments?”</em>';
-    document.getElementById('next-call').textContent = 'No paperwork. You don’t have to move any money to talk with us.';
+    document.title = 'Free 15-minute intro call | Investment management | Yields For You';
+    document.getElementById('booking-topic').innerHTML = '“Would you manage <em>our investments?”</em>';
+    document.getElementById('next-call').textContent = 'Meet on Zoom. No paperwork or account transfer. A free written review is optional afterward.';
     document.getElementById('call-email').href = 'mailto:hello@yields4u.com?subject=I%E2%80%99d%20like%20to%20talk%20about%20investment%20management';
   }
   if (topic === 'roth') {
+    document.getElementById('booking-title').innerHTML = 'Choose a time for your <em>free 15-minute Zoom call</em>';
+    document.title = 'Roth conversion call | Yields For You';
     link.href = 'https://calendly.com/d/cp3g-vqy-rt6/free-roth-conversion-analysis';
-    document.getElementById('booking-title').innerHTML = 'Your Roth <em>Conversion Analysis</em>';
+    document.getElementById('booking-topic').innerHTML = 'Your Roth <em>Conversion Analysis</em>';
     document.getElementById('next-call').textContent = 'No paperwork for this call. You decide afterward if you’d like the free Roth conversion analysis.';
     document.getElementById('calendar-label').hidden = true;
   }
@@ -218,7 +225,7 @@
   const agenda = document.querySelector('.call-agenda');
   if (topic === 'roth') agenda.hidden = true;
   if (example && topic === 'management') {
-    document.getElementById('booking-title').innerHTML = example === 'couple' ? '“Would you manage <em>our investments?”</em>' : '“Would you manage <em>my investments?”</em>';
+    document.getElementById('booking-topic').innerHTML = example === 'couple' ? '“Would you manage <em>our investments?”</em>' : '“Would you manage <em>my investments?”</em>';
     document.getElementById('focus-line').textContent = '“' + prompts[example] + '” Justin or Chaya will talk through the accounts, your choices and the fee.';
   }
   agenda.querySelectorAll('a').forEach(a => {
@@ -255,15 +262,40 @@
   url.searchParams.set('primary_color','8a5612');
   url.searchParams.set('hide_event_type_details','1');
   const host = document.getElementById('calendar');
+  const loading = document.getElementById('loading-calendar');
+  loading.hidden = false;
+  const fallback = document.getElementById('calendar-fallback');
+  const options = document.getElementById('calendar-options');
+  function calendarState(ready) {
+    loading.hidden = true;
+    fallback.hidden = ready;
+    link.className = ready ? 'text-link' : 'btn btn--gold';
+    link.textContent = ready ? 'Open Calendly separately' : 'Choose a time on Calendly';
+  }
+  // A blocked frame may never send a Calendly event. Keep the direct route accessible.
+  const watchdog = setTimeout(() => {
+    host.before(fallback, options);
+    calendarState(false);
+  }, 10000);
+  function unavailable() {
+    clearTimeout(watchdog);
+    host.hidden = true;
+    calendarState(false);
+  }
   window.addEventListener('message', function (event) {
     const frame = host.querySelector('iframe');
     if (!frame || event.origin !== 'https://calendly.com' || event.source !== frame.contentWindow) return;
     const events = {'calendly.event_type_viewed':'calendar_viewed', 'calendly.date_and_time_selected':'time_selected', 'calendly.event_scheduled':'intro_booked'};
     const name = event.data && event.data.event;
     if (Object.hasOwn(events, name)) {
+      clearTimeout(watchdog);
+      if (!fallback.hidden) host.after(fallback, options);
+      calendarState(true);
       (window.dataLayer = window.dataLayer || []).push({event:events[name], topic, example, ...tags});
       if (name === 'calendly.event_scheduled') {
-        document.getElementById('calendar-options').hidden = true;
+        options.hidden = true;
+        document.getElementById('calendar-label').hidden = true;
+        document.querySelector('.booking__intro').hidden = true;
         document.getElementById('reviewed').hidden = true;
         const next = document.getElementById('booked');
         next.hidden = false;
@@ -275,11 +307,16 @@
   const script = document.createElement('script');
   script.src = 'https://assets.calendly.com/assets/external/widget.js';
   script.onload = function () {
-    Calendly.initInlineWidget({url:url.href, parentElement:host, resize:true});
+    try {
+      Calendly.initInlineWidget({url:url.href, parentElement:host, resize:true});
+    } catch (_) {
+      unavailable();
+      return;
+    }
     const frame = host.querySelector('iframe');
     if (frame) frame.title = 'Choose a time for your free 15-minute Zoom call';
   };
-  script.onerror = function () { host.hidden = true; };
+  script.onerror = unavailable;
   document.head.appendChild(script);
 })();
 </script>

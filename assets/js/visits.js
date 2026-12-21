@@ -53,26 +53,18 @@
   }
   connectLinks();
   document.addEventListener('yfy:journey',connectLinks);
-  // Preserve the introductory invitation on guides. Keep the header aligned with a later decision.
+  // Comparing fees or reading a sample does not select a service.
   const questions = main.querySelector('details#questions');
-  const management = main.querySelector('a[href*="topic=management"]:not(.print-return a)');
   const headers = [...document.querySelectorAll('.mobile-call, .nav__book')].map(link => ({
     link, href:link.href, text:link.textContent, label:link.getAttribute('aria-label')
   }));
   function updateHeader() {
-    const comparing = management && (document.body.matches('.case-page, .fee-page') ||
-      (main.querySelector('#year-walk') && ['#fees','#fee-example','#year-one'].includes(location.hash)) ||
-      (document.body.matches('.review-page') && ['#choices','#compare'].includes(location.hash)));
     for (const {link, href, text, label} of headers) {
       const compact = link.classList.contains('mobile-call');
       if (questions?.open) {
         link.href = '#questions';
         link.textContent = compact ? 'Your review' : 'Your Questions Call';
         link.setAttribute('aria-label','Your Questions Call and proposal');
-      } else if (comparing) {
-        link.href = management.href;
-        link.textContent = compact ? 'Talk investments' : 'Talk about management';
-        link.setAttribute('aria-label','Talk about investment management');
       } else {
         link.href = href;
         link.textContent = text;
@@ -100,6 +92,9 @@
     player.addEventListener('play', () => track('episode_started', selectedExample), {once:true});
     panel.addEventListener('toggle', () => { if (!panel.open) player.pause(); });
   });
+  if (document.body.classList.contains('review-page')) {
+    track('sample_review_view', selectedExample);
+  }
   if (document.body.classList.contains('case-page')) {
     track('completed_example_view', selectedExample);
     main.querySelector('[data-change]').addEventListener('toggle', e => {
@@ -126,6 +121,8 @@
       const selected = new URL(link.href).searchParams.get('topic');
       const topic = ['family', 'income', 'roth', 'management', 'diy', 'solo', 'rmd', 'social-security'].includes(selected) ? selected : 'retirement';
       track('booking_clicked', context, {topic, example:selectedExample});
+    } else if (link.origin === location.origin && /\/sample-review\/(?:investor\/|solo\/)?$/.test(link.pathname) && link.pathname !== location.pathname) {
+      track('sample_review_click', selectedExample || (link.closest('.opinion') ? 'home' : 'site'));
     } else if (link.protocol === 'tel:' || link.hasAttribute('data-callback')) {
       track(link.protocol === 'tel:' ? 'office_phone_click' : 'callback_draft_click', selectedExample || 'site');
     } else if (link.hasAttribute('data-one-email')) {
