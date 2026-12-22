@@ -41,6 +41,15 @@
       const dest = new URL(link.href);
       if (dest.origin !== location.origin || !/^https?:$/.test(dest.protocol)) return;
       const path = dest.pathname;
+      if (document.body.classList.contains('free-plan') && path.endsWith('/book-a-call/')) {
+        // Leave the worksheet open and pass only its topic and approved campaign labels to the new tab.
+        dest.searchParams.set('topic', '321');
+        Object.entries(labels).forEach(([key, value]) => dest.searchParams.set(key, value));
+        link.href = dest.href;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        return;
+      }
       if (inReview && (path.endsWith('/compare-fees/') || link.matches('[data-after], .year-choice a'))) {
         dest.searchParams.set('from','review');
         link.href = dest.href;
@@ -140,8 +149,11 @@
       const placement = link.closest('header, footer, [id="next-step"], .opinion, section.tool, details, main');
       const context = placement?.id || placement?.tagName.toLowerCase() || 'site';
       const selected = new URL(link.href).searchParams.get('topic');
-      const topic = ['family', 'income', 'roth', 'management', 'planning', 'diy', 'solo', 'rmd', 'social-security'].includes(selected) ? selected : 'retirement';
+      const topic = ['321', 'family', 'income', 'roth', 'management', 'planning', 'diy', 'solo', 'rmd', 'social-security'].includes(selected) ? selected : 'retirement';
       track('booking_clicked', context, {topic, example:selectedExample});
+    } else if (link.origin === location.origin && link.pathname.endsWith('/free-321-retirement-plan/')) {
+      const source = document.body.classList.contains('home') ? 'home' : location.pathname.split('/').filter(Boolean).pop();
+      track('plan_321_click', link.closest('footer') ? 'footer' : source);
     } else if (link.origin === location.origin && /\/sample-review\/(?:investor\/|solo\/)?$/.test(link.pathname) && link.pathname !== location.pathname) {
       track('sample_review_click', selectedExample || (document.body.classList.contains('home') ? 'home' : 'site'));
     } else if (link.protocol === 'tel:' || link.hasAttribute('data-callback')) {
