@@ -71,7 +71,7 @@
       <h3>Which account would pay the tax?</h3>
       <p>Would that leave enough for next year’s bills? We’d check both, then revisit the decision with you before year-end.</p>
       <a href="/yields4u-site/book-a-call/?topic=roth" class="btn btn--gold">Talk through my Roth decision</a>
-      <p class="tool-reading"><a class="text-link" href="/yields4u-site/sample-review/">See the written review and what we’d handle &rarr;</a></p>
+      <p class="tool-reading"><a class="text-link" href="/yields4u-site/the-321-retirement-plan/#taxes">See how we compare two tax years &rarr;</a></p>
       <p class="tool-reading"><a class="text-link" href="/yields4u-site/resources/#roth-reading">Read the three Roth questions &rarr;</a></p>
     </div>
   </section>
@@ -117,7 +117,15 @@
   <section class="tool" id="stress-test" aria-labelledby="stress-heading">
     <h2 id="stress-heading">What if the market drops <em>before the money arrives?</em></h2>
     <p id="comparison-intro" hidden>Start with 1,000 shares at $100 and $45,000 in cash. If the price falls to $75, what would be left after a year of withdrawals?</p>
-    <p data-cd>Say you need $3,000 a month from savings. Your CD comes due in two months. Would you need to sell anything in the meantime?</p>
+    <p data-cd>Your CD comes due in two months. Would you need to sell anything to cover the bills until then?</p>
+    <div id="gap-choice" class="online-only" hidden>
+      <p>Your paycheck worksheet shows an after-tax gap. This tool leaves out taxes, so adjust the withdrawal if needed. Your other inputs stay the same.</p>
+      <div class="btn-row">
+        <button type="button" id="try-gap" class="btn btn--outline"></button>
+        <button type="button" id="try-example" class="reset-tool restore">Use the $3,000 example</button>
+      </div>
+    </div>
+    <p id="withdrawal-source">This example starts with a $3,000 monthly withdrawal.</p>
     <div class="worksheet" id="stress-inputs">
       <div>
         <label>Monthly withdrawal ($)<input type="text" id="need" inputmode="decimal" autocomplete="off" value="3000"></label>
@@ -159,9 +167,9 @@
     <div class="tool-end">
       <h3>Who checks when it’s time to refill the cash?</h3>
       <p>Who would know if the deposit was late? If we manage the account, we’d work out what to keep available, what to draw on next and what you’d still check yourself.</p>
-      <a href="/yields4u-site/book-a-call/?topic=diy" class="btn btn--gold">Talk through my numbers</a>
-      <p class="tool-reading"><a class="text-link" href="/yields4u-site/sample-review/investor/#compare">Compare planning and management for the same investments &rarr;</a></p>
-      <p class="tool-reading"><a class="text-link" href="/yields4u-site/decision-sheet/investor/">Write down the rules for someone else &rarr;</a></p>
+      <a href="/yields4u-site/book-a-call/" class="btn btn--gold">Talk through my numbers</a>
+      <p class="tool-reading"><a class="text-link" data-compare href="/yields4u-site/sample-review/investor/#choices">Compare the work and fees for planning and management &rarr;</a></p>
+      <p class="tool-reading"><a class="text-link" data-sheet href="/yields4u-site/decision-sheet/investor/">Write down who will handle each step &rarr;</a></p>
     </div>
   </section>
   <section class="tool" id="family" aria-labelledby="family-heading">
@@ -295,7 +303,7 @@
     </div>
   </div>
 </footer>
-<script src="/yields4u-site/assets/js/visits.js?v=5f680675"></script>
+<script src="/yields4u-site/assets/js/visits.js?v=0f256883"></script>
 <script>
   (function () {
     // Open the correct topic before positioning an incoming deep link.
@@ -438,19 +446,47 @@
   nav.addEventListener('click', function (event) {
     if (event.target.closest('a')) nav.closest('details').open = false;
   });
-  function selectTool() {
+  function selectTool(event) {
     const panel = panels.find(item => '#' + item.id === location.hash) || panels.find(item => !item.hidden) || panels[0];
     panels.forEach(item => item.hidden = item !== panel);
     nav.querySelectorAll('a').forEach(a => {
       if (a.hash === '#' + panel.id) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
     });
+    // The destination was hidden when the browser attempted to jump to its hash.
+    if (event && location.hash === '#' + panel.id) {
+      const heading = panel.querySelector('h2');
+      heading.tabIndex = -1;
+      heading.focus({preventScroll:true});
+      panel.scrollIntoView({block:'start', behavior:'instant'});
+    }
   }
   selectTool();
   window.addEventListener('hashchange', selectTool);
   const money = new Intl.NumberFormat('en-US', {style:'currency',currency:'USD',maximumFractionDigits:2,minimumFractionDigits:0});
   const amounts = [...document.querySelectorAll('#income .worksheet input')];
+  // Keep worksheet amounts in the DOM of this tab. Never overwrite an edit on navigation.
+  const choice = document.getElementById('gap-choice');
+  const tryGap = document.getElementById('try-gap');
+  const need = document.getElementById('need');
+  const source = document.getElementById('withdrawal-source');
+  const original = source.textContent;
+  let monthlyGap;
+  function setWithdrawal(value, label) {
+    need.value = value;
+    need.dispatchEvent(new Event('input', {bubbles:true}));
+    source.textContent = label;
+    need.focus();
+  }
+  tryGap.addEventListener('click', () => {
+    if (!choice.hidden) setWithdrawal(monthlyGap, 'Using your monthly gap of ' + money.format(monthlyGap) + ' as the withdrawal.');
+  });
+  document.getElementById('try-example').addEventListener('click', () => setWithdrawal(need.defaultValue, original));
+  need.addEventListener('input', () => { source.textContent = 'Using the monthly withdrawal you entered.'; });
+  document.getElementById('reset-stress').addEventListener('click', () => { source.textContent = original; });
   function calculate() {
+    choice.hidden = true;
+    monthlyGap = null;
     const values = amounts.map(input => {
       const raw = input.value.trim().replace(/^\$\s*/, '');
       const valid = !input.value.trim() || /^(?:\d{1,10}|\d{1,3}(?:,\d{3}){1,2})(?:\.\d{0,2})?$/.test(raw);
@@ -463,6 +499,11 @@
     if (values.some(Number.isNaN)) { gap.textContent = 'Enter positive dollar amounts with up to two decimal places.'; return; }
     if (!amounts[0].value.trim()) { gap.textContent = 'Start with your monthly spending.'; return; }
     const net = values.reduce((difference, value) => difference - value);
+    if (net > 0 && net <= 999999 * 100) {
+      monthlyGap = net / 100;
+      tryGap.textContent = 'Try my ' + money.format(monthlyGap) + ' monthly gap';
+      choice.hidden = false;
+    }
     gap.textContent = net === 0 ? 'Your income matches your spending.' : money.format(Math.abs(net)/100) + (net > 0 ? ' to cover each month' : ' left each month');
     annual.textContent = net === 0 ? '' : money.format(Math.abs(net)*12/100) + (net > 0 ? ' to cover over 12 months.' : ' left over 12 months.');
   }

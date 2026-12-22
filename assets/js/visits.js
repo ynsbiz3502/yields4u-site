@@ -32,13 +32,21 @@
     Object.hasOwn(topics, requested) ? requested : location.hash === '#stress-test' ? 'investor' : '');
   window.yfyExample = selectedExample;
   const suffix = selectedExample && selectedExample !== 'couple' ? selectedExample + '/' : '';
-  // Only carry the selected example in links. A fresh visit starts with no saved preference.
+  // Only an explicit return from the Questions Call starts a proposal review.
+  const proposal = main.querySelector('.route-proposal a, a[data-proposal]');
+  const inReview = !!proposal && query.get('from') === 'review';
+  // Carry context on relevant links only. A fresh visit has no saved preference.
   function connectLinks() {
     document.querySelectorAll('a[href]').forEach(link => {
       const dest = new URL(link.href);
       if (dest.origin !== location.origin || !/^https?:$/.test(dest.protocol)) return;
       const path = dest.pathname;
+      if (inReview && (path.endsWith('/compare-fees/') || link.matches('[data-after], .year-choice a'))) {
+        dest.searchParams.set('from','review');
+        link.href = dest.href;
+      }
       if (link.matches('[data-sheet], [data-compare], [data-after]')) {
+        if (!selectedExample && link.closest('#stress-test')) return;
         if (link.matches('[data-after]') && link.closest('#questions')) dest.searchParams.set('from','review');
         dest.pathname = path.replace(/(decision-sheet|sample-review|after-your-review)\/(?:solo\/|investor\/)?$/, '$1/' + suffix);
         link.href = dest.href;
@@ -54,16 +62,13 @@
   }
   connectLinks();
   document.addEventListener('yfy:journey',connectLinks);
-  // The follow-up example can also be opened by a new visitor.
-  const inReview = main.querySelector('.route-proposal') && query.get('from') === 'review';
   if (inReview) {
-    const action = main.querySelector('.route-proposal a');
-    action.className = 'btn btn--gold';
-    main.querySelectorAll('.year-choice a').forEach(link => {
-      const dest = new URL(link.href);
-      dest.searchParams.set('from','review');
-      link.href = dest.href;
-    });
+    proposal.className = 'btn btn--gold';
+    if (proposal.hasAttribute('data-proposal')) {
+      proposal.textContent = 'Go over my written proposal →';
+      proposal.parentElement.querySelector('[data-intro]').hidden = true;
+      proposal.parentElement.prepend(proposal);
+    }
   }
   // Comparing fees or reading a sample does not select a service.
   const questions = main.querySelector('details#questions');
@@ -74,7 +79,7 @@
     for (const {link, href, text, label} of headers) {
       const compact = link.classList.contains('mobile-call');
       if (inReview) {
-        link.href = main.querySelector('.route-proposal a').href;
+        link.href = proposal.href;
         link.textContent = compact ? 'Your proposal' : 'Go over your proposal';
         link.setAttribute('aria-label', 'Go over your written proposal');
       } else if (questions?.open) {
@@ -138,7 +143,7 @@
       const topic = ['family', 'income', 'roth', 'management', 'planning', 'diy', 'solo', 'rmd', 'social-security'].includes(selected) ? selected : 'retirement';
       track('booking_clicked', context, {topic, example:selectedExample});
     } else if (link.origin === location.origin && /\/sample-review\/(?:investor\/|solo\/)?$/.test(link.pathname) && link.pathname !== location.pathname) {
-      track('sample_review_click', selectedExample || (link.closest('.review-intro') ? 'home' : 'site'));
+      track('sample_review_click', selectedExample || (document.body.classList.contains('home') ? 'home' : 'site'));
     } else if (link.protocol === 'tel:' || link.hasAttribute('data-callback')) {
       track(link.protocol === 'tel:' ? 'office_phone_click' : 'callback_draft_click', selectedExample || 'site');
     } else if (link.hasAttribute('data-one-email')) {
