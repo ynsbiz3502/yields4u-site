@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/yields4u-site/assets/css/colors_and_type.css?v=ae2fcd4f">
-<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=8f37cb59">
+<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=0b890136">
 </head>
 <body class="tools">
 <a class="skip" href="#main">Skip to content</a>
@@ -116,19 +116,27 @@
   </section>
   <section class="tool" id="stress-test" aria-labelledby="stress-heading">
     <h2 id="stress-heading">What if the market drops <em>before the money arrives?</em></h2>
-    <p>Say you need $3,000 a month from savings. Your CD comes due in two months. Would you need to sell anything in the meantime?</p>
+    <p id="comparison-intro" hidden>Start with 1,000 shares at $100 and $45,000 in cash. If the price falls to $75, what would be left after a year of withdrawals?</p>
+    <p data-cd>Say you need $3,000 a month from savings. Your CD comes due in two months. Would you need to sell anything in the meantime?</p>
     <div class="worksheet" id="stress-inputs">
       <div>
         <label>Monthly withdrawal ($)<input type="text" id="need" inputmode="decimal" autocomplete="off" value="3000"></label>
         <label>Cash set aside for these bills ($)<input type="text" id="reserve" inputmode="decimal" autocomplete="off" value="0"></label>
-        <label>CD proceeds available to spend ($)<input type="text" id="maturity" inputmode="decimal" autocomplete="off" value="9000"></label>
-        <label>Months until you can use the CD (0–12)<input type="text" id="wait-months" inputmode="numeric" autocomplete="off" value="2"></label>
+        <label data-cd>CD proceeds available to spend ($)<input type="text" id="maturity" inputmode="decimal" autocomplete="off" value="9000"></label>
+        <label data-cd>Months until you can use the CD (0–12)<input type="text" id="wait-months" inputmode="numeric" autocomplete="off" value="2"></label>
         <label>Market drop (0–90%)<input type="text" id="decline" inputmode="decimal" autocomplete="off" value="25"></label>
       </div>
       <div class="worksheet-result" aria-live="polite" aria-atomic="true">
-        <div class="eyebrow">Before the CD comes due</div>
+        <div class="eyebrow" id="stress-label">Before the CD comes due</div>
         <output id="bridge" for="need reserve maturity wait-months decline"></output>
         <p id="bridge-explain"></p>
+        <div id="cash-compare" hidden>
+          <dl class="cash-options">
+            <div><dt>Sell shares first</dt><dd id="sell-first"></dd></div>
+            <div><dt>Use cash first</dt><dd id="cash-first"></dd></div>
+          </dl>
+          <p id="cash-cover"></p>
+        </div>
         <div id="share-compare" hidden>
           <h3>Shares needed over 12 months</h3>
           <p>Drop before the first withdrawal<br><strong id="early-shares"></strong></p>
@@ -140,9 +148,14 @@
       </div>
     </div>
     <div class="tool-buttons" hidden><button class="btn btn--outline print-tool" type="button">Print this example</button><button id="reset-stress" type="button" class="reset-tool restore">Restore example</button></div>
-    <p class="online-only">Your figures stay in this tab. Try setting cash to $6,000. What changes if the CD comes due one month later?</p>
-    <p>Both examples start at $100 a share. The price drops once and stays there. Each month uses available cash first, then sells just enough shares for the gap. CD money joins the cash after the number of months you enter. A zero means it’s available now.</p>
-    <p>We assume enough shares to sell, allow fractional shares and round displayed shares to two decimal places. We leave out taxes, costs, interest and other price changes. This example tests timing. It can’t tell you what to sell.</p>
+    <div id="comparison-notes" hidden>
+      <p>Both choices start with 1,000 shares and the cash you entered. The price falls once before the first withdrawal, then stays level. If the first source runs out, we use the other. We allow fractional shares and round displayed shares to two decimal places. Taxes, costs, interest and later price changes are excluded.</p>
+      <p class="online-only">Your figures stay in this tab. <a class="text-link" href="/yields4u-site/retirement-tools/#stress-test">Try a different example with a CD coming due &rarr;</a></p>
+    </div>
+    <p data-cd class="online-only">Your figures stay in this tab. Try setting cash to $6,000. What changes if the CD comes due one month later?</p>
+    <p data-cd>Both examples start at $100 a share. The price drops once and stays there. Each month uses available cash first, then sells just enough shares for the gap. CD money joins the cash after the number of months you enter. A zero means it’s available now.</p>
+    <p data-cd>We assume enough shares to sell, allow fractional shares and round displayed shares to two decimal places. We leave out taxes, costs, interest and other price changes. This example tests timing. It can’t tell you what to sell.</p>
+    <p data-cd class="online-only"><a class="text-link" href="/yields4u-site/retirement-tools/?scenario=withdrawal#stress-test">Compare selling shares with using cash &rarr;</a></p>
     <div class="tool-end">
       <h3>Who checks when it’s time to refill the cash?</h3>
       <p>Who would know if the deposit was late? If we manage the account, we’d work out what to keep available, what to draw on next and what you’d still check yourself.</p>
@@ -282,7 +295,7 @@
     </div>
   </div>
 </footer>
-<script src="/yields4u-site/assets/js/visits.js?v=fa62676b"></script>
+<script src="/yields4u-site/assets/js/visits.js?v=48e3d111"></script>
 <script>
   (function () {
     // Open the correct topic before positioning an incoming deep link.
@@ -332,6 +345,38 @@
   const money = new Intl.NumberFormat('en-US',{style:'currency', currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2});
   const shares = new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
   const rules = [[0.01,999999],[0,999999999],[0,999999999],[0,12],[0,90]];
+  // Use the Services illustration only when explicitly selected. Other links keep the CD exercise.
+  const compare = new URLSearchParams(location.search).get('scenario') === 'withdrawal';
+  if (compare) {
+    get('stress-heading').textContent = 'Sell shares or use cash?';
+    get('stress-label').textContent = 'A year of withdrawals';
+    get('comparison-intro').hidden = get('comparison-notes').hidden = false;
+    document.querySelectorAll('#stress-test [data-cd]').forEach(el => { el.hidden = true; });
+    for (const [id,value] of Object.entries({reserve:'45000',maturity:'0','wait-months':'0'})) {
+      get(id).defaultValue = get(id).value = value;
+    }
+  }
+  function compareSources(need, reserve, low) {
+    // Use cents until formatting. The share balance starts at 1,000 in both cases.
+    const annual = 12 * need;
+    const stock = 1000 * low;
+    const gap = Math.max(0,annual - stock - reserve);
+    get('bridge').textContent = money.format(annual/100) + ' for the year';
+    get('bridge-explain').textContent = 'At ' + money.format(low/100) + ' a share, here’s what remains after covering as much as possible.';
+    function balance(id,sold) {
+      const left = Math.max(0,reserve - (annual - sold));
+      const units = shares.format(sold / low);
+      get(id).textContent = units + ' shares sold. ' + shares.format((stock - sold) / low) + ' shares and ' + money.format(left/100) + ' in cash left.';
+      return left;
+    }
+    balance('sell-first',Math.min(annual,stock));
+    const remaining = balance('cash-first',Math.min(stock,Math.max(0,annual-reserve)));
+    const months = Math.floor(remaining / need);
+    get('cash-cover').textContent = gap ? 'Both choices leave ' + money.format(gap/100) + ' still to cover this year.' :
+      months ? 'Using cash first leaves enough cash for ' + months.toLocaleString('en-US') + ' more full ' + (months === 1 ? 'month.' : 'months.') :
+      'Using cash first leaves less than one month of bills in cash.';
+    get('cash-compare').hidden = false;
+  }
   function update() {
     const inputs = fields.map((el,i) => {
       const v = el.value.trim();
@@ -347,11 +392,13 @@
     const chart = get('share-compare');
     if (bad !== -1) {
       chart.hidden = true;
+      get('cash-compare').hidden = true;
       out.textContent = 'Check ' + fields[bad].parentElement.textContent.split(' (')[0].toLowerCase() + '.';
       note.textContent = 'Enter ' + (bad === 3 ? 'a whole number' : 'a number') + ' from ' + rules[bad].join(' to ') + '.';
       return;
     }
     const [need, reserve, cd, wait, drop] = inputs.map((n,i) => i < 3 ? Math.round(n*100) : n);
+    if (compare) return compareSources(need,reserve,Math.round((100-drop)*100));
     const before = Math.max(0,need*wait-reserve);
     out.textContent = before ? money.format(before/100) + ' still to cover.' : 'No gap before the CD is available.';
     const low = Math.round((100-drop)*100);

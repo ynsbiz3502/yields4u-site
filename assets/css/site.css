@@ -1108,17 +1108,17 @@ main #calendar-options a { white-space:nowrap; }
 }
 .first-call-team h2 { font: 600 clamp(20px, 4.8vw, 30px)/1.16 var(--font-serif); margin: 0; }
 .first-call-team .person__role { font-size: clamp(12px, 2.9vw, 14px); margin-top: 7px; }
-.first-call-team a { margin-top: auto; padding-block: 6px; min-height: 44px; }
-.lookup-note { font-size: 16px; color: var(--ink-600); border-top: 1px solid var(--border); padding-top: 12px; }
+.advisor-lookup { border-top: 1px solid var(--border); margin-top: 24px; padding: 22px 0 5px; }
+.advisor-lookup h2 { font-size: clamp(24px,3vw,30px); margin-bottom: 10px; }
 .exchange-photo { margin: 20px 0; }
 .exchange-photo img { border-radius: 5px; }
 @media (max-width: 540px) {
-  .first-call-team article > p:not(.person__role), .first-call-team a { font-size: 16px; line-height: 1.45; }
+  .first-call-team article > p:not(.person__role) { font-size: 16px; line-height: 1.45; }
   .first-call-team img { width: min(100%, 140px); }
 }
 @media (max-width: 359px) {
   .first-call-team h2 { font-size: 18px; }
-  .first-call-team article > p:not(.person__role), .first-call-team a { font-size: 15px; }
+  .first-call-team article > p:not(.person__role) { font-size: 15px; }
 }
 
 .service-roles, .cash-options {
@@ -1255,10 +1255,6 @@ main #calendar-options a { white-space:nowrap; }
 .quick-answers h2 { font-size: clamp(23px,1.8vw,26px); margin: 0 0 10px; }
 .quick-answers p { font-size: 18px; line-height: 1.45; margin: 0; }
 .quick-answers a { text-decoration: underline; text-underline-offset: 3px; }
-.fee-breakdown { background: var(--paper-100); margin: 20px 0; padding: 12px 22px; }
-.fee-breakdown div { display: flex; justify-content: space-between; align-items: baseline; gap: 1em; padding: 10px 0; }
-.fee-breakdown dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
-.fee-breakdown div:last-child { font-weight: 700; border-top: 1px solid var(--gold-600); }
 @media (max-width:1100px) {
   .opening { gap: 4%; }
   .opening__faces img { width: 48px; height: 48px; }
@@ -1286,7 +1282,6 @@ main #calendar-options a { white-space:nowrap; }
   .reserve__chart div { font-size: 16px; margin-top: 9px; row-gap: 4px; }
   .reserve__chart div::before, .reserve__chart div::after { height: 14px; }
   .quick-answers { padding: 26px 0; }
-  .fee-breakdown { padding: 8px 14px; }
 }
 
 /* Scheduling comes before follow-up requests. Keep a direct link if the widget fails. */
@@ -1308,4 +1303,46 @@ main #calendar-options a { white-space:nowrap; }
   .booking main .booking__intro p { font-size: 17px; }
   .booking .booking__intro h1 { margin-top: 4px; font-size: 27px; }
   .booking main #calendar-label { font-size: 15px; }
+}
+
+/* Compare identical costs across both services. */
+.fee-breakdown {
+  width: 100%; margin: 22px 0 12px; border-collapse: collapse;
+  background: var(--paper-100); color: var(--ink-900);
+  font: 500 clamp(16px, 2vw, 18px)/1.32 var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.fee-breakdown caption { text-align: left; margin-bottom: 10px; font-weight: 700; }
+.fee-breakdown :is(th,td) { padding: 12px 16px; text-align: right; border-bottom: 1px solid var(--border); }
+.fee-breakdown th:first-child { text-align: left; }
+.fee-breakdown thead th { color: white; background: #202321; font-weight: 600; }
+.fee-breakdown tbody th { font-weight: 500; }
+.fee-breakdown .fee-total > * { background: #f8e6bd; font-weight: 700; }
+.fee-gap { margin-bottom: 8px; }
+.fee-basis { font-size: 16px; color: var(--ink-600); }
+.plan-year { padding-left: 18px; border-left: 3px solid var(--gold-400); margin: 20px 0 32px; }
+.plan-year h3 { margin: 0 0 8px; }
+.decision-routes { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+.decision-routes p { margin: 0 0 8px; }
+.decision-routes a { display: inline-block; }
+#cash-compare .cash-options { grid-template-columns: 1fr; gap: 12px; }
+@media (max-width:640px) {
+  .fee-breakdown :is(th,td) { padding: 11px 7px; }
+  .fee-breakdown { font-size: clamp(14px, 4vw, 17px); }
+  .decision-routes { grid-template-columns: 1fr; }
+  .year-choice { gap: 4px 15px; font-size: 16px; }
+}
+@media (max-width:360px) {
+  .fee-breakdown :is(th,td) { padding: 10px 5px; }
+  .year-choice { gap: 4px 12px; font-size: 15px; }
+}
+@media print {
+  .review-page:not(.case-page) main p { margin: 3.5pt 0; line-height: 1.21; }
+  .review-page:not(.case-page) main .answer-lines p { margin-top: 9pt; }
+  .review-page:not(.case-page) main .print-return { padding-top: 4pt; margin-top: 6pt; font-size: 10pt; }
+  .review-page:not(.case-page) main h2 { margin-top: 6pt; }
+  .review-page main .fee-breakdown { font-size: 10.5pt; margin: 4pt 0; break-inside: avoid; }
+  .review-page main .fee-breakdown :is(th,td) { padding: 2pt 5pt; color: #18293b; background: white; border-bottom: 0.6pt solid #ccc; }
+  .review-page main .fee-breakdown caption { margin: 0 0 2pt; }
+  .review-page main .fee-basis { font-size: 10pt; }
 }

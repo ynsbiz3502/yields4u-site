@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/yields4u-site/assets/css/colors_and_type.css?v=ae2fcd4f">
-<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=8f37cb59">
+<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=0b890136">
 </head>
 <body class="booking">
 <a class="skip" href="#main">Skip to content</a>
@@ -51,6 +51,7 @@
       <a href="?topic=family">Planning together</a>
       <a href="?topic=diy">I manage my investments</a>
       <a href="?topic=solo">Planning on my own</a>
+      <a href="?topic=planning">I want a plan and will place my own trades</a>
       <a href="?topic=management">Managing my investments for me</a>
       <a href="?topic=retirement">I’m still figuring it out</a>
     </nav>
@@ -120,7 +121,7 @@
     </div>
   </div>
 </footer>
-<script src="/yields4u-site/assets/js/visits.js?v=fa62676b"></script>
+<script src="/yields4u-site/assets/js/visits.js?v=48e3d111"></script>
 <script>
   (function () {
     // Open the correct topic before positioning an incoming deep link.
@@ -170,6 +171,7 @@
     solo: 'You can meet Justin or Chaya on your own or bring someone you trust. We’ll start with the decision you’d like help with first.',
     rmd: 'Justin or Chaya will ask what you’ve already taken out this year and how the rest of your withdrawal fits in with your bills and taxes.',
     'social-security': 'Tell Justin or Chaya which two starting ages you’re weighing. We’ll talk through what would pay the bills in between.',
+    planning: 'Justin or Chaya will explain the $500 monthly plan. You keep your accounts, place trades and arrange withdrawals.',
     management: 'Tell Justin or Chaya what you’d like us to take off your plate. We’ll talk about which accounts we’d manage, what you’d still decide and how we’d work out your fee.',
     income: 'Justin or Chaya will ask how you cover your bills today and explain what we’d check if the market dropped. No questions to prepare.',
     family: 'Justin or Chaya will start with what each of you would have to live on alone. Come together or on your own. No questions to prepare.',
@@ -194,7 +196,7 @@
     document.getElementById('focus-line').textContent = topics[topic];
     document.getElementById('next-call').textContent = 'Meet on Zoom. No paperwork. A free written review is optional afterward.';
   }
-  const headings = {diy:'A second set of <em>eyes</em>', solo:'Planning <em>on my own</em>', family:'Planning <em>together</em>', income:'My retirement <em>paycheck</em>', rmd:'My required <em>withdrawal</em>', 'social-security':'When to start <em>Social Security</em>'};
+  const headings = {planning:'Financial planning <em>only</em>', diy:'A second set of <em>eyes</em>', solo:'Planning <em>on my own</em>', family:'Planning <em>together</em>', income:'My retirement <em>paycheck</em>', rmd:'My required <em>withdrawal</em>', 'social-security':'When to start <em>Social Security</em>'};
   if (Object.hasOwn(headings, topic)) {
     const title = document.getElementById('booking-topic');
     title.innerHTML = headings[topic];
@@ -215,7 +217,9 @@
     document.getElementById('next-call').textContent = 'No paperwork for this call. You decide afterward if you’d like the free Roth conversion analysis.';
     document.getElementById('calendar-label').hidden = true;
   }
-  const prompts = {couple:'What would each of us still have to do?',investor:'Which accounts would I keep managing?',solo:'Who would help me if a payment was late?'};
+  const prompts = topic === 'planning'
+    ? {couple:'Could either of us follow the plan alone?', investor:'Which account should I draw from first?', solo:'How would I budget for help at home?'}
+    : {couple:'What would each of us still have to do?',investor:'Which accounts would I keep managing?',solo:'Who would help me if a payment was late?'};
   if (example && topic !== 'roth') {
     const question = document.getElementById('bring-question');
     question.textContent = 'One question to bring along if you like. “' + prompts[example] + '”';
@@ -224,6 +228,14 @@
   }
   const agenda = document.querySelector('.call-agenda');
   if (topic === 'roth') agenda.hidden = true;
+  if (topic === 'planning') {
+    if (example) document.getElementById('focus-line').textContent = '“' + prompts[example] + '” Justin or Chaya will explain the $500 monthly plan. You keep control of trades and withdrawals.';
+    const next = document.querySelector('#booked-example a');
+    next.href = '../the-321-retirement-plan/' + (example ? '?example=' + example : '') + '#planning-year';
+    next.removeAttribute('data-after');
+    next.textContent = 'See your first year with planning only';
+    document.getElementById('booked-example').hidden = false;
+  }
   if (example && topic === 'management') {
     document.getElementById('booking-topic').innerHTML = example === 'couple' ? '“Would you manage <em>our investments?”</em>' : '“Would you manage <em>my investments?”</em>';
     document.getElementById('focus-line').textContent = '“' + prompts[example] + '” Justin or Chaya will talk through the accounts, your choices and the fee.';
@@ -232,21 +244,22 @@
     const dest = new URL(a.href);
     const next = dest.searchParams.get('topic');
     dest.searchParams.delete('example');
-    // A manager comparison should keep both the service and household choice.
-    if (next === 'management' && example) dest.searchParams.set('example', example);
-    if (topic === 'management' && ['family','diy','solo'].includes(next)) {
+    // Keep the visitor's household when changing services, and vice versa.
+    const service = topic === 'management' || topic === 'planning';
+    if (['management','planning'].includes(next) && example) dest.searchParams.set('example', example);
+    if (service && ['family','diy','solo'].includes(next)) {
       const kind = {family:'couple',diy:'investor',solo:'solo'}[next];
-      dest.searchParams.set('topic', 'management');
+      dest.searchParams.set('topic', topic);
       dest.searchParams.set('example', kind);
       a.textContent = prompts[kind];
       if (kind === example) a.setAttribute('aria-current','page');
     }
-    if (topic === 'management' && next === 'management') {
-      a.textContent = 'Talk through the fee and the work';
+    if (service && next === topic) {
+      a.textContent = topic === 'planning' ? 'What the planning fee covers' : 'Talk through the fee and the work';
       dest.searchParams.delete('example');
     }
     a.href = dest.href;
-    if (next === topic && !(topic === 'management' && example)) a.setAttribute('aria-current','page');
+    if (next === topic && !(service && example)) a.setAttribute('aria-current','page');
   });
   const email = document.getElementById('call-email');
   const request = new URL(email.href);

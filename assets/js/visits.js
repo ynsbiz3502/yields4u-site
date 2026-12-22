@@ -39,6 +39,7 @@
       if (dest.origin !== location.origin || !/^https?:$/.test(dest.protocol)) return;
       const path = dest.pathname;
       if (link.matches('[data-sheet], [data-compare], [data-after]')) {
+        if (link.matches('[data-after]') && link.closest('#questions')) dest.searchParams.set('from','review');
         dest.pathname = path.replace(/(decision-sheet|sample-review|after-your-review)\/(?:solo\/|investor\/)?$/, '$1/' + suffix);
         link.href = dest.href;
         return;
@@ -53,6 +54,17 @@
   }
   connectLinks();
   document.addEventListener('yfy:journey',connectLinks);
+  // The follow-up example can also be opened by a new visitor.
+  const inReview = main.querySelector('.route-proposal') && query.get('from') === 'review';
+  if (inReview) {
+    const action = main.querySelector('.route-proposal a');
+    action.className = 'btn btn--gold';
+    main.querySelectorAll('.year-choice a').forEach(link => {
+      const dest = new URL(link.href);
+      dest.searchParams.set('from','review');
+      link.href = dest.href;
+    });
+  }
   // Comparing fees or reading a sample does not select a service.
   const questions = main.querySelector('details#questions');
   const headers = [...document.querySelectorAll('.mobile-call, .nav__book')].map(link => ({
@@ -61,7 +73,11 @@
   function updateHeader() {
     for (const {link, href, text, label} of headers) {
       const compact = link.classList.contains('mobile-call');
-      if (questions?.open) {
+      if (inReview) {
+        link.href = main.querySelector('.route-proposal a').href;
+        link.textContent = compact ? 'Your proposal' : 'Go over your proposal';
+        link.setAttribute('aria-label', 'Go over your written proposal');
+      } else if (questions?.open) {
         link.href = '#questions';
         link.textContent = compact ? 'Your review' : 'Your Questions Call';
         link.setAttribute('aria-label','Your Questions Call and proposal');
@@ -119,7 +135,7 @@
       const placement = link.closest('header, footer, [id="next-step"], .opinion, section.tool, details, main');
       const context = placement?.id || placement?.tagName.toLowerCase() || 'site';
       const selected = new URL(link.href).searchParams.get('topic');
-      const topic = ['family', 'income', 'roth', 'management', 'diy', 'solo', 'rmd', 'social-security'].includes(selected) ? selected : 'retirement';
+      const topic = ['family', 'income', 'roth', 'management', 'planning', 'diy', 'solo', 'rmd', 'social-security'].includes(selected) ? selected : 'retirement';
       track('booking_clicked', context, {topic, example:selectedExample});
     } else if (link.origin === location.origin && /\/sample-review\/(?:investor\/|solo\/)?$/.test(link.pathname) && link.pathname !== location.pathname) {
       track('sample_review_click', selectedExample || (link.closest('.opinion') ? 'home' : 'site'));
