@@ -151,9 +151,11 @@
       const selected = new URL(link.href).searchParams.get('topic');
       const topic = ['321', 'family', 'income', 'roth', 'management', 'planning', 'diy', 'solo', 'rmd', 'social-security'].includes(selected) ? selected : 'retirement';
       track('booking_clicked', context, {topic, example:selectedExample});
-    } else if (link.origin === location.origin && link.pathname.endsWith('/free-321-retirement-plan/')) {
+    } else if (link.origin === location.origin && /\/(?:60-second|free-321)-retirement-plan\/$/.test(link.pathname)) {
       const source = document.body.classList.contains('home') ? 'home' : location.pathname.split('/').filter(Boolean).pop();
-      track('plan_321_click', link.closest('footer') ? 'footer' : source);
+      track('plan_321_click', link.closest('footer') ? 'footer' : source, {
+        destination: link.pathname.endsWith('/60-second-retirement-plan/') ? 'typeform' : 'worksheet'
+      });
     } else if (link.origin === location.origin && /\/sample-review\/(?:investor\/|solo\/)?$/.test(link.pathname) && link.pathname !== location.pathname) {
       track('sample_review_click', selectedExample || (location.pathname.endsWith('/resources/') ? 'resources' : 'site'));
     } else if (link.protocol === 'tel:' || link.hasAttribute('data-callback')) {
