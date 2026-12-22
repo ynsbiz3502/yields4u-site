@@ -27,7 +27,7 @@ img { max-width: 100%; height: auto; display: block; }
 .nav .btn { padding: 10px 18px; border-bottom: 0; white-space: normal; }
 .nav-toggle { display: none; background: none; border: 1px solid var(--border-strong); border-radius: var(--radius-md); font: 600 14px var(--font-sans); padding: 8px 12px; color: var(--ink-900); cursor: pointer; }
 
-@media (max-width: 1180px) {
+@media (max-width: 1010px) {
   .nav-toggle { display: block; }
   .nav { display: none; position: absolute; left: 0; right: 0; top: 76px; background: var(--paper-50); flex-direction: column; align-items: stretch; gap: 0; padding: var(--space-3) var(--space-5) var(--space-5); border-bottom: 1px solid var(--paper-200); box-shadow: var(--shadow-md); }
   .nav.is-open { display: flex; }
@@ -181,7 +181,7 @@ h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--gold-700); }
 .faq summary { cursor: pointer; font-family: var(--font-sans); font-weight: 700; font-size: 19px; list-style: none; display: flex; justify-content: space-between; gap: var(--space-4); }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; font-family: var(--font-serif); font-size: 28px; line-height: 1; color: var(--gold-500); }
-.faq details[open] summary::after { content: "\2212"; }
+.faq details[open] > summary::after { content: "\2212"; }
 .faq details p { margin: var(--space-4) 0 0; color: var(--ink-700); }
 
 /* ---------- Books ---------- */
@@ -342,7 +342,7 @@ h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--gold-700); }
 .nav .nav-resources__menu a { display: block; padding: 11px 14px; border: 0; border-radius: 4px; white-space: normal; line-height: 1.4; }
 .nav .nav-resources__menu a:hover, .nav .nav-resources__menu a[aria-current="page"] { background: var(--paper-100); }
 .footer__utility { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); margin-top: var(--space-6); font-size: 14px; }
-@media (max-width: 1180px) {
+@media (max-width: 1010px) {
   .nav.is-open { max-height: calc(100vh - 76px); max-height: calc(100dvh - 76px); overflow-y: auto; overscroll-behavior: contain; }
   .nav .nav__book { order: -1; margin: 0 0 var(--space-3); }
   .nav-resources summary { padding: 14px 0; border-bottom: 1px solid var(--paper-200); font-size: 17px; }
@@ -656,7 +656,7 @@ h2 + .lead { margin-top: 12px; }
 .reset-tool { font: inherit; font-weight: 600; background: transparent; border: none; color: var(--gold-700); text-decoration: underline; cursor: pointer; padding: 8px; }
 .tool-end { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 26px; }
 .tool-end h3 { margin: 0 0 12px; font-size: 22px; }
-@media (max-width:1180px) {
+@media (max-width:1010px) {
   .mobile-call { display: inline-flex; margin-left: auto; min-height: 44px; padding: 10px 15px; align-items: center; background: var(--gold-400); color: var(--ink-900); border-radius: 5px; font: 700 15px/1.25 var(--font-body); }
   .nav.is-open .nav__book { display: none; }
   .portrait-row figure { flex-direction: column; text-align: center; }
@@ -813,12 +813,11 @@ main .nested-topic[open] > summary { margin-bottom: 12px; }
 main .nested-topic > p:last-child { margin-bottom: 0; }
 
 /* Give the question and the invitation a quiet first screen. */
-.home #sample-review strong { color: var(--gold-700); }
 @media (max-width: 640px) {
   main details[id] { scroll-margin-top: 72px; }
 }
 .advisor-pair a { display: block; font: 600 17px/1.3 var(--font-body); color: var(--gold-700); }
-.home .review-film { width: 100%; height: auto; display: block; margin-top: 16px; border-radius: 5px; background: var(--paper-50); }
+.library .review-film { width: 100%; height: auto; display: block; margin-top: 16px; border-radius: 5px; background: var(--paper-50); }
 main .copy-request, main .tool-reading { margin: 18px 0 0; }
 main .copy-request details { text-align: left; margin-top: 12px; }
 main .copy-request summary { cursor: pointer; color: var(--gold-700); font-weight: 600; padding-block: 8px; }
@@ -845,8 +844,7 @@ main #next-call { font-size: 17px; }
   main .print-return a { color: inherit; text-decoration: none; }
 }
 .home #next-step { padding: 0; background: transparent; }
-.home #next-step .btn { margin-top: 4px; }
-.home .more-questions { display: inline-block; margin: 10px 0 0; }
+.home #next-step .btn { margin-top: 22px; }
 @media(max-width:640px) {
   .home #next-step .btn { width: 100%; }
 }
@@ -1189,7 +1187,7 @@ main #calendar-options a { white-space:nowrap; }
 
 /* Home introduction and One Summer photograph. */
 .home .nav__book, .home .mobile-call { display: none; }
-@media (min-width:1181px) {
+@media (min-width:1011px) {
   .site-header__inner { max-width: 1250px; gap: 14px; }
   .site-header__logo { width: 184px; }
   .nav { gap: clamp(15px,1.55vw,24px); }
@@ -1199,7 +1197,7 @@ main #calendar-options a { white-space:nowrap; }
 @media (max-width:480px) {
   .home .site-header .site-header__logo, .booking .site-header .site-header__logo { width: 144px; }
 }
-.home .opinion { padding: clamp(58px,6vw,94px) 0; }
+.home .opinion { padding: clamp(42px,4.4vw,66px) 0; }
 .opening, .home-row {
   display: grid;
   width: min(1200px,90%);
@@ -1209,7 +1207,7 @@ main #calendar-options a { white-space:nowrap; }
 }
 .opening { align-items: center; }
 .opening h1 {
-  font-size: clamp(45px,4.8vw,70px);
+  font-size: clamp(44px,4.65vw,68px);
   line-height: 1.1;
   letter-spacing: -.028em;
   margin: 0 0 24px;
@@ -1241,8 +1239,7 @@ main #calendar-options a { white-space:nowrap; }
   margin: 0;
   text-wrap: balance;
 }
-.home-row .review-intro p { max-width: 36ch; margin: 19px 0; }
-.personal-paths a, .home .home-row .faq summary {
+.personal-paths a {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1251,23 +1248,17 @@ main #calendar-options a { white-space:nowrap; }
   font: 500 clamp(19px,1.55vw,22px)/1.4 var(--font-body);
   color: var(--ink-900);
 }
-#get-started .personal-paths a:not(:hover):not(:focus-visible) { text-decoration: none; }
-.personal-paths a + a, .home .home-row .faq details + details { border-top: 1px solid var(--border); }
-.personal-paths a:first-child, .home .home-row .faq details:first-child summary { padding-top: 6px; }
+main .personal-paths a:not(.btn):not(:hover):not(:focus-visible) { text-decoration: none; }
+.personal-paths a + a { border-top: 1px solid var(--border); }
+.personal-paths a:first-child { padding-top: 6px; }
 .personal-paths a:last-child { padding-bottom: 6px; }
 .personal-paths span { color: var(--gold-700); font-size: 1.1em; }
-.personal-paths a:hover, .personal-paths a:focus-visible, .home .home-row .faq summary:hover {
+.personal-paths a:hover, .personal-paths a:focus-visible {
   color: var(--gold-700);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.home .home-row .faq details { border-bottom: none; padding: 0; }
-.home .home-row .faq details[open] { padding-bottom: 24px; }
-.home .home-row .faq summary::after { font-family: var(--font-body); font-size: 24px; }
-.home .home-row .faq summary + p { margin-top: 0; }
 .home-row .text-link { font: 600 18px/1.5 var(--font-body); }
-.home #second-opinion .home-row { align-items: center; }
-.home #next-step { justify-self: center; }
 .call-team { display: flex; align-items: center; gap: 16px; margin-top: 22px; }
 .call-team p { font-size: 18px; line-height: 1.42; color: var(--ink-700); margin: 0; text-wrap: balance; }
 .call-team strong { display: inline-block; }
@@ -1288,7 +1279,6 @@ main #calendar-options a { white-space:nowrap; }
   .opening, .home-row { width: min(630px,90%); grid-template-columns: minmax(0,1fr); gap: 30px; }
   .opening__photo { min-height: 0; aspect-ratio: 1.5; }
   .opening__intro .lead { max-width: 46ch; }
-  .home #next-step { justify-self: start; }
   .home-band { padding: 44px 0; }
 }
 @media (max-width:540px) {
@@ -1301,7 +1291,6 @@ main #calendar-options a { white-space:nowrap; }
   .home-band { padding: 38px 0; }
   .home-row { gap: 20px; }
   .home-row h2 { font-size: 30px; }
-  .home #next-step { justify-self: stretch; }
   .call-team { gap: 10px; margin-top: 18px; }
   .call-team p { font-size: 17px; }
   .call-team__faces img { width: 44px; height: 44px; }
@@ -1371,15 +1360,14 @@ main #calendar-options a { white-space:nowrap; }
 }
 
 /* Free 321 plan and the homepage invitation */
-.plan-note, .plan-blank, #plan-edit, #plan-status { font: 400 16px/1.4 var(--font-body); }
+.plan-note, #plan-edit, #plan-status { font: 400 16px/1.4 var(--font-body); }
 .plan-note { margin: 13px 0 0; color: var(--ink-600); }
-.plan-blank { margin: 9px 0 0; }
 .plan-desk {
   display: grid; grid-template-columns: minmax(0,.93fr) minmax(0,1.07fr);
   width: min(1160px,90%); margin: auto; gap: 7%; align-items: start;
   padding: clamp(44px,4.4vw,70px) 0;
 }
-.plan-entry h1 { font-size: clamp(43px,4.2vw,62px); letter-spacing: -.033em; line-height: 1.1; }
+.plan-welcome h1 { font-size: clamp(43px,4.2vw,62px); letter-spacing: -.033em; line-height: 1.1; }
 .plan-entry .lead { font-size: clamp(19px,1.5vw,22px); margin: 22px 0; max-width: 44ch; line-height: 1.4; }
 #plan-form label {
   display: grid; grid-template-columns: 1fr minmax(136px,32%); gap: 12px; align-items: center;
@@ -1438,7 +1426,7 @@ main #calendar-options a { white-space:nowrap; }
   .opening__intro .btn { padding-inline: 6px; font-size: clamp(14px,4.35vw,16px); }
   .opening__intro .plan-note { margin-top: 12px; font-size: 16px; }
   .plan-desk { width: calc(100% - 40px); padding: 30px 0 36px; gap: 26px; }
-  .plan-entry h1 { font-size: clamp(33px,9.3vw,46px); }
+  .plan-welcome h1 { font-size: clamp(33px,9.3vw,46px); }
   .plan-entry .lead { margin: 14px 0 18px; }
   #plan-form label { grid-template-columns: 1fr 34%; padding: 10px 0; font-size: 18px; gap: 8px; }
   #plan-form small { font-size: 15px; }
@@ -1459,7 +1447,7 @@ main #calendar-options a { white-space:nowrap; }
 }
 @media print {
   .free-plan .site-header, .free-plan .site-footer, .free-plan .draft-bar, .free-plan .skip,
-  .plan-entry, #plan-actions, #plan-edit, #plan-status, .plan-review .call-team { display: none !important; }
+  .free-plan:has(.plan-desk:not([hidden])) .plan-welcome, .plan-entry, #plan-actions, #plan-edit, #plan-status, .plan-review .call-team { display: none !important; }
   .free-plan, .plan-review { background: white; }
   .plan-desk, .plan-review .home-row { width: 100%; max-width: none; display: block; padding: 0; }
   .plan-paper { box-shadow: none; padding: 10pt 0 0; }
@@ -1470,4 +1458,92 @@ main #calendar-options a { white-space:nowrap; }
   .plan-review p { margin: 6pt 0; font-size: 12pt; }
   .plan-review #plan-call { padding: 0; text-decoration: underline; background: none; font-size: 12pt; }
   .plan-review #plan-call::after { content: '  ·  (410) 914-4894'; }
+}
+
+
+/* Retirement advisors, five risks and credentials */
+.press-line {
+  border-block: 1px solid var(--paper-200); background: var(--paper-0);
+}
+main .press-line a:not(.btn):not(.news-item) {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px 28px; margin: auto; width: min(1200px,90%); padding: 25px 0;
+  color: var(--ink-700); text-decoration: none; border: 0;
+}
+.press-line a span { font: 500 17px/1.35 var(--font-body); color: var(--ink-600); }
+.press-line strong { font: 600 clamp(18px,1.5vw,23px)/1.3 var(--font-serif); }
+.press-line a:hover strong, .press-line a:focus-visible strong { color: var(--gold-700); }
+.risk-overview h2, .trust-story h2 { max-width: 18ch; }
+.risk-overview > div p { margin: 20px 0; font-size: 21px; max-width: 36ch; }
+.risk-list { list-style: none; counter-reset: risks; padding: 0; margin: 0; }
+.risk-list li { position: relative; padding-left: 51px; counter-increment: risks; }
+.risk-list li + li { padding-top: 19px; border-top: 1px solid #d9d1c0; margin-top: 18px; }
+.risk-list li::before {
+  content: counter(risks, decimal-leading-zero); position: absolute; left: 0;
+  color: var(--gold-700); font: italic 500 26px/1.1 var(--font-serif);
+}
+.risk-list h3 { font: 650 21px/1.3 var(--font-body); }
+.risk-list p { margin: 4px 0 0; line-height: 1.4; color: var(--ink-700); }
+.trust-story { align-items: center; }
+.trust-story figure { margin: 0; }
+.trust-story img { width: 100%; height: auto; display: block; }
+.trust-story figcaption { font: 400 15px/1.4 var(--font-body); color: var(--ink-600); margin-top: 9px; }
+.trust-story p { margin: 18px 0; }
+.home #next-step { text-align: center; width: min(850px,90%); margin-inline: auto; }
+.home #next-step h2 { font-size: clamp(30px,3vw,44px); text-wrap: balance; }
+.home #next-step p { margin: 14px auto 20px; text-wrap: balance; }
+.home #next-step .intro-option { font-size: 17px; margin-bottom: 0; }
+.method { margin: 24px 0 20px; }
+.method div { padding: 16px 0 16px 54px; }
+.method dt { font: 650 22px/1.3 var(--font-body); }
+.plan-steps.method dd { font-size: 19px; line-height: 1.43; }
+.method b { font-size: 43px; }
+.service-hero .btn { margin-bottom: 4px; }
+#fee-example { border-top: 1px solid var(--paper-200); }
+#advisor-lookup { margin: 15px 0 20px; padding: 0; border-bottom: 1px solid var(--border); }
+#advisor-lookup[open] { padding-bottom: 14px; }
+.library h1 + p { margin: 20px 0; }
+.plan-welcome {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center;
+  gap: clamp(36px,7vw,112px); margin: auto; padding: clamp(36px,4vw,60px) 0;
+  width: min(1020px,90%);
+}
+.plan-welcome h1 { text-wrap: balance; }
+.plan-welcome h1 + p { max-width: 45ch; margin: 20px 0 28px; font-size: 21px; }
+.plan-welcome img { width: clamp(285px,28vw,370px); height: auto; box-shadow: 0 6px 28px #45342221; }
+#plan-online { display: inline-block; margin-top: 20px; }
+.plan-desk { border-top: 1px solid var(--paper-200); }
+.plan-entry h2 { font-size: clamp(32px,3vw,43px); }
+@media (max-width:1120px) {
+  main .press-line a:not(.btn):not(.news-item) { justify-content: center; column-gap: 5%; }
+  .press-line a span { text-align: center; width: 100%; }
+}
+@media (max-width:860px) {
+  .trust-story figure { order: 2; }
+  .risk-overview h2, .trust-story h2, .risk-overview > div p { max-width: none; }
+  .risk-overview > div p { margin: 14px 0; font-size: 19px; }
+  .risk-list li { padding-left: 41px; }
+  .risk-list li::before { font-size: 23px; }
+  .plan-welcome { grid-template-columns: 1fr; max-width: 600px; }
+  .plan-welcome img { display: none; }
+}
+@media (max-width:640px) {
+  main .press-line a:not(.btn):not(.news-item) { padding: 19px 0; gap: 9px 18px; }
+  .press-line a span { font-size: 16px; }
+  .press-line strong { font-size: 16px; }
+  .risk-list li + li { padding-top: 14px; margin-top: 14px; }
+  .risk-list h3 { font-size: 20px; }
+  .risk-list p { font-size: 18px; }
+  .plan-welcome h1 + p { margin: 16px 0 20px; font-size: 19px; }
+  main .service-hero { padding: 18px 0 28px; }
+  main .service-hero .lead { font-size: 19px; margin: 16px 0; line-height: 1.4; }
+  .plan-steps.method dd { font-size: 18px; line-height: 1.35; }
+  .method { margin: 16px 0 12px; }
+  .method div { padding: 12px 0 12px 36px; }
+  .method b { font-size: 35px; }
+  .method dt { font-size: 20px; }
+}
+@media (max-width:540px) {
+  .home #next-step .btn, .service-hero .btn { width: 100%; padding-inline: 6px; font-size: clamp(14px,4.35vw,16px); }
+  .plan-welcome .btn { width: 100%; }
 }

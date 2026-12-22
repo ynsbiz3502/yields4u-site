@@ -133,14 +133,14 @@
   }
   const video = main.querySelector('.review-film');
   if (video) {
-    video.addEventListener('play', () => track('walkthrough_started', selectedExample || 'home'), {once:true});
+    video.addEventListener('play', () => track('walkthrough_started', 'resources'), {once:true});
     video.closest('details').addEventListener('toggle', e => {
       if (!e.target.open) video.pause();
     });
   }
   const review = document.getElementById('sample-review');
   if (review) review.addEventListener('toggle', () => {
-    if (review.open) track('sample_opened', 'home');
+    if (review.open) track('sample_opened', 'resources');
   });
   document.addEventListener('click', e => {
     const link = e.target.closest('a');
@@ -155,7 +155,7 @@
       const source = document.body.classList.contains('home') ? 'home' : location.pathname.split('/').filter(Boolean).pop();
       track('plan_321_click', link.closest('footer') ? 'footer' : source);
     } else if (link.origin === location.origin && /\/sample-review\/(?:investor\/|solo\/)?$/.test(link.pathname) && link.pathname !== location.pathname) {
-      track('sample_review_click', selectedExample || (document.body.classList.contains('home') ? 'home' : 'site'));
+      track('sample_review_click', selectedExample || (location.pathname.endsWith('/resources/') ? 'resources' : 'site'));
     } else if (link.protocol === 'tel:' || link.hasAttribute('data-callback')) {
       track(link.protocol === 'tel:' ? 'office_phone_click' : 'callback_draft_click', selectedExample || 'site');
     } else if (link.hasAttribute('data-one-email')) {

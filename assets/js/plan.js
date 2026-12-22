@@ -178,6 +178,22 @@
   show(example);
   inputState();
   form.hidden = false;
+  const online = byId('plan-online');
+  const worksheet = byId('worksheet');
+  function showWorksheet() {
+    if (!['#worksheet','#spend','#plan-result'].includes(location.hash)) return;
+    worksheet.hidden = false;
+    if (location.hash === '#worksheet') byId('worksheet-heading').focus({preventScroll:true});
+    byId(location.hash.slice(1)).scrollIntoView({block:'start'});
+  }
+  online.hidden = false;
+  online.addEventListener('click', () => {
+    worksheet.hidden = false;
+    if (location.hash === '#worksheet') showWorksheet();
+    track('online','worksheet');
+  });
+  window.addEventListener('hashchange',showWorksheet);
+  showWorksheet();
   byId('plan-actions').hidden = false;
   track('view','worksheet');
 })();
