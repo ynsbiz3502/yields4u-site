@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/yields4u-site/assets/css/colors_and_type.css?v=ae2fcd4f">
-<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=2e063ce4">
+<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=2469ff77">
 </head>
 <body class="booking">
 <a class="skip" href="#main">Skip to content</a>
@@ -80,7 +80,7 @@
         <img src="/yields4u-site/assets/img/logo-full-name.png" alt="Yields For You" width="2172" height="724">
         <p class="footer__tagline">We plan retirement income, manage investments and review taxes with you.</p>
         <p>Fee-only financial advisors for retirees.</p>
-        <p><strong>Our Mission:</strong> Helping one million people retire with financial security.</p>
+        <p><strong>Our Mission:</strong> Helping one million people retire with financial security. <a href="/yields4u-site/about/#our-investment-work">Supported by our ETFs, RSMV and YFYA.</a></p>
         <p><a href="mailto:hello@yields4u.com">hello@yields4u.com</a></p>
         <p><a href="tel:+14109144894">(410) 914-4894</a></p>
       </div>
@@ -205,6 +205,16 @@
     document.title = 'Free 15-minute intro call | ' + title.textContent + ' | Yields For You';
     document.getElementById('call-email').href = 'mailto:hello@yields4u.com?subject=' + encodeURIComponent('Intro Call – ' + title.textContent);
   }
+  const planReview = topic === '321' && new URLSearchParams(location.search).get('from') === 'thanks';
+  if (planReview) {
+    document.title = 'Schedule your free 321 plan review | Yields For You';
+    document.getElementById('booking-topic').textContent = '15 minutes on Zoom';
+    document.getElementById('booking-title').innerHTML = 'Choose a time for your <em>free 321 plan review.</em>';
+    document.getElementById('focus-line').textContent = 'Justin Koehler or Chaya First will talk through your 321 Retirement Plan with you.';
+    document.getElementById('next-call').textContent = 'No paperwork. You can ask for a free written review afterward.';
+    document.getElementById('reviewed').hidden = true;
+    document.getElementById('call-email').href = 'mailto:hello@yields4u.com?subject=Free%20321%20plan%20review';
+  }
   if (topic === '321') {
     follow.href = '../free-321-retirement-plan/';
     follow.textContent = 'Get another copy of the free 321 worksheet';
@@ -233,7 +243,7 @@
     document.getElementById('booked-example').hidden = false;
   }
   const agenda = document.querySelector('.call-agenda');
-  if (topic === 'roth') agenda.hidden = true;
+  if (topic === 'roth' || planReview) agenda.hidden = true;
   if (topic === 'planning') {
     if (example) document.getElementById('focus-line').textContent = '“' + prompts[example] + '” Justin or Chaya will explain the $500 monthly plan. You keep control of trades and withdrawals.';
     const next = document.querySelector('#booked-example a');
@@ -274,7 +284,7 @@
   email.href = request.href.replaceAll('+','%20');
   const url = new URL(link.href);
   const tags = {utm_source:'yields4u', utm_medium:'website', utm_campaign:topic === '321' ? '321_plan' : 'second_opinion',
-                utm_content:topic, ...window.yfyCampaign, utm_term:topic};
+                utm_content:planReview ? '321_thank_you' : topic, ...window.yfyCampaign, utm_term:topic};
   if (example && topic !== focus) tags.utm_term = topic + '_' + example;
   Object.entries(tags).forEach(([key, value]) => url.searchParams.set(key, value));
   link.href = url.href;
@@ -333,7 +343,7 @@
       return;
     }
     const frame = host.querySelector('iframe');
-    if (frame) frame.title = 'Choose a time for your free 15-minute Zoom call';
+    if (frame) frame.title = planReview ? 'Choose a time for your free 321 plan review' : 'Choose a time for your free 15-minute Zoom call';
   };
   script.onerror = unavailable;
   document.head.appendChild(script);
