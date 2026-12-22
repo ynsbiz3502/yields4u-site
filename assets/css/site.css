@@ -1083,11 +1083,9 @@ main #calendar-options a { white-space:nowrap; }
   margin-block: 24px;
   border-radius: 6px;
 }
-.home .story-photo { aspect-ratio: 1.96; object-position: 50% 22%; }
 .reader-guide [data-journey="solo"] .story-photo { aspect-ratio: 1.55; object-position: 50% 60%; }
 @media (max-width:600px) {
   .story-photo { aspect-ratio: 1.5; margin-block: 21px; }
-  .home .story-photo { aspect-ratio: 1.7; }
 }
 
 /* Keep the advisor portraits together, even on a narrow phone. */
@@ -1197,10 +1195,10 @@ main #calendar-options a { white-space:nowrap; }
   .sheet-detail th, .sheet-detail td { padding: 7px 5px; }
 }
 @media print {
-  .story-photo, .advisor-pair { display: none; }
+  .story-photo, .opening__photo, .advisor-pair { display: none; }
 }
 
-/* Give each decision a place in the opening, keeping the story at reading width. */
+/* Home introduction and One Summer photograph. */
 .home .nav__book, .home .mobile-call { display: none; }
 @media (min-width:1181px) {
   .site-header__inner { max-width: 1250px; gap: 14px; }
@@ -1218,8 +1216,8 @@ main #calendar-options a { white-space:nowrap; }
   width: min(1200px,91%);
   margin: auto;
   align-items: center;
-  grid-template-columns: minmax(0,1.03fr) minmax(0,1fr);
-  gap: 6%;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 4.7%;
 }
 .opening .eyebrow { font-size: 13px; letter-spacing: .1em; line-height: 1.5; margin: 0; }
 .opening h1, .opening h2 { text-wrap: balance; letter-spacing: -.028em; line-height: 1.09; }
@@ -1227,34 +1225,25 @@ main #calendar-options a { white-space:nowrap; }
 .opening h1 em { white-space: nowrap; }
 .opening__intro .lead { color: var(--ink-800); font-size: clamp(20px,1.62vw,24px); margin: 0 0 26px; line-height: 1.44; }
 .opening__people { display: flex; align-items: center; gap: 16px; max-width: 530px; margin-top: 20px; }
-.opening__people p { font-size: 17px; line-height: 1.42; color: var(--ink-700); margin: 0; }
+.opening__people p { font-size: 17px; line-height: 1.42; color: var(--ink-700); margin: 0; text-wrap: balance; }
+.opening__people strong { display: inline-block; }
 .opening__faces { display: flex; flex: none; }
 .opening__faces img { width: 60px; height: 60px; border-radius: 50%; border: 2px solid var(--paper-50); }
 .opening__faces img + img { margin-left: -6px; }
-.reserve { background: #202321; border-top: 4px solid var(--gold-400); color: var(--paper-50); padding: clamp(28px,3vw,46px); }
-.reserve .eyebrow, .reserve .sample-link { color: #ffd38b; }
-.reserve h2 { color: white; font-size: clamp(31px,2.75vw,42px); margin: 16px 0 17px; }
-.reserve p { font-size: 19px; line-height: 1.44; color: var(--paper-100); margin: 0; }
-.reserve__chart { margin: 22px 0 18px; }
-.reserve__chart div { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); align-items: baseline; gap: 6px 4px; margin-top: 14px; font-size: 17px; }
-.reserve__chart dt { grid-column: span 7; }
-.reserve__chart dd { grid-column: span 5; margin: 0; text-align: right; font-weight: 700; }
-.reserve__chart div::before, .reserve__chart div::after {
-  content: ""; grid-row: 2; height: 18px;
-  /* Each twelfth represents one month. The end gap separates adjacent months. */
-  background: linear-gradient(to right,var(--gold-300) calc(100% - 4px),transparent 0) left / calc((100% + 4px) / 12) 100% repeat-x;
-  grid-column: 1 / -1;
+.opening__photo { position: relative; align-self: stretch; }
+.opening__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 52% 45%;
 }
-.reserve__chart div::after { display: none; }
-.reserve__chart div:last-child::before { grid-column: 1 / 11; background-size: calc((100% + 4px) / 10) 100%; }
-.reserve__chart div:last-child::after { display: block; grid-column: 11 / -1; border: 1px dashed #d3b785; background: linear-gradient(to right,transparent calc(50% - 3px),#d3b785 0 calc(50% - 2px),#202321 0 calc(50% + 2px),#d3b785 0 calc(50% + 3px),transparent 0); }
-.reserve .sample-link { display: inline-block; font-weight: 650; font-size: 18px; text-decoration: underline; text-underline-offset: 5px; padding-block: 7px; }
-.reserve .sample-link:hover, .reserve .sample-link:focus-visible { color: white; }
 .quick-answers { background: var(--paper-100); padding: 34px 0; }
 .quick-answers .opening { grid-template-columns: 1.1fr 1fr .95fr; align-items: start; gap: 4%; }
 .quick-answers h2 { font-size: clamp(23px,1.8vw,26px); margin: 0 0 10px; }
 .quick-answers p { font-size: 18px; line-height: 1.45; margin: 0; }
-.quick-answers a { text-decoration: underline; text-underline-offset: 3px; }
+.quick-answers a { display: inline-block; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width:1100px) {
   .opening { gap: 4%; }
   .opening__faces img { width: 48px; height: 48px; }
@@ -1262,7 +1251,7 @@ main #calendar-options a { white-space:nowrap; }
 @media (max-width:860px) {
   .home .opinion { padding: 32px 0 0; }
   .opening, .quick-answers .opening { width: min(630px,92%); grid-template-columns: minmax(0,1fr); gap: 26px; }
-  .reserve { margin-bottom: 26px; }
+  .opening__photo { aspect-ratio: 1.5; margin-bottom: 26px; }
   .quick-answers h2 { margin-bottom: 6px; }
 }
 @media (max-width:540px) {
@@ -1275,12 +1264,7 @@ main #calendar-options a { white-space:nowrap; }
   .opening__people { gap: 10px; margin-top: 14px; }
   .opening__people p { font-size: 16px; line-height: 1.33; }
   .opening__faces img { width: 43px; height: 43px; }
-  .reserve { margin: 0 -20px; padding: 18px 20px; }
-  .reserve h2 { font-size: clamp(25px,6.9vw,30px); margin: 10px 0; }
-  .reserve p { font-size: 18px; }
-  .reserve__chart { margin: 14px 0 10px; }
-  .reserve__chart div { font-size: 16px; margin-top: 9px; row-gap: 4px; }
-  .reserve__chart div::before, .reserve__chart div::after { height: 14px; }
+  .opening__photo { aspect-ratio: 1.4; margin: 0 -20px; }
   .quick-answers { padding: 26px 0; }
 }
 

@@ -138,7 +138,7 @@
       const topic = ['family', 'income', 'roth', 'management', 'planning', 'diy', 'solo', 'rmd', 'social-security'].includes(selected) ? selected : 'retirement';
       track('booking_clicked', context, {topic, example:selectedExample});
     } else if (link.origin === location.origin && /\/sample-review\/(?:investor\/|solo\/)?$/.test(link.pathname) && link.pathname !== location.pathname) {
-      track('sample_review_click', selectedExample || (link.closest('.opinion') ? 'home' : 'site'));
+      track('sample_review_click', selectedExample || (link.closest('.quick-answers') ? 'home' : 'site'));
     } else if (link.protocol === 'tel:' || link.hasAttribute('data-callback')) {
       track(link.protocol === 'tel:' ? 'office_phone_click' : 'callback_draft_click', selectedExample || 'site');
     } else if (link.hasAttribute('data-one-email')) {
