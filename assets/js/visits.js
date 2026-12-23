@@ -36,14 +36,16 @@
   const proposal = main.querySelector('.route-proposal a, a[data-proposal]');
   const inReview = !!proposal && query.get('from') === 'review';
   // Carry context on relevant links only. A fresh visit has no saved preference.
+  const worksheet = document.body.classList.contains('free-plan');
+  const questionnaire = document.body.classList.contains('quick-plan');
   function connectLinks() {
     document.querySelectorAll('a[href]').forEach(link => {
       const dest = new URL(link.href);
       if (dest.origin !== location.origin || !/^https?:$/.test(dest.protocol)) return;
       const path = dest.pathname;
-      if (document.body.classList.contains('free-plan') && path.endsWith('/book-a-call/')) {
-        // Leave the worksheet open and pass only its topic and approved campaign labels to the new tab.
-        dest.searchParams.set('topic', '321');
+      if ((worksheet || questionnaire) && path.endsWith('/book-a-call/')) {
+        // Keep any work in progress open. Only the worksheet has a plan to discuss already.
+        if (worksheet) dest.searchParams.set('topic', '321');
         Object.entries(labels).forEach(([key, value]) => dest.searchParams.set(key, value));
         link.href = dest.href;
         link.target = '_blank';

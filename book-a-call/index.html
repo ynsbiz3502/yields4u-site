@@ -6,18 +6,18 @@
 <title>Free 15-minute intro call | Yields For You</title>
 <meta name="description" content="Pick a time for a free 15-minute Zoom call. Justin or Chaya will guide the conversation. No questions to prepare. No paperwork. The free written review is optional.">
 <meta name="robots" content="noindex, nofollow">
-<link rel="canonical" href="https://yields4u.com/book-a-call/">
+<link rel="canonical" href="https://ynsbiz3502.github.io/yields4u-site/book-a-call/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Yields For You">
 <meta property="og:title" content="Free 15-minute intro call | Yields For You">
 <meta property="og:description" content="Pick a time for a free 15-minute Zoom call. Justin or Chaya will guide the conversation. No questions to prepare. No paperwork. The free written review is optional.">
-<meta property="og:url" content="https://yields4u.com/book-a-call/">
-<meta property="og:image" content="https://yields4u.com/assets/img/leibel-headshot-featured.webp">
+<meta property="og:url" content="https://ynsbiz3502.github.io/yields4u-site/book-a-call/">
+<meta property="og:image" content="https://ynsbiz3502.github.io/yields4u-site/assets/img/leibel-headshot-featured.webp">
 <link rel="icon" type="image/png" href="/yields4u-site/assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="/yields4u-site/assets/css/colors_and_type.css?v=ae2fcd4f">
-<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=ad1651cd">
+<link rel="stylesheet" href="/yields4u-site/assets/css/site.css?v=f1012a43">
 </head>
 <body class="booking">
 <a class="skip" href="#main">Skip to content</a>
@@ -34,23 +34,35 @@
 <header class="site-header">
   <div class="container site-header__inner">
     <a class="site-header__logo" href="/yields4u-site/" aria-label="Yields For You home"><img src="/yields4u-site/assets/img/logo-full-name.png" alt="Yields For You" width="2172" height="724"></a>
-    <a class="mobile-call" href="/yields4u-site/book-a-call/" aria-label="Book my free 15-minute call">Free intro call</a>
+    <a class="mobile-call" href="/yields4u-site/book-a-call/">Book a free intro call</a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
     <nav class="nav" id="site-nav" aria-label="Main">
       <a href="/yields4u-site/the-321-retirement-plan/">The 321 Plan</a>
       <a href="/yields4u-site/about/">Our Team</a>
       <a href="/yields4u-site/the-321-retirement-plan/#fees">Fees</a>
       <a href="/yields4u-site/resources/">Resources</a>
-      <a class="btn btn--gold nav__book" href="/yields4u-site/book-a-call/">Book my free 15-minute call</a>
+      <a class="btn btn--gold nav__book" href="/yields4u-site/book-a-call/">Book a free intro call</a>
     </nav>
   </div>
 </header>
-<main id="main">
+<main id="main" class="intro-layout">
 <section class="booking__intro container" aria-labelledby="booking-title">
-  <div class="eyebrow" id="booking-topic">Your retirement second opinion</div>
-  <h1 id="booking-title">Choose a time for your <em>free 15-minute intro call</em></h1>
-  <p id="focus-line">Meet Justin or Chaya on Zoom. No paperwork.</p>
-  <p id="next-call">Then decide if you’d like a free written retirement and tax review.</p>
+  <div class="eyebrow" id="booking-topic">15 minutes on Zoom</div>
+  <h1 id="booking-title">Book a free <em>intro call.</em></h1>
+  <div class="intro-only call-team">
+    <div class="call-team__faces">
+      <img src="/yields4u-site/assets/img/team-justin-koehler.webp" width="480" height="480" alt="">
+      <img src="/yields4u-site/assets/img/team-chaya-first.webp" width="480" height="480" alt="">
+    </div>
+    <p>You’ll meet with one of our financial advisors, <strong>Justin Koehler</strong> or <strong>Chaya First</strong>.</p>
+  </div>
+  <h2 class="intro-only">What will we talk about?</h2>
+  <p id="focus-line">We’ll start with what’s on your mind. If you’re wondering, “Can I retire next year?” we’ll talk about how you’d cover your monthly bills and what to check before you decide.</p>
+  <a href="#available-times" class="intro-only intro-jump btn btn--gold">See available times &darr;</a>
+  <h2 class="intro-only">Do I need to prepare?</h2>
+  <p class="intro-only">No paperwork or prepared questions. Come on your own or bring someone you trust.</p>
+  <h2 class="intro-only">What happens after the call?</h2>
+  <p id="next-call">You can ask for a free written retirement and tax review. There’s no obligation to hire us.</p>
   <details class="call-agenda">
     <summary>Choose a topic (optional)</summary>
     <p>Pick a starting point if you like. We’ll include the topic when you open the calendar. Keep your financial details for the conversation.</p>
@@ -64,8 +76,8 @@
     </nav>
   </details>
 </section>
-<div class="calendar-shell">
-  <p id="calendar-label">Your invite calls this meeting “Free Retirement and Tax SWOT Analysis.”</p>
+<div class="calendar-shell" id="available-times" tabindex="-1">
+  <p id="calendar-label">You’ll get a Zoom link by email. Your invitation will say “Free Retirement and Tax SWOT Analysis.”</p>
   <p id="loading-calendar" role="status" hidden>Loading available times…</p>
   <div id="calendar" aria-label="Available appointments"></div>
   <p id="calendar-fallback" role="status" hidden>Having trouble seeing the calendar? Choose a time directly or contact us below.</p>
@@ -131,7 +143,7 @@
     </div>
   </div>
 </footer>
-<script src="/yields4u-site/assets/js/visits.js?v=1651e81a"></script>
+<script src="/yields4u-site/assets/js/visits.js?v=fbdbb9ee"></script>
 <script>
   (function () {
     // Open the correct topic before positioning an incoming deep link.
@@ -204,6 +216,9 @@
     follow.textContent = 'Compare notes with your partner';
   }
   if (topic !== 'retirement') {
+    document.getElementById('main').classList.remove('intro-layout');
+    document.getElementById('booking-topic').textContent = 'Your retirement second opinion';
+    document.getElementById('booking-title').innerHTML = 'Choose a time for your <em>free 15-minute intro call</em>';
     document.getElementById('focus-line').textContent = topics[topic];
     document.getElementById('next-call').textContent = 'Meet on Zoom. No paperwork. A free written review is optional afterward.';
   }
@@ -332,6 +347,7 @@
       (window.dataLayer = window.dataLayer || []).push({event:events[name], topic, example, ...tags});
       if (name === 'calendly.event_scheduled') {
         options.hidden = true;
+        document.getElementById('main').classList.remove('intro-layout');
         document.getElementById('calendar-label').hidden = true;
         document.querySelector('.booking__intro').hidden = true;
         document.getElementById('reviewed').hidden = true;
