@@ -93,12 +93,12 @@
   <div class="home-row trust-story">
     <figure>
       <div class="closing-bell">
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="assets/img/nyse-bell-team-hero.webp">
-          <img src="/yields4u-site/assets/img/leibel-nyse-bell-ringing.gif" width="520" height="293" loading="lazy" decoding="async" alt="Leibel Sternbach and the Yields For You team ringing the NYSE closing bell.">
-        </picture>
-        <button type="button" class="bell-toggle" hidden aria-label="Pause closing bell animation"></button>
-      </div>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="/yields4u-site/assets/img/nyse-bell-team-hero.webp">
+    <img src="/yields4u-site/assets/img/leibel-nyse-bell-ringing.gif" width="520" height="293" loading="lazy" decoding="async" alt="Leibel Sternbach and the Yields For You team ringing the NYSE closing bell.">
+  </picture>
+  <button type="button" class="bell-toggle" hidden aria-label="Pause closing bell animation"></button>
+</div>
       <figcaption>Leibel Sternbach at the New York Stock Exchange closing bell. Courtesy of NYSE.
         <p class="mission-support">Our ETFs, <a href="/yields4u-site/about/#our-investment-work">RSMV and YFYA</a>, support this mission. You don’t need to own either fund to work with us.</p>
       </figcaption>
@@ -250,7 +250,8 @@
     button.addEventListener('click', () => showStill(still.media !== 'all'));
     preference.addEventListener('change', () => showStill(preference.matches));
   })();
-
+</script>
+<script>
   // Keep bookmarks to the former homepage answers and walkthrough useful.
   (() => {
     const destinations = {

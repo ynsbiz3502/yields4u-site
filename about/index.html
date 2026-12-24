@@ -174,8 +174,14 @@
       <span class="gold-rule" aria-hidden="true"></span>
     <div class="exchange-photo">
       <figure class="hero-team__photo">
-        <img src="/yields4u-site/assets/img/nyse-bell-team-hero.webp" alt="The Yields For You team and guests cheering on the podium as they ring the closing bell at the New York Stock Exchange" width="1400" height="819" loading="lazy" decoding="async">
-        <figcaption>Our team and guests ringing the closing bell at the New York Stock Exchange, February 25, 2025. <span>Photo: NYSE</span></figcaption>
+        <div class="closing-bell">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="/yields4u-site/assets/img/nyse-bell-team-hero.webp">
+    <img src="/yields4u-site/assets/img/leibel-nyse-bell-ringing.gif" width="520" height="293" loading="lazy" decoding="async" alt="Leibel Sternbach and the Yields For You team ringing the NYSE closing bell.">
+  </picture>
+  <button type="button" class="bell-toggle" hidden aria-label="Pause closing bell animation"></button>
+</div>
+        <figcaption>Our team and guests ringing the closing bell at the New York Stock Exchange, February 25, 2025. <span>Courtesy of NYSE.</span></figcaption>
       </figure>
     </div>
       <p>We helped launch two exchange-traded funds, RSMV and YFYA. They support our mission to help one million people retire with financial security. Yields for You Fund Management, Inc. sponsors both. Leibel Sternbach is a portfolio manager of YFYA and Ryan Borer is a portfolio manager of RSMV.</p>
@@ -339,6 +345,33 @@
     nav.addEventListener('click', function (event) {
       if (event.target.closest('a')) closeNav();
     });
+  })();
+</script>
+<script>
+  // The still image also works without JavaScript for visitors who prefer reduced motion.
+  (() => {
+    const bell = document.querySelector('.closing-bell');
+    const image = bell.querySelector('img');
+    const still = bell.querySelector('source');
+    const button = bell.querySelector('button');
+    const preference = window.matchMedia(still.media);
+    function showStill(paused) {
+      still.media = paused ? 'all' : 'not all';
+      button.classList.toggle('is-paused', paused);
+      const label = paused ? 'Play closing bell animation' : 'Pause closing bell animation';
+      button.setAttribute('aria-label', label);
+      button.title = label;
+    }
+    function fallback() {
+      still.media = 'all';
+      button.hidden = true;
+    }
+    image.addEventListener('error', fallback, {once: true});
+    if (image.complete && !image.naturalWidth) return fallback();
+    showStill(preference.matches);
+    button.hidden = false;
+    button.addEventListener('click', () => showStill(still.media !== 'all'));
+    preference.addEventListener('change', () => showStill(preference.matches));
   })();
 </script>
 </body>
