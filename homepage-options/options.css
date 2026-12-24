@@ -4,13 +4,17 @@
   padding:3px 10px; font:600 14px/1.3 var(--font-body);
 }
 .variants a { color:inherit; padding:5px 0; text-decoration:underline; text-underline-offset:3px; }
-.variants a:is([href*="homepage-a"],[href*="homepage-b"],[href*="homepage-c"]) { padding-inline:10px; }
+.variants a:is([href*="homepage-a"],[href*="homepage-b"],[href*="homepage-c"],[href*="homepage-d"]) { padding-inline:10px; }
 .variants [aria-current] { background:var(--ink-800); color:white; border-radius:3px; text-decoration:none; }
 .variants a:hover { text-decoration-thickness:2px; }
 @media(max-width:390px) {
   .variants { gap:5px; padding-inline:4px; }
   .variants a { padding-inline:3px; }
   .variants span { font-size:13px; }
+}
+@media(max-width:360px) {
+  .variants { gap:3px; }
+  .variants a:is([href*="homepage-"]):not([href*="homepage-options"]) { padding-inline:7px; }
 }
 .variant { --page: min(1200px,90%); --side: max(5%,calc(50% - 600px)); }
 .variant .chapter { padding:clamp(54px,5.6vw,86px) 0; }
@@ -74,8 +78,8 @@
 .reflection span { font:400 25px/1 var(--font-body); }
 .option-b main .welcome .reflection:not(.btn):hover { text-decoration:underline; text-underline-offset:6px; }
 .balance { text-align:center; }
-.option-c .balance { background:var(--paper-100); padding-block:clamp(32px,3vw,54px); }
-.option-c .paired { margin-block:16px 22px; }
+:is(.option-c,.option-d) .balance { background:var(--paper-100); padding-block:clamp(32px,3vw,54px); }
+:is(.option-c,.option-d) .paired { margin-block:16px 22px; }
 .balance__inner { width:min(960px,90%); margin:auto; }
 .paired { display:grid; grid-template-columns:1fr 52px 1fr; align-items:center; gap:6%; margin:22px auto 28px; }
 .paired svg { width:100%; color:var(--gold-600); }
@@ -89,8 +93,8 @@
 .meaning h2 em { display:block; }
 .meaning .thoughts { margin:0; }
 .meaning p { font:italic 400 clamp(23px,2vw,30px)/1.3 var(--font-serif); color:var(--gold-700); }
-.option-b .risk-list h3 span { display:block; margin-bottom:10px; color:var(--gold-700); font:650 16px/1.22 var(--font-body); }
-.option-b .risk-list h3 { align-self:start; font-size:clamp(19px,1.5vw,21px); }
+:is(.option-b,.option-d) .risk-list h3 span { display:block; margin-bottom:10px; color:var(--gold-700); font:650 16px/1.22 var(--font-body); }
+:is(.option-b,.option-d) .risk-list h3 { align-self:start; font-size:clamp(19px,1.5vw,21px); }
 .option-b .invitation { background:#1b1b18; }
 .option-b .invitation :is(h2,p) { color:var(--paper-50); }
 .option-b .invitation .opening__terms { color:var(--paper-200); }
@@ -112,7 +116,7 @@
   .team-story .opening__photo { order:2; }
   .meaning h2 em { display:inline; }
   .variant .credibility__team { grid-template-columns:1fr; max-width:620px; gap:14px; }
-  .option-b .risk-list h3 span { margin-bottom:4px; }
+  :is(.option-b,.option-d) .risk-list h3 span { margin-bottom:4px; }
   .variant .chapter .risk-overview { width:90%; }
   .variant .chapter h2:not(.eyebrow) { font-size:clamp(30px,4.4vw,38px); }
 }
@@ -148,5 +152,31 @@
   .paired p { font-size:29px; }
   .paired svg { width:24px; margin:auto; }
   .paired em { display:inline; }
+}
+/* The mission, team and visitor's first question share the opening on D. */
+.option-d .welcome { display:block; padding:clamp(34px,3.6vw,54px) 0; }
+.option-d .opening h1 { font-size:clamp(28px,3.55vw,47px); line-height:1.12; letter-spacing:-.028em; }
+.option-d .opening h1 em { display:inline; }
+.option-d .opening__intro .first-thought { font:italic 400 clamp(24px,2.1vw,32px)/1.25 var(--font-serif); color:var(--gold-700); margin:0; }
+.option-d .opening__intro .first-thought+p { margin:12px 0 0; font-size:clamp(18px,1.5vw,21px); line-height:1.42; }
+.option-d .opening__intro .btn { margin-top:22px; }
+.option-d .opening__photo figcaption a { white-space:nowrap; }
+.option-d .opening__intro strong { display:block; margin-bottom:3px; }
+.option-d .balance__inner>p { max-width:68ch; }
+.option-d .summer img { display:block; width:100%; height:auto; }
+.option-d .summer em { display:block; }
+.option-d .chapter .risk-overview h2 { max-width:35ch; }
+.option-d .risk-overview>p { max-width:73ch; }
+.option-d .invitation { background:#1b1b18; }
+.option-d .invitation :is(h2,p) { color:var(--paper-50); }
+.option-d .invitation h2 em { color:var(--gold-300); }
+.option-d .invitation .opening__terms { color:var(--paper-200); }
+@media(max-width:760px) {
+  .option-d .welcome { padding:20px 0 28px; }
+  .option-d .opening h1 { font-size:clamp(24px,7.3vw,38px); }
+  .option-d .opening__intro .first-thought { font-size:clamp(22px,6.1vw,27px); }
+  .option-d .opening__intro .first-thought+p { font-size:18px; margin-top:8px; line-height:1.35; }
+  .option-d .opening__intro .btn { margin-top:15px; }
+  .option-d .opening__terms { margin-top:8px; }
 }
 @media print { .variants { display:none; } }

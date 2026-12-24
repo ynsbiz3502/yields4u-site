@@ -35,7 +35,15 @@
   h2 span {display:inline-grid; place-items:center; height:28px; width:28px; border-radius:4px; background:var(--gold-300); font:700 16px/1 var(--font-sans); flex:none}
   #b h2 span {background:#262622; color:#f4ce80}
   #c h2 span {background:#865314; color:white}
+  #d h2 span {background:#245555;color:white}
   article[hidden] {display:none}
+  body[data-group="abcd"] main {grid-template-columns:repeat(4,minmax(0,1fr))}
+  body[data-group="abcd"][data-mode="phone"] main {max-width:1800px}
+  body[data-group="abcd"] h2 {font-size:clamp(16px,1.05vw,21px);gap:7px}
+  @media(max-width:1650px){
+    body[data-group="abcd"] .bar a span {display:none}
+    body[data-group="abcd"] .bar a {font-size:19px}
+  }
   body[data-group="abc"] main {grid-template-columns:repeat(3,minmax(0,1fr))}
   body[data-group="abc"][data-mode="phone"] main {max-width:1330px}
   body[data-group="abc"] h2 {font-size:clamp(16px,1.24vw,22px)}
@@ -70,7 +78,7 @@
     select {max-width:38vw; font-size:14px; justify-self:end; padding:7px}
     #group {display:none}
     .switch {display:flex; justify-content:center;gap:6px; margin:8px 0 0}
-    .switch button {border:1px solid #b9b2a4;padding:6px 13px}
+    .switch button {border:1px solid #b9b2a4;padding:6px clamp(5px,1.8vw,12px)}
     main {display:flex; padding:0 8px 8px; max-width:510px}
     article {width:100%}
     .bar {padding:9px 2px}
@@ -83,7 +91,7 @@
   }
 </style>
 </head>
-<body data-show="c">
+<body data-show="d">
 <header>
   <div class="brand"><img src="/yields4u-site/assets/img/logo-full-name.png" alt="Yields For You"><h1>Homepage drafts</h1></div>
   <div class="tools">
@@ -93,6 +101,10 @@
     </div>
     <label class="sr" for="group">Choose drafts to compare</label>
     <select id="group">
+      <option value="cd">C + D</option>
+      <option value="ad">A + D</option>
+      <option value="bd">B + D</option>
+      <option value="abcd">All four</option>
       <option value="abc">A + B + C</option>
       <option value="ac">A + C</option>
       <option value="bc">B + C</option>
@@ -114,7 +126,7 @@
   </div>
 </header>
 <div class="switch" role="group" aria-label="Choose a draft">
-  <button data-show="a" aria-pressed="false">Option A</button><button data-show="b" aria-pressed="false">Option B</button><button data-show="c" aria-pressed="true">Option C</button>
+  <button data-show="a" aria-pressed="false">Option A</button><button data-show="b" aria-pressed="false">Option B</button><button data-show="c" aria-pressed="false">Option C</button><button data-show="d" aria-pressed="true">Option D</button>
 </div>
 <main>
   <article id="a">
@@ -129,13 +141,17 @@
     <div class="bar"><h2><span>C</span>Time and money</h2><a href="/yields4u-site/homepage-c/" target="_blank" rel="noopener" aria-label="Open Option C in a new tab"><span>Full page </span>↗</a></div>
     <div class="view"><iframe title="Option C, family and the two questions" src="/yields4u-site/homepage-c/?pair=1"></iframe></div>
   </article>
+  <article id="d">
+    <div class="bar"><h2><span>D</span>Our mission, your retirement</h2><a href="/yields4u-site/homepage-d/" target="_blank" rel="noopener" aria-label="Open Option D in a new tab"><span>Full page </span>↗</a></div>
+    <div class="view"><iframe title="Option D, meet the team and imagine your retirement" src="/yields4u-site/homepage-d/?pair=1"></iframe></div>
+  </article>
 </main>
 <script>
   const body = document.body, frames = [...document.querySelectorAll('iframe')];
   const jump = document.getElementById('section');
   const group = document.getElementById('group');
   const narrow = matchMedia('(max-width:690px)');
-  group.value = innerWidth < 1120 ? 'ac' : 'abc';
+  group.value = 'cd';
   const widths = {desktop:1280, phone:390};
   let lastSection = '';
   function place(frame, section) {
