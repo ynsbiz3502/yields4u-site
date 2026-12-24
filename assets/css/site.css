@@ -1268,7 +1268,7 @@ main #calendar-options a { white-space:nowrap; }
 @media (max-width:480px) {
   .booking .site-header .site-header__logo { width: 144px; }
 }
-.home .opinion { padding: clamp(42px,4.4vw,66px) 0; }
+.home .opinion { padding: clamp(36px,4vw,60px) 0; }
 .opening, .home-row {
   display: grid;
   width: min(1200px,90%);
@@ -1276,38 +1276,45 @@ main #calendar-options a { white-space:nowrap; }
   grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr);
   gap: 7%;
 }
-.opening { align-items: center; }
+.opening {
+  grid-template-areas: "title photo" "intro photo";
+  align-items: center;
+  gap: 18px 5%;
+}
+.opening__heading { grid-area: title; align-self: end; }
 .opening h1 {
-  font-size: clamp(37px,4.28vw,57px);
+  font-size: clamp(31px,4vw,54px);
   line-height: 1.1;
   letter-spacing: -.028em;
-  margin: 0 0 24px;
+  margin: 10px 0 0;
   text-wrap: balance;
 }
-.opening h1 em { display: block; }
+.opening__photo { grid-area: photo; margin: 0; }
+.opening__photo figcaption { font: 400 15px/1.4 var(--font-body); color: var(--ink-600); margin-top: 9px; text-wrap: pretty; }
+.opening__intro { grid-area: intro; align-self: start; }
+.opening__intro p {
+  font-size: clamp(18px,1.5vw,21px);
+  line-height: 1.45;
+  color: var(--ink-700);
+  margin: 0 0 22px;
+  text-wrap: pretty;
+}
+.opening__intro .lead { font-size: clamp(20px,1.65vw,23px); margin-bottom: 12px; color: var(--ink-900); }
+.opening__intro .opening__terms { color: var(--ink-600); font-size: 16px; margin: 10px 0 0; }
 .home main .btn, .service-hero .btn { text-wrap: balance; }
 .home main .btn span, .service-hero .btn span { white-space: nowrap; }
-.opening__intro .lead {
-  font-size: clamp(20px,1.6vw,23px);
-  line-height: 1.5;
-  color: var(--ink-700);
-  margin: 0 0 14px;
-  max-width: 40ch;
+.credibility { background: var(--paper-0); border-top: 1px solid var(--paper-200); }
+.credibility__team {
+  display: flex;
+  align-items: center;
+  gap: 5%;
+  width: min(1020px,90%);
+  margin-inline: auto;
+  padding: 26px 0;
 }
-.opening__method { margin: 0 0 26px; color: var(--ink-700); font-size: clamp(18px,1.45vw,21px); line-height: 1.45; text-wrap: pretty; }
-.opening__method strong { color: var(--ink-900); white-space: nowrap; }
-@media (min-width: 861px) and (max-width: 1050px) {
-  .opening__intro .btn { width: 100%; padding-inline: 8px; font-size: 16px; }
-}
-.opening__photo { position: relative; align-self: stretch; min-height: clamp(380px,36vw,488px); }
-.opening__photo img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 52% 45%;
-}
+.credibility__team p { margin: 0; font-size: clamp(18px,1.5vw,20px); line-height: 1.45; text-wrap: pretty; }
+.credibility__team .text-link { flex: none; font: 600 18px/1.5 var(--font-body); }
+.home #next-step .call-team { max-width: 475px; margin-inline: auto; text-align: left; }
 .home-band { padding: clamp(56px,6vw,88px) 0; }
 .home-row { align-items: start; }
 .home-row h2 {
@@ -1352,34 +1359,34 @@ main .personal-paths a:not(.btn):not(:hover):not(:focus-visible) { text-decorati
   .home .footer__notices { grid-template-columns: 1.12fr 1fr .88fr; gap: 3.5%; }
 }
 @media (max-width:860px) {
-  .home .opinion { padding: 44px 0; }
-  .opening, .home-row { width: min(630px,90%); grid-template-columns: minmax(0,1fr); gap: 30px; }
-  .opening__photo { min-height: 0; aspect-ratio: 1.5; }
-  .opening h1 { font-size: clamp(44px,9.5vw,57px); }
-  .opening__intro .lead { max-width: 46ch; }
+  .home-row { width: min(630px,90%); grid-template-columns: minmax(0,1fr); gap: 30px; }
   .home-band { padding: 44px 0; }
 }
-@media (max-width:540px) {
-  .home .opinion { padding: 30px 0 0; }
-  .opening, .home-row { width: calc(100% - 40px); }
-  .opening h1 { font-size: clamp(31px,9.6vw,47px); line-height: 1.1; margin-bottom: 18px; }
-  .opening__intro .lead { font-size: 19px; line-height: 1.42; margin-bottom: 12px; }
-  .opening__method { margin-bottom: 22px; font-size: 18px; line-height: 1.4; }
+@media (max-width:760px) {
+  .home .opinion { padding: 24px 0 32px; }
+  .opening {
+    width: min(490px, calc(100% - 40px));
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "title" "photo" "intro";
+    gap: 16px;
+  }
+  .opening h1 { font-size: clamp(28px,8.6vw,46px); margin-top: 6px; }
+  .opening__photo figcaption { font-size: 14px; margin-top: 6px; }
+  .opening__intro p { line-height: 1.38; margin-bottom: 16px; }
+  .opening__intro .lead { font-size: 19px; margin-bottom: 8px; }
   .opening__intro .btn { width: 100%; font-size: 16px; padding: 14px 6px; }
-  .opening__photo { aspect-ratio: 1.4; margin: 0 -20px; }
+  .opening__intro .opening__terms { text-align: center; margin-top: 8px; }
+  .credibility__team { display: block; max-width: 490px; width: calc(100% - 40px); }
+  .credibility__team p { margin-bottom: 12px; }
+}
+@media (max-width:540px) {
   .home-band { padding: 38px 0; }
-  .home-row { gap: 20px; }
+  .home-row { width: calc(100% - 40px); gap: 20px; }
   .home-row h2 { font-size: 30px; }
   .call-team { gap: 10px; margin-top: 18px; }
   .call-team p { font-size: 17px; }
   .call-team__faces img { width: 44px; height: 44px; }
-}
-
-@media (max-width: 360px) {
-  .home .opinion { padding-top: 22px; }
-  .opening h1 { margin-bottom: 14px; }
-  .opening__intro .lead, .opening__method { font-size: 18px; line-height: 1.35; }
-  .opening__method { margin-bottom: 18px; }
+  .home #next-step .call-team { flex-direction: column; text-align: center; }
 }
 
 /* Scheduling comes before follow-up requests. Keep a direct link if the widget fails. */
@@ -1637,8 +1644,6 @@ main .press-line a:not(.btn):not(.news-item) {
   .risk-list h3 { font-size: 20px; }
   .risk-icon { width: clamp(48px,14vw,64px); }
 }
-.trust-story { align-items: center; }
-.trust-story figure { margin: 0; }
 .closing-bell { position: relative; }
 .closing-bell img { display: block; width: 100%; height: auto; aspect-ratio: 520 / 293; object-fit: cover; }
 .bell-toggle {
@@ -1671,8 +1676,6 @@ main .press-line a:not(.btn):not(.news-item) {
   border-left: 12px solid;
   border-right: 0;
 }
-.trust-story figcaption { font: 400 15px/1.4 var(--font-body); color: var(--ink-600); margin-top: 9px; }
-.trust-story p { margin: 18px 0; }
 .founder { background: var(--paper-0); border-top: 1px solid var(--paper-200); }
 .founder__row {
   grid-template-columns: 21fr 43fr 32fr;
@@ -1739,7 +1742,6 @@ main .press-line a:not(.btn):not(.news-item) {
 .plan-desk { border-top: 1px solid var(--paper-200); }
 .plan-entry h2 { font-size: clamp(32px,3vw,43px); }
 @media (max-width:860px) {
-  .trust-story figure { order: 2; }
   .plan-welcome { grid-template-columns: 1fr; max-width: 600px; }
   .plan-welcome img { display: none; }
 }
@@ -1791,11 +1793,8 @@ main .press-line a:not(.btn):not(.news-item) {
   .quick-plan__frame.ready.answering { scroll-margin-top: 65px; height: clamp(350px,calc(100dvh - 69px),810px); }
 }
 
-/* The mission sits beside the NYSE photograph and explains the free plan review. */
-.home .trust-story h2 { max-width: none; font-size: clamp(32px,3vw,45px); line-height: 1.13; }
-.home .trust-story .eyebrow { margin: 0 0 10px; }
-.trust-story .mission-support { color: var(--ink-900); margin-bottom: 0; line-height: 1.4; font-size: 18px; }
-.mission-support a, .review-mission a, .plan-extras a { color: var(--gold-700); text-decoration: underline; text-underline-offset: 3px; }
+/* Plan review invitation */
+.review-mission a, .plan-extras a { color: var(--gold-700); text-decoration: underline; text-underline-offset: 3px; }
 .review-invitation {
   width: min(1150px,90%); margin: 0 auto; padding: clamp(52px,6vw,84px) 0;
   display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 6%; align-items: center;
@@ -1835,7 +1834,6 @@ main .press-line a:not(.btn):not(.news-item) {
   .review-advisors img { max-width: 124px; margin-inline: auto; }
   .review-advisors figcaption { font-size: 20px; }
   .review-advisors span { font-size: 15px; margin-top: 3px; }
-  .home .trust-story h2 { font-size: 30px; }
   .plan-extras { padding: 16px 0 30px; }
 }
 
