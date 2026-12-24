@@ -80,6 +80,7 @@
 :is(.option-b,.option-e,.option-f) .welcome .finish { font-weight:600; margin-top:1px; }
 :is(.option-b,.option-e,.option-f) main .welcome .reflection:not(.btn) { display:inline-flex; align-items:center; gap:16px; color:var(--gold-300); margin-top:8px; font:italic 400 clamp(26px,2.15vw,32px)/1.45 var(--font-serif); text-decoration:none; }
 .reflection span { font:400 25px/1 var(--font-body); }
+.variant .welcome .reflection + .btn { display:block; width:fit-content; max-width:100%; margin-top:19px; }
 :is(.option-b,.option-e,.option-f) main .welcome .reflection:not(.btn):hover { text-decoration:underline; text-underline-offset:6px; }
 .balance { text-align:center; }
 :is(.option-c,.option-d,.option-e,.option-f) .balance { background:var(--paper-100); padding-block:clamp(32px,3vw,54px); }
@@ -145,6 +146,7 @@
   .variant .opening__terms { font-size:16px; margin-top:8px; text-align:center; }
   .variant .welcome .btn,.variant .chapter .btn { display:block; width:100%; margin-top:20px; padding:14px 8px; font-size:16px; }
   .variant .chapter .risk-overview .btn { margin-top:0; }
+  .variant .welcome .reflection + .btn { width:100%; }
   .variant .chapter h2:not(.eyebrow) { font-size:30px; }
   .variant .credibility__team { padding:30px 0; }
   .variant .team-story .opening__photo figcaption { font-size:15px; }
@@ -223,6 +225,7 @@
 .option-f main .goals-reason a:not(.btn) { color:var(--light-gold); font-weight:600; text-underline-offset:4px; }
 .option-f main .goals-reason a:not(.btn):hover { color:white; }
 .option-f .four-goals .btn { margin-top:20px; }
+.option-f .four-goals .opening__terms { color:var(--paper-200); }
 .family-story img { display:block; width:100%; height:auto; }
 .spread p.family-question { font:italic 400 clamp(24px,1.95vw,29px)/1.3 var(--font-serif); color:var(--gold-700); text-wrap:balance; }
 .option-f :is(.family-story,.tax-story) .text-link { display:inline-block; margin-top:18px; font-size:clamp(18px,1.5vw,21px); }
