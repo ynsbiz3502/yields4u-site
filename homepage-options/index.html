@@ -36,6 +36,17 @@
   #b h2 span {background:#262622; color:#f4ce80}
   #c h2 span {background:#865314; color:white}
   #d h2 span {background:#245555;color:white}
+  #e h2 span {background:#58374d;color:white}
+  body[data-group="abcde"] main {grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+  body[data-group="abcde"][data-mode="phone"] main {max-width:2220px}
+  body[data-group="abcde"] h2 {font-size:16px;gap:7px}
+  body[data-group="abcde"] .bar a span {display:none}
+  body[data-group="abcde"] .bar a {font-size:19px}
+  @media(max-width:1170px) {
+    body[data-group="abcde"] .bar {min-height:98px}
+    body[data-group="abcde"] h2 {font-size:14px;gap:4px}
+    body[data-group="abcde"] .bar {gap:4px}
+  }
   article[hidden] {display:none}
   body[data-group="abcd"] main {grid-template-columns:repeat(4,minmax(0,1fr))}
   body[data-group="abcd"][data-mode="phone"] main {max-width:1800px}
@@ -78,7 +89,8 @@
     select {max-width:38vw; font-size:14px; justify-self:end; padding:7px}
     #group {display:none}
     .switch {display:flex; justify-content:center;gap:6px; margin:8px 0 0}
-    .switch button {border:1px solid #b9b2a4;padding:6px clamp(5px,1.8vw,12px)}
+    .switch button {border:1px solid #b9b2a4;padding:7px 8px; min-width:44px}
+    @media(max-width:455px) { .switch button span {display:none} }
     main {display:flex; padding:0 8px 8px; max-width:510px}
     article {width:100%}
     .bar {padding:9px 2px}
@@ -91,7 +103,7 @@
   }
 </style>
 </head>
-<body data-show="d">
+<body data-show="e">
 <header>
   <div class="brand"><img src="/yields4u-site/assets/img/logo-full-name.png" alt="Yields For You"><h1>Homepage drafts</h1></div>
   <div class="tools">
@@ -101,10 +113,15 @@
     </div>
     <label class="sr" for="group">Choose drafts to compare</label>
     <select id="group">
+      <option value="de">D + E</option>
+      <option value="ae">A + E</option>
+      <option value="be">B + E</option>
+      <option value="ce">C + E</option>
+      <option value="abcde">All five</option>
       <option value="cd">C + D</option>
       <option value="ad">A + D</option>
       <option value="bd">B + D</option>
-      <option value="abcd">All four</option>
+      <option value="abcd">A to D</option>
       <option value="abc">A + B + C</option>
       <option value="ac">A + C</option>
       <option value="bc">B + C</option>
@@ -126,7 +143,11 @@
   </div>
 </header>
 <div class="switch" role="group" aria-label="Choose a draft">
-  <button data-show="a" aria-pressed="false">Option A</button><button data-show="b" aria-pressed="false">Option B</button><button data-show="c" aria-pressed="false">Option C</button><button data-show="d" aria-pressed="true">Option D</button>
+  <button data-show="a" aria-label="Option A" aria-pressed="false"><span>Option </span>A</button>
+  <button data-show="b" aria-label="Option B" aria-pressed="false"><span>Option </span>B</button>
+  <button data-show="c" aria-label="Option C" aria-pressed="false"><span>Option </span>C</button>
+  <button data-show="d" aria-label="Option D" aria-pressed="false"><span>Option </span>D</button>
+  <button data-show="e" aria-label="Option E" aria-pressed="true"><span>Option </span>E</button>
 </div>
 <main>
   <article id="a">
@@ -145,13 +166,17 @@
     <div class="bar"><h2><span>D</span>Our mission, your retirement</h2><a href="/yields4u-site/homepage-d/" target="_blank" rel="noopener" aria-label="Open Option D in a new tab"><span>Full page </span>↗</a></div>
     <div class="view"><iframe title="Option D, meet the team and imagine your retirement" src="/yields4u-site/homepage-d/?pair=1"></iframe></div>
   </article>
+  <article id="e">
+    <div class="bar"><h2><span>E</span>Do I have enough to retire?</h2><a href="/yields4u-site/homepage-e/" target="_blank" rel="noopener" aria-label="Open Option E in a new tab"><span>Full page </span>↗</a></div>
+    <div class="view"><iframe title="Option E, do I have enough to retire?" src="/yields4u-site/homepage-e/?pair=1"></iframe></div>
+  </article>
 </main>
 <script>
   const body = document.body, frames = [...document.querySelectorAll('iframe')];
   const jump = document.getElementById('section');
   const group = document.getElementById('group');
   const narrow = matchMedia('(max-width:690px)');
-  group.value = 'cd';
+  group.value = 'de';
   const widths = {desktop:1280, phone:390};
   let lastSection = '';
   function place(frame, section) {
