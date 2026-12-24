@@ -37,6 +37,14 @@
   #c h2 span {background:#865314; color:white}
   #d h2 span {background:#245555;color:white}
   #e h2 span {background:#58374d;color:white}
+  #f h2 span {background:#62421e;color:#fff2d8}
+  body[data-group="abcdef"] main {grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));min-height:670px;gap:12px}
+  body[data-group="abcdef"][data-mode="phone"] main {max-width:1330px}
+  body[data-group="abcdef"] h2 {font-size:16px;gap:7px}
+  @media(max-width:1200px) {
+    body[data-group="abcdef"] .bar a span {display:none}
+    body[data-group="abcdef"] .bar a {font-size:19px}
+  }
   body[data-group="abcde"] main {grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
   body[data-group="abcde"][data-mode="phone"] main {max-width:2220px}
   body[data-group="abcde"] h2 {font-size:16px;gap:7px}
@@ -90,7 +98,7 @@
     #group {display:none}
     .switch {display:flex; justify-content:center;gap:6px; margin:8px 0 0}
     .switch button {border:1px solid #b9b2a4;padding:7px 8px; min-width:44px}
-    @media(max-width:455px) { .switch button span {display:none} }
+    @media(max-width:555px) { .switch button span {display:none} }
     main {display:flex; padding:0 8px 8px; max-width:510px}
     article {width:100%}
     .bar {padding:9px 2px}
@@ -103,7 +111,7 @@
   }
 </style>
 </head>
-<body data-show="e">
+<body data-show="f">
 <header>
   <div class="brand"><img src="/yields4u-site/assets/img/logo-full-name.png" alt="Yields For You"><h1>Homepage drafts</h1></div>
   <div class="tools">
@@ -113,11 +121,17 @@
     </div>
     <label class="sr" for="group">Choose drafts to compare</label>
     <select id="group">
+      <option value="ef">E + F</option>
+      <option value="df">D + F</option>
+      <option value="cf">C + F</option>
+      <option value="bf">B + F</option>
+      <option value="af">A + F</option>
+      <option value="abcdef">All six</option>
       <option value="de">D + E</option>
       <option value="ae">A + E</option>
       <option value="be">B + E</option>
       <option value="ce">C + E</option>
-      <option value="abcde">All five</option>
+      <option value="abcde">A to E</option>
       <option value="cd">C + D</option>
       <option value="ad">A + D</option>
       <option value="bd">B + D</option>
@@ -133,7 +147,10 @@
       <option value="" selected>Page top</option>
       <option value="conversation">First questions</option>
       <option value="our-team">Mission</option>
+      <option value="four-goals" data-f>Four goals (F)</option>
+      <option value="loved-ones" data-f>Loved ones (F)</option>
       <option value="credibility">Credibility</option>
+      <option value="retirement-taxes" data-f>Taxes (F)</option>
       <option value="get-started">Five risks</option>
       <option value="about-leibel">Leibel’s story</option>
       <option value="second-opinion">Closing invitation</option>
@@ -147,7 +164,8 @@
   <button data-show="b" aria-label="Option B" aria-pressed="false"><span>Option </span>B</button>
   <button data-show="c" aria-label="Option C" aria-pressed="false"><span>Option </span>C</button>
   <button data-show="d" aria-label="Option D" aria-pressed="false"><span>Option </span>D</button>
-  <button data-show="e" aria-label="Option E" aria-pressed="true"><span>Option </span>E</button>
+  <button data-show="e" aria-label="Option E" aria-pressed="false"><span>Option </span>E</button>
+  <button data-show="f" aria-label="Option F" aria-pressed="true"><span>Option </span>F</button>
 </div>
 <main>
   <article id="a">
@@ -170,20 +188,30 @@
     <div class="bar"><h2><span>E</span>Do I have enough to retire?</h2><a href="/yields4u-site/homepage-e/" target="_blank" rel="noopener" aria-label="Open Option E in a new tab"><span>Full page </span>↗</a></div>
     <div class="view"><iframe title="Option E, do I have enough to retire?" src="/yields4u-site/homepage-e/?pair=1"></iframe></div>
   </article>
+  <article id="f">
+    <div class="bar"><h2><span>F</span>Taxes and the people you love</h2><a href="/yields4u-site/homepage-f/" target="_blank" rel="noopener" aria-label="Open Option F in a new tab"><span>Full page </span>↗</a></div>
+    <div class="view"><iframe title="Option F, taxes and the people you love" src="/yields4u-site/homepage-f/?pair=1"></iframe></div>
+  </article>
 </main>
 <script>
   const body = document.body, frames = [...document.querySelectorAll('iframe')];
   const jump = document.getElementById('section');
   const group = document.getElementById('group');
   const narrow = matchMedia('(max-width:690px)');
-  group.value = 'de';
+  group.value = 'ef';
   const widths = {desktop:1280, phone:390};
   let lastSection = '';
+  // Line up the other drafts with the nearest shared chapter when a new section of F is selected.
+  const nearby = {'four-goals':'our-team','loved-ones':'credibility','retirement-taxes':'get-started'};
+  function target(doc,id) {
+    return id && (doc.getElementById(id) || doc.getElementById(nearby[id]));
+  }
   function place(frame, section) {
     const doc = frame.contentDocument;
     if (!doc || !doc.querySelector('.welcome') || !frame.clientWidth) return;
     const header = doc.querySelector('header').offsetHeight;
-    const top = section ? doc.getElementById(section).getBoundingClientRect().top + frame.contentWindow.scrollY - header : 0;
+    const el = target(doc,section);
+    const top = el ? el.getBoundingClientRect().top + frame.contentWindow.scrollY - header : 0;
     frame.contentWindow.scrollTo({top,behavior:'instant'});
   }
   function resize(frame) {
@@ -197,6 +225,8 @@
   function layout() {
     const visible = narrow.matches ? body.dataset.show : group.value;
     body.dataset.group = visible;
+    for (const opt of jump.querySelectorAll('[data-f]')) opt.hidden = !visible.includes('f');
+    if (!visible.includes('f') && nearby[lastSection]) lastSection = nearby[lastSection];
     for(const panel of document.querySelectorAll('article')) panel.hidden = !visible.includes(panel.id);
     jump.value = lastSection;
     frames.forEach(frame=>{resize(frame);place(frame,lastSection)});
@@ -222,7 +252,8 @@
       frame.contentDocument.fonts.ready.then(()=>place(frame,lastSection));
       frame.contentWindow.addEventListener('scroll',()=>{
         const doc = frame.contentDocument;
-        const expected = lastSection ? doc.getElementById(lastSection).getBoundingClientRect().top-doc.querySelector('header').offsetHeight : -frame.contentWindow.scrollY;
+        const el = target(doc,lastSection);
+        const expected = el ? el.getBoundingClientRect().top-doc.querySelector('header').offsetHeight : -frame.contentWindow.scrollY;
         const remaining = doc.documentElement.scrollHeight - frame.contentWindow.innerHeight - frame.contentWindow.scrollY;
         if(Math.abs(expected)>3 && remaining>1 && frame.clientWidth && lastSection===jump.value) jump.value='-1';
       },{passive:true});
