@@ -147,10 +147,11 @@
       <option value="" selected>Page top</option>
       <option value="conversation">First questions</option>
       <option value="our-team">Mission</option>
-      <option value="four-goals" data-f>Four goals (F)</option>
-      <option value="loved-ones" data-f>Loved ones (F)</option>
+      <option value="four-goals" data-for="f">Four goals (F)</option>
+      <option value="money-and-time" data-for="ef">Money &amp; time</option>
+      <option value="loved-ones" data-for="f">Loved ones (F)</option>
       <option value="credibility">Credibility</option>
-      <option value="retirement-taxes" data-f>Taxes (F)</option>
+      <option value="retirement-taxes" data-for="f">Taxes (F)</option>
       <option value="get-started">Five risks</option>
       <option value="about-leibel">Leibel’s story</option>
       <option value="second-opinion">Closing invitation</option>
@@ -202,7 +203,7 @@
   const widths = {desktop:1280, phone:390};
   let lastSection = '';
   // Line up the other drafts with the nearest shared chapter when a new section of F is selected.
-  const nearby = {'four-goals':'our-team','loved-ones':'credibility','retirement-taxes':'get-started'};
+  const nearby = {'four-goals':'our-team','money-and-time':'conversation','loved-ones':'credibility','retirement-taxes':'get-started'};
   function target(doc,id) {
     return id && (doc.getElementById(id) || doc.getElementById(nearby[id]));
   }
@@ -225,8 +226,10 @@
   function layout() {
     const visible = narrow.matches ? body.dataset.show : group.value;
     body.dataset.group = visible;
-    for (const opt of jump.querySelectorAll('[data-f]')) opt.hidden = !visible.includes('f');
-    if (!visible.includes('f') && nearby[lastSection]) lastSection = nearby[lastSection];
+    for (const opt of jump.querySelectorAll('[data-for]')) {
+      opt.hidden = ![...opt.dataset.for].some(id=>visible.includes(id));
+      if (opt.hidden && opt.value===lastSection) lastSection = nearby[lastSection];
+    }
     for(const panel of document.querySelectorAll('article')) panel.hidden = !visible.includes(panel.id);
     jump.value = lastSection;
     frames.forEach(frame=>{resize(frame);place(frame,lastSection)});
