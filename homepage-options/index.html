@@ -147,13 +147,14 @@
       <option value="" selected>Page top</option>
       <option value="conversation">First questions</option>
       <option value="our-team">Mission</option>
+      <option value="credibility">Credibility</option>
       <option value="four-goals" data-for="f">Four goals (F)</option>
       <option value="money-and-time" data-for="ef">Money &amp; time</option>
       <option value="loved-ones" data-for="f">Loved ones (F)</option>
-      <option value="credibility">Credibility</option>
-      <option value="retirement-taxes" data-for="f">Taxes (F)</option>
-      <option value="get-started">Five risks</option>
       <option value="about-leibel">Leibel’s story</option>
+      <option value="the-plan" data-for="f">321 Plan</option>
+      <option value="get-started">Five risks</option>
+      <option value="retirement-taxes" data-for="f">Taxes (F)</option>
       <option value="second-opinion">Closing invitation</option>
       <option value="site-footer">Disclosures</option>
     </select>
@@ -203,7 +204,7 @@
   const widths = {desktop:1280, phone:390};
   let lastSection = '';
   // Line up the other drafts with the nearest shared chapter when a new section of F is selected.
-  const nearby = {'four-goals':'our-team','money-and-time':'conversation','loved-ones':'credibility','retirement-taxes':'get-started'};
+  const nearby = {'four-goals':'our-team','money-and-time':'conversation','loved-ones':'credibility','the-plan':'get-started','retirement-taxes':'get-started'};
   function target(doc,id) {
     return id && (doc.getElementById(id) || doc.getElementById(nearby[id]));
   }
