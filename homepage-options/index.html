@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Compare the homepage drafts | Yields For You</title>
+<link rel="icon" type="image/png" href="/yields4u-site/assets/img/favicon.png">
+<link rel="stylesheet" href="/yields4u-site/assets/css/colors_and_type.css">
+<style>
+  * {box-sizing:border-box}
+  body {margin:0; height:100vh; height:100dvh; background:#ece9e2; color:var(--ink-900); display:flex; flex-direction:column; font:16px/1.3 var(--font-body)}
+  button,select {cursor:pointer; font:600 15px/1.3 var(--font-body); color:inherit}
+  a {color:inherit; font-weight:600; text-decoration:underline; text-underline-offset:3px}
+  a:hover {color:var(--gold-700)}
+  :focus-visible {outline:3px solid var(--gold-500); outline-offset:2px}
+  header {display:flex; align-items:center; justify-content:space-between; background:var(--paper-50); padding:12px clamp(14px,2.3vw,42px); border-bottom:1px solid #d6d1c3; gap:12px}
+  h1 {font-size:clamp(21px,1.8vw,30px); letter-spacing:-.02em}
+  .brand,.tools,.mode {display:flex; align-items:center; gap:16px}
+  .brand img {width:138px; display:block}
+  .brand h1 {padding-left:18px; border-left:1px solid #cfcbbe}
+  .tools {gap:14px}
+  .mode {gap:2px; background:#ede9df; padding:3px; border-radius:6px}
+  button {display:flex; align-items:center; justify-content:center; gap:7px; border:0; padding:7px 11px; background:none; border-radius:4px}
+  button[aria-pressed="true"] {background:#23221f; color:white}
+  button[aria-pressed="false"]:hover {background:white}
+  button svg {width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round}
+  select {background:white; border:1px solid #c5bfb3; padding:8px; border-radius:5px}
+  .tools a {font-size:15px; white-space:nowrap}
+  main {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(14px,2vw,32px); flex:1; min-height:400px; width:100%; margin:0 auto; padding:0 clamp(12px,2.3vw,42px) 18px; max-width:2650px}
+  body[data-mode="phone"] main {max-width:872px}
+  article {min-width:0; display:flex; flex-direction:column; min-height:0}
+  .bar {display:flex; align-items:center; justify-content:space-between; padding:17px 0 13px; gap:10px}
+  h2 {display:flex; align-items:center; gap:11px; font:600 clamp(17px,1.45vw,23px)/1.2 var(--font-serif); margin:0}
+  h2 span {display:inline-grid; place-items:center; height:28px; width:28px; border-radius:4px; background:var(--gold-300); font:700 16px/1 var(--font-sans); flex:none}
+  article:last-child h2 span {background:#262622; color:#f4ce80}
+  .bar a {white-space:nowrap; font-size:15px}
+  .view {position:relative; width:100%; flex:1 1 0; min-height:0; overflow:hidden; background:white; border-radius:5px; outline:1px solid #d5d0c4; box-shadow:0 5px 18px #3e362914}
+  iframe {position:absolute;top:0;left:0;display:block;transform-origin:0 0;border:0;width:100%;height:100%}
+  .switch {display:none}
+  .sr {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  @media(max-width:1010px){
+    .brand img {display:none}
+    .brand h1 {border:0;padding:0}
+    .tools {gap:9px}
+    h2 {font-size:17px;gap:8px}
+  }
+  @media(max-width:810px) {
+    .bar a span {display:none}
+    .bar a {font-size:20px}
+    .tools a {display:none}
+    header {padding:11px 13px}
+  }
+  @media(max-width:690px){
+    header {display:grid; grid-template-columns:1fr auto; gap:9px; padding:9px 12px}
+    .tools {display:contents}
+    .tools a {display:block; grid-column:2;grid-row:1;text-align:right}
+    .tools .mode {justify-self:start}
+    button {padding:6px 8px; font-size:14px}
+    select {max-width:38vw; font-size:14px; justify-self:end; padding:7px}
+    .switch {display:flex; justify-content:center;gap:6px; margin:8px 0 0}
+    .switch button {border:1px solid #b9b2a4;padding:5px 18px}
+    main {display:flex; padding:0 8px 8px; max-width:510px}
+    article {width:100%}
+    body[data-show="a"] #b,body[data-show="b"] #a {display:none}
+    .bar {padding:9px 2px}
+    .bar a span {display:inline}
+    .bar a {font-size:14px}
+    h2 {font-size:16px}
+    h2 span {display:none}
+    .tools button svg {display:none}
+    header h1 {font-size:20px}
+  }
+</style>
+</head>
+<body data-show="a">
+<header>
+  <div class="brand"><img src="/yields4u-site/assets/img/logo-full-name.png" alt="Yields For You"><h1>Homepage drafts</h1></div>
+  <div class="tools">
+    <div class="mode" role="group" aria-label="Page size">
+      <button type="button" data-mode="desktop" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="2" width="18" height="12" rx="1.5"/><path d="M10 14v4m-4 0h8"/></svg>Desktop</button>
+      <button type="button" data-mode="phone" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="1" width="11" height="18" rx="2"/><path d="M9 16h2"/></svg>Phone</button>
+    </div>
+    <label class="sr" for="section">Jump to a section on both pages</label>
+    <select id="section">
+      <option value="-1" disabled>Jump to section</option>
+      <option value="" selected>Page top</option>
+      <option value="conversation">First questions</option>
+      <option value="our-team">Mission</option>
+      <option value="credibility">Credibility</option>
+      <option value="get-started">Five risks</option>
+      <option value="about-leibel">Leibel’s story</option>
+      <option value="second-opinion">Closing invitation</option>
+      <option value="site-footer">Disclosures</option>
+    </select>
+    <a href="/yields4u-site/">Current homepage</a>
+  </div>
+</header>
+<div class="switch" role="group" aria-label="Choose a draft">
+  <button data-show="a" aria-pressed="true">Option A</button><button data-show="b" aria-pressed="false">Option B</button>
+</div>
+<main>
+  <article id="a">
+    <div class="bar"><h2><span>A</span>You deserve to enjoy it.</h2><a href="/yields4u-site/homepage-a/" target="_blank" rel="noopener" aria-label="Open Option A in a new tab"><span>Full page </span>↗</a></div>
+    <div class="view"><iframe title="Option A, reassurance and family" src="/yields4u-site/homepage-a/?pair=1"></iframe></div>
+  </article>
+  <article id="b">
+    <div class="bar"><h2><span>B</span>Are you ready to live it?</h2><a href="/yields4u-site/homepage-b/" target="_blank" rel="noopener" aria-label="Open Option B in a new tab"><span>Full page </span>↗</a></div>
+    <div class="view"><iframe title="Option B, time and money" src="/yields4u-site/homepage-b/?pair=1"></iframe></div>
+  </article>
+</main>
+<script>
+  const body = document.body, frames = [...document.querySelectorAll('iframe')];
+  const jump = document.getElementById('section');
+  const widths = {desktop:1280, phone:390};
+  let lastSection = '';
+  function place(frame, section) {
+    const doc = frame.contentDocument;
+    if (!doc || !doc.querySelector('.welcome') || !frame.clientWidth) return;
+    const header = doc.querySelector('header').offsetHeight;
+    const top = section ? doc.getElementById(section).getBoundingClientRect().top + frame.contentWindow.scrollY - header : 0;
+    frame.contentWindow.scrollTo({top,behavior:'instant'});
+  }
+  function resize(frame) {
+    const view = frame.parentNode;
+    if (!view.clientWidth) return;
+    const width = widths[body.dataset.mode], scale = view.clientWidth/width;
+    frame.style.width = width+'px';
+    frame.style.height = Math.ceil(view.clientHeight/scale)+'px';
+    frame.style.transform = 'scale('+scale+')';
+  }
+  function choose(attr,value) {
+    body.dataset[attr] = value;
+    document.querySelectorAll('button[data-'+attr+']').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset[attr]===value)));
+    frames.forEach(frame=>{ resize(frame);place(frame,lastSection); });
+  }
+  for(const attr of ['mode','show']) {
+    document.querySelectorAll('button[data-'+attr+']').forEach(b=>b.addEventListener('click',()=>choose(attr,b.dataset[attr])));
+  }
+  jump.addEventListener('change',()=>{
+    lastSection=jump.value;
+    frames.forEach(f=>place(f,lastSection));
+  });
+  for(const frame of frames) {
+    new ResizeObserver(()=>resize(frame)).observe(frame.parentNode);
+    frame.addEventListener('load',()=> {
+      if(!frame.contentDocument) return;
+      frame.contentDocument.fonts.ready.then(()=>place(frame,lastSection));
+      frame.contentWindow.addEventListener('scroll',()=>{
+        const doc = frame.contentDocument;
+        const expected = lastSection ? doc.getElementById(lastSection).getBoundingClientRect().top-doc.querySelector('header').offsetHeight : -frame.contentWindow.scrollY;
+        const remaining = doc.documentElement.scrollHeight - frame.contentWindow.innerHeight - frame.contentWindow.scrollY;
+        if(Math.abs(expected)>3 && remaining>1 && frame.clientWidth && lastSection===jump.value) jump.value='-1';
+      },{passive:true});
+    });
+  }
+  choose('mode', innerWidth<=1060?'phone':'desktop');
+</script>
+</body>
+</html>
