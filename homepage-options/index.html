@@ -33,19 +33,29 @@
   .bar {display:flex; align-items:center; justify-content:space-between; padding:17px 0 13px; gap:10px}
   h2 {display:flex; align-items:center; gap:11px; font:600 clamp(17px,1.45vw,23px)/1.2 var(--font-serif); margin:0}
   h2 span {display:inline-grid; place-items:center; height:28px; width:28px; border-radius:4px; background:var(--gold-300); font:700 16px/1 var(--font-sans); flex:none}
-  article:last-child h2 span {background:#262622; color:#f4ce80}
+  #b h2 span {background:#262622; color:#f4ce80}
+  #c h2 span {background:#865314; color:white}
+  article[hidden] {display:none}
+  body[data-group="abc"] main {grid-template-columns:repeat(3,minmax(0,1fr))}
+  body[data-group="abc"][data-mode="phone"] main {max-width:1330px}
+  body[data-group="abc"] h2 {font-size:clamp(16px,1.24vw,22px)}
+  @media(max-width:1220px) {
+    body[data-group="abc"] .bar a span {display:none}
+    body[data-group="abc"] .bar a {font-size:19px}
+    body[data-group="abc"] h2 {gap:6px}
+  }
   .bar a {white-space:nowrap; font-size:15px}
   .view {position:relative; width:100%; flex:1 1 0; min-height:0; overflow:hidden; background:white; border-radius:5px; outline:1px solid #d5d0c4; box-shadow:0 5px 18px #3e362914}
   iframe {position:absolute;top:0;left:0;display:block;transform-origin:0 0;border:0;width:100%;height:100%}
   .switch {display:none}
   .sr {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  @media(max-width:1010px){
+  @media(max-width:1120px){
     .brand img {display:none}
     .brand h1 {border:0;padding:0}
     .tools {gap:9px}
     h2 {font-size:17px;gap:8px}
   }
-  @media(max-width:810px) {
+  @media(max-width:930px) {
     .bar a span {display:none}
     .bar a {font-size:20px}
     .tools a {display:none}
@@ -58,11 +68,11 @@
     .tools .mode {justify-self:start}
     button {padding:6px 8px; font-size:14px}
     select {max-width:38vw; font-size:14px; justify-self:end; padding:7px}
+    #group {display:none}
     .switch {display:flex; justify-content:center;gap:6px; margin:8px 0 0}
-    .switch button {border:1px solid #b9b2a4;padding:5px 18px}
+    .switch button {border:1px solid #b9b2a4;padding:6px 13px}
     main {display:flex; padding:0 8px 8px; max-width:510px}
     article {width:100%}
-    body[data-show="a"] #b,body[data-show="b"] #a {display:none}
     .bar {padding:9px 2px}
     .bar a span {display:inline}
     .bar a {font-size:14px}
@@ -73,7 +83,7 @@
   }
 </style>
 </head>
-<body data-show="a">
+<body data-show="c">
 <header>
   <div class="brand"><img src="/yields4u-site/assets/img/logo-full-name.png" alt="Yields For You"><h1>Homepage drafts</h1></div>
   <div class="tools">
@@ -81,7 +91,14 @@
       <button type="button" data-mode="desktop" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="2" width="18" height="12" rx="1.5"/><path d="M10 14v4m-4 0h8"/></svg>Desktop</button>
       <button type="button" data-mode="phone" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="4.5" y="1" width="11" height="18" rx="2"/><path d="M9 16h2"/></svg>Phone</button>
     </div>
-    <label class="sr" for="section">Jump to a section on both pages</label>
+    <label class="sr" for="group">Choose drafts to compare</label>
+    <select id="group">
+      <option value="abc">A + B + C</option>
+      <option value="ac">A + C</option>
+      <option value="bc">B + C</option>
+      <option value="ab">A + B</option>
+    </select>
+    <label class="sr" for="section">Jump to a section on the selected pages</label>
     <select id="section">
       <option value="-1" disabled>Jump to section</option>
       <option value="" selected>Page top</option>
@@ -97,7 +114,7 @@
   </div>
 </header>
 <div class="switch" role="group" aria-label="Choose a draft">
-  <button data-show="a" aria-pressed="true">Option A</button><button data-show="b" aria-pressed="false">Option B</button>
+  <button data-show="a" aria-pressed="false">Option A</button><button data-show="b" aria-pressed="false">Option B</button><button data-show="c" aria-pressed="true">Option C</button>
 </div>
 <main>
   <article id="a">
@@ -108,10 +125,17 @@
     <div class="bar"><h2><span>B</span>Are you ready to live it?</h2><a href="/yields4u-site/homepage-b/" target="_blank" rel="noopener" aria-label="Open Option B in a new tab"><span>Full page </span>↗</a></div>
     <div class="view"><iframe title="Option B, time and money" src="/yields4u-site/homepage-b/?pair=1"></iframe></div>
   </article>
+  <article id="c">
+    <div class="bar"><h2><span>C</span>Time and money</h2><a href="/yields4u-site/homepage-c/" target="_blank" rel="noopener" aria-label="Open Option C in a new tab"><span>Full page </span>↗</a></div>
+    <div class="view"><iframe title="Option C, family and the two questions" src="/yields4u-site/homepage-c/?pair=1"></iframe></div>
+  </article>
 </main>
 <script>
   const body = document.body, frames = [...document.querySelectorAll('iframe')];
   const jump = document.getElementById('section');
+  const group = document.getElementById('group');
+  const narrow = matchMedia('(max-width:690px)');
+  group.value = innerWidth < 1120 ? 'ac' : 'abc';
   const widths = {desktop:1280, phone:390};
   let lastSection = '';
   function place(frame, section) {
@@ -129,10 +153,19 @@
     frame.style.height = Math.ceil(view.clientHeight/scale)+'px';
     frame.style.transform = 'scale('+scale+')';
   }
+  function layout() {
+    const visible = narrow.matches ? body.dataset.show : group.value;
+    body.dataset.group = visible;
+    for(const panel of document.querySelectorAll('article')) panel.hidden = !visible.includes(panel.id);
+    jump.value = lastSection;
+    frames.forEach(frame=>{resize(frame);place(frame,lastSection)});
+  }
+  group.addEventListener('change',layout);
+  narrow.addEventListener('change',layout);
   function choose(attr,value) {
     body.dataset[attr] = value;
     document.querySelectorAll('button[data-'+attr+']').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset[attr]===value)));
-    frames.forEach(frame=>{ resize(frame);place(frame,lastSection); });
+    layout();
   }
   for(const attr of ['mode','show']) {
     document.querySelectorAll('button[data-'+attr+']').forEach(b=>b.addEventListener('click',()=>choose(attr,b.dataset[attr])));

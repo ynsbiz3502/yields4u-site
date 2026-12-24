@@ -1,12 +1,17 @@
-/* Only the two alternate draft homepages use this stylesheet. */
+/* Only the alternate draft homepages use this stylesheet. */
 .variants {
   display:flex; align-items:center; justify-content:center; gap:clamp(10px,1.5vw,24px);
   padding:3px 10px; font:600 14px/1.3 var(--font-body);
 }
 .variants a { color:inherit; padding:5px 0; text-decoration:underline; text-underline-offset:3px; }
-.variants a:is([href*="homepage-a"],[href*="homepage-b"]) { padding-inline:10px; }
+.variants a:is([href*="homepage-a"],[href*="homepage-b"],[href*="homepage-c"]) { padding-inline:10px; }
 .variants [aria-current] { background:var(--ink-800); color:white; border-radius:3px; text-decoration:none; }
 .variants a:hover { text-decoration-thickness:2px; }
+@media(max-width:390px) {
+  .variants { gap:5px; padding-inline:4px; }
+  .variants a { padding-inline:3px; }
+  .variants span { font-size:13px; }
+}
 .variant { --page: min(1200px,90%); --side: max(5%,calc(50% - 600px)); }
 .variant .chapter { padding:clamp(54px,5.6vw,86px) 0; }
 .variant .welcome {
@@ -69,6 +74,8 @@
 .reflection span { font:400 25px/1 var(--font-body); }
 .option-b main .welcome .reflection:not(.btn):hover { text-decoration:underline; text-underline-offset:6px; }
 .balance { text-align:center; }
+.option-c .balance { background:var(--paper-100); padding-block:clamp(32px,3vw,54px); }
+.option-c .paired { margin-block:16px 22px; }
 .balance__inner { width:min(960px,90%); margin:auto; }
 .paired { display:grid; grid-template-columns:1fr 52px 1fr; align-items:center; gap:6%; margin:22px auto 28px; }
 .paired svg { width:100%; color:var(--gold-600); }
