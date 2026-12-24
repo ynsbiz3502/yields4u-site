@@ -258,16 +258,47 @@ h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--gold-700); }
 .note p:last-child { margin-bottom: 0; }
 
 /* ---------- Footer ---------- */
-.site-footer { background: var(--ink-900); color: var(--ink-200); padding: var(--space-8) 0 var(--space-6); font-size: 15px; }
+.site-footer { background: var(--ink-900); color: var(--ink-200); padding: 44px 0 26px; font-size: 15px; scroll-margin-top: 76px; }
 .site-footer a { color: var(--paper-0); }
 .site-footer a:hover { border-bottom-color: var(--gold-400); }
 .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: var(--space-6); }
 .footer__grid h4 { color: var(--gold-400); font-size: 13px; letter-spacing: var(--ls-xwide); text-transform: uppercase; margin-bottom: var(--space-4); }
 .footer__grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.footer__brand img { width: 260px; max-width: 100%; height: auto; padding: var(--space-3); background: var(--paper-50); border-radius: var(--radius-md); margin-bottom: var(--space-4); }
+.footer__brand img {
+  width: 204px;
+  height: auto;
+  margin: 0 0 var(--space-4) -5px;
+  /* Reverse the dark lettering to white and restore the gold hue on the transparent logo. */
+  filter: brightness(.76) invert(1) hue-rotate(180deg) brightness(1.23);
+}
 .footer__brand p { color: var(--ink-300); font-size: 15px; }
-.footer__legal { border-top: 1px solid var(--ink-700); margin-top: var(--space-7); padding-top: var(--space-5); font-size: 13px; line-height: 1.6; color: var(--ink-400); }
-.footer__legal p { color: var(--ink-400); font-size: 15px; margin-bottom: 0.8em; }
+.footer__legal {
+  border-top: 1px solid var(--ink-700);
+  margin-top: 24px;
+  padding-top: 24px;
+  scroll-margin-top: 90px;
+}
+.footer__legal h2 { color: var(--paper-0); font-size: 25px; margin: 0 0 12px; }
+.footer__legal p { font-size: 16px; line-height: 1.55; color: var(--ink-300); margin: 0; }
+.footer__legal .footer__insurance {
+  font-size: 15px;
+  letter-spacing: .035em;
+  color: var(--paper-0);
+  text-wrap: balance;
+  margin-bottom: 14px;
+}
+.footer__notices { display: grid; gap: 14px; }
+.footer__notices p + p { margin-top: 14px; }
+.footer__legal .footer__copyright {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ink-700);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 24px;
+  font-size: 15px;
+}
 @media (max-width: 860px) { .footer__grid { grid-template-columns: 1fr 1fr; } .footer__brand { grid-column: 1 / -1; } }
 
 /* ---------- Journey bar (the 3-step sales path) ---------- */
@@ -594,8 +625,6 @@ main p:last-child { margin-bottom: 0; }
 .team { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .person__body h3 { font-size: 21px; }
 .hero-team__photo figcaption { font-size: 16px; }
-.site-footer { padding: 44px 0 26px; }
-.footer__legal p { color: var(--ink-300); }
 
 /* Second opinion and the illustrative written review */
 .opinion { padding: clamp(34px,4.4vw,62px) 0; }
@@ -922,13 +951,11 @@ main .tool-nav a { padding-block: 6px; }
 main .tool-room { max-width: 768px; }
 .site-footer .footer__grid { gap: 0; }
 .site-footer .footer__brand { margin-bottom: 14px; }
-.site-footer .footer__brand img { width: 180px; padding: 6px; }
 .site-footer .footer__brand p { margin-bottom: 8px; }
 .site-footer details { border-top: 1px solid var(--ink-700); padding: 12px 0; }
 .site-footer summary { font-size: 17px; color: var(--paper-0); cursor: pointer; }
 .site-footer details ul { padding: 14px 0 6px 18px; }
 .site-footer .footer__utility { margin-top: 15px; flex-direction: column; align-items: flex-start; gap: 8px; }
-.site-footer .footer__legal { margin-top: 24px; }
 @media (max-width: 640px) {
   main .short-steps li { padding-left: 34px; }
   main .short-steps p { font-size: 18px; }
@@ -1322,8 +1349,7 @@ main .personal-paths a:not(.btn):not(:hover):not(:focus-visible) { text-decorati
   .home .site-footer .footer__utility { flex-direction: row; gap: 26px; flex-wrap: wrap; }
 }
 @media (min-width:1100px) {
-  .home .site-footer .footer__legal { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px 3%; }
-  .home .site-footer .footer__legal p:last-child { grid-column: 1 / -1; }
+  .home .footer__notices { grid-template-columns: 1.12fr 1fr .88fr; gap: 3.5%; }
 }
 @media (max-width:860px) {
   .home .opinion { padding: 44px 0; }
@@ -1545,7 +1571,38 @@ main .press-line a:not(.btn):not(.news-item) {
 .risk-list p { margin: 4px 0 0; line-height: 1.4; color: var(--ink-700); }
 .trust-story { align-items: center; }
 .trust-story figure { margin: 0; }
-.trust-story img { width: 100%; height: auto; display: block; }
+.closing-bell { position: relative; }
+.closing-bell img { display: block; width: 100%; height: auto; aspect-ratio: 520 / 293; object-fit: cover; }
+.bell-toggle {
+  position: absolute;
+  left: 6px;
+  bottom: 6px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: white;
+  background: radial-gradient(circle, rgb(14 14 15 / .8) 55%, transparent 58%);
+  cursor: pointer;
+}
+.bell-toggle:hover, .bell-toggle:focus-visible { color: var(--gold-300); }
+.bell-toggle::before {
+  content: "";
+  width: 11px;
+  height: 14px;
+  border-inline: 4px solid;
+}
+.bell-toggle.is-paused::before {
+  width: 0;
+  height: 0;
+  margin-left: 3px;
+  border: 8px solid transparent;
+  border-left: 12px solid;
+  border-right: 0;
+}
 .trust-story figcaption { font: 400 15px/1.4 var(--font-body); color: var(--ink-600); margin-top: 9px; }
 .trust-story p { margin: 18px 0; }
 .home #next-step { text-align: center; width: min(850px,90%); margin-inline: auto; }
