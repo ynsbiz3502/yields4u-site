@@ -1,0 +1,211 @@
+/* The decision and risk sections share the spacing, type and icons of N. */
+.option-q .choice-story {
+  width:var(--page); max-width:1100px; margin:auto;
+  display:grid; grid-template-columns:.93fr 1.07fr; align-items:center;
+  gap:clamp(26px,5vw,66px); text-align:left;
+}
+.option-q .choice-story img { width:100%; height:100%; object-fit:cover; aspect-ratio:1.44; }
+.option-q .choice-story p, .option-q .assumptions p {
+  font:400 clamp(18px,1.58vw,21px)/1.42 var(--font-body);
+  margin-top:14px; text-wrap:pretty;
+}
+.option-q .choice-story h2 { font-size:clamp(32px,3.06vw,46px); line-height:1.1; text-wrap:balance; }
+.option-q .choice-story em, .option-q .assumptions h2 em { color:var(--gold-700); font-weight:400; }
+/* Name the system where readers see all three parts, including on small screens. */
+.option-q #planning-system {
+  display:flex; align-items:center; justify-content:center; gap:clamp(18px,2.2vw,32px);
+  width:var(--page); max-width:1100px; margin:clamp(30px,3.6vw,50px) auto 0;
+  font:500 clamp(29px,2.8vw,40px)/1.16 var(--font-serif); letter-spacing:-.025em;
+  text-align:center; text-wrap:balance; scroll-margin-top:105px;
+}
+.option-q #planning-system em { color:var(--gold-700); font-weight:500; font-size:1.2em; }
+.option-q #planning-system::before, .option-q #planning-system::after {
+  content:""; flex:1; height:1px; background:#d9ceb6;
+}
+.option-q .plan-story .plan-numbers { max-width:1100px; margin-top:0; border-top:0; }
+.option-q .plan-numbers dt { text-wrap:balance; }
+.option-q .plan-numbers ul { margin:0; padding:0 0 0 1em; list-style:disc; }
+.option-q .plan-numbers li { margin:0; padding:0; line-height:1.35; }
+.option-q .plan-numbers li + li { margin-top:5px; }
+.option-q .plan-numbers li::marker { color:var(--gold-700); }
+.option-q .plan-numbers strong { white-space:nowrap; }
+.option-q .choice-links { width:var(--page); margin:18px auto 0; text-align:center; }
+.option-q .choice-links p {
+  max-width:65ch; margin:0 auto 6px; text-wrap:balance;
+  font:400 clamp(18px,1.58vw,21px)/1.42 var(--font-body);
+}
+.option-q main .choice-links a:not(.btn) { margin:0; display:inline-block; font:600 clamp(18px,1.52vw,21px)/1.4 var(--font-body); padding:6px 0; }
+.option-q .assumptions { margin:auto; max-width:65ch; }
+.option-q .assumptions p { text-wrap:balance; }
+.option-q .risk-overview #start-heading { font:500 clamp(25px,2.1vw,32px)/1.2 var(--font-serif); letter-spacing:-.02em; text-wrap:balance; margin-top:32px; }
+.option-q .risk-overview .risk-list { margin-top:22px; }
+@media(min-width:761px) {
+  .option-q .plan-numbers>div { padding-inline:7%; }
+  .option-q .plan-numbers>div:first-child { padding-left:0; }
+  .option-q .plan-numbers>div:last-child { padding-right:0; }
+  .option-q .plan-numbers dt { display:flex; align-items:center; gap:11px; }
+  .option-q .plan-numbers dt b { font-size:clamp(45px,4vw,60px); margin:0; transform:translateY(-4px); }
+}
+@media(max-width:760px) {
+  .option-q .choice-story { display:flex; flex-direction:column; gap:23px; max-width:620px; }
+  .option-q .choice-story img { height:auto; aspect-ratio:1.85; }
+  .option-q .choice-story h2 { font-size:clamp(29px,6.6vw,36px); }
+  .option-q #planning-system { display:block; max-width:620px; font-size:clamp(25px,7vw,30px); }
+  .option-q .plan-story .plan-numbers { margin-top:18px; border-top:1px solid #d9ceb6; }
+  .option-q .choice-links { margin-top:15px; }
+  .option-q .risk-overview { text-align:left; }
+  .option-q .assumptions { margin-left:0; }
+  .option-q .assumptions p { text-wrap:pretty; }
+}
+.coordinated-plan .container, #decision-process .container { max-width:1050px; }
+.coordinated-plan .back-home { display:inline-block; font-size:17px; margin-bottom:25px; }
+.coordinated-plan .lead { text-wrap:pretty; }
+.coordinated-plan .plan-steps dd { max-width:84ch; text-wrap:pretty; }
+.strategy-links { margin-top:20px; display:flex; align-items:center; flex-wrap:wrap; gap:14px 28px; }
+.strategy-links .text-link { margin:0; }
+#decision-process { border-top:1px solid var(--paper-200); scroll-margin-top:76px; }
+#decision-process [hidden] { display:none; }
+#decision-process h2 em, #decision-process .process-check h3 em { font-weight:400; color:var(--gold-700); }
+.choose-example { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 30px; }
+.choose-example button {
+  background:transparent; padding:10px 16px; border:1px solid #928978;
+  color:var(--ink-900); cursor:pointer; border-radius:4px;
+  font:600 18px/1.25 var(--font-body); min-height:46px;
+}
+.choose-example button:hover { border-color:var(--gold-700); background:var(--paper-100); }
+.choose-example button[aria-pressed="true"] { color:white; background:var(--ink-900); border-color:var(--ink-900); }
+#decision-examples h3, .process-check h3 { font:500 clamp(26px,2.25vw,34px)/1.18 var(--font-serif); letter-spacing:-.02em; text-wrap:balance; }
+#decision-examples h3 { margin:28px 0 18px; font-style:italic; color:var(--gold-700); }
+#decision-examples ol { list-style:none; padding:0; margin:0; counter-reset:step; }
+#decision-examples li { display:grid; grid-template-columns:minmax(190px,24%) 1fr; gap:24px; counter-increment:step; border-top:1px solid #d9ceb6; padding:18px 0; margin:0; }
+#decision-examples h4 { font:650 clamp(20px,1.72vw,24px)/1.35 var(--font-body); display:flex; gap:15px; align-items:baseline; margin:0; }
+#decision-examples h4::before { content:counter(step,decimal-leading-zero); font:italic 400 26px/1.1 var(--font-serif); color:var(--gold-700); }
+#decision-examples li div, .process-check p { font:400 clamp(18px,1.45vw,20px)/1.4 var(--font-body); text-wrap:pretty; }
+#decision-examples li p { margin:5px 0 0; color:var(--ink-700); font:inherit; }
+#decision-examples .text-link { margin-top:6px; display:inline-block; }
+.process-check { margin-top:32px; border-top:1px solid #d9ceb6; padding-top:25px; }
+.process-check p { margin:10px 0 0; max-width:72ch; }
+@media(max-width:740px) {
+  #decision-examples li { grid-template-columns:1fr; gap:7px; }
+  #decision-examples h4 { gap:10px; }
+  .choose-example { display:grid; grid-template-columns:repeat(2,1fr); gap:7px; margin-bottom:20px; }
+  .choose-example button { padding:8px 4px; font-size:17px; }
+  #decision-examples h3 { margin-top:20px; }
+  .coordinated-plan .back-home { margin-bottom:14px; }
+  .strategy-links {gap:16px 21px;}
+}
+
+/* P uses the same 3–2–1 overview on the homepage and the plan page. */
+.option-q .when-needed {
+  max-width:min(90%,54ch); margin:14px auto 26px;
+  font:400 clamp(19px,1.6vw,22px)/1.4 var(--font-body); text-align:center; text-wrap:balance;
+}
+.time-plan { margin:24px auto 0; text-align:left; }
+.option-q .time-plan { width:var(--page); max-width:1100px; }
+.time-plan > div {
+  border-top:1px solid #d9ceb6; display:grid; align-items:center;
+  grid-template-columns:23% 1fr; gap:3%; padding:22px 0;
+}
+.time-plan dt {
+  display:flex; gap:14px; align-items:center;
+  font:650 clamp(21px,1.77vw,25px)/1.16 var(--font-body); text-wrap:balance;
+}
+.time-plan dt b { color:var(--gold-700); font:italic 400 clamp(56px,5vw,72px)/1 var(--font-serif); transform:translateY(-4px); }
+.time-plan dd { margin:0; font:400 clamp(18px,1.42vw,20px)/1.36 var(--font-body); text-wrap:pretty; color:var(--ink-700); }
+.time-plan ul { padding:0; display:grid; list-style:none; margin:0; }
+.time-plan .time-money { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.time-plan .time-goals { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.time-plan li { margin:0; padding:0 clamp(14px,1.5vw,24px); text-wrap:pretty; }
+.time-plan li:first-child { padding-left:0; }
+.time-plan li:last-child { padding-right:0; }
+.time-plan li+li { border-left:1px solid #ded4bf; }
+.time-plan li strong { display:block; color:var(--ink-900); font-size:1.08em; margin-bottom:5px; line-height:1.2; }
+.time-plan #annual-stress-test dd { max-width:69ch; }
+.time-plan .basket {
+  display:block; margin:0 0 9px; height:82px; width:45px; mix-blend-mode:multiply;
+  background:url(../assets/img/321-three-buckets.png) -172px 0/342px auto no-repeat;
+}
+.time-money li:nth-child(2) .basket { width:53px; background-position-x:-221px; }
+.time-money li:nth-child(3) .basket { width:65px; background-position-x:-279px; }
+.bucket-overview #life-money { border-top:1px solid #d9ceb6; margin:0 0 28px; padding-top:22px; }
+.bucket-overview #life-money h2 { font:500 clamp(26px,2.2vw,32px)/1.2 var(--font-serif); letter-spacing:-.02em; }
+.bucket-overview #life-money p { margin:9px 0; max-width:78ch; font-size:clamp(18px,1.5vw,20px); text-wrap:pretty; }
+.bucket-overview #life-money .text-link { margin-top:3px; }
+.bucket-overview :is(#life-money,#annual-stress-test) { scroll-margin-top:94px; }
+.option-q #the-plan { padding-bottom:clamp(12px,1.25vw,20px); }
+.option-q #get-started .choice-links { margin:30px auto 0; width:100%; }
+.option-q #get-started .choice-links p { font:500 clamp(23px,2.12vw,30px)/1.32 var(--font-serif); max-width:51ch; text-wrap:balance; letter-spacing:-.012em; }
+.option-q #get-started .choice-links .talk-link { margin-top:8px; }
+.option-q #get-started .risk-list h4 { margin:0; align-self:center; font:650 clamp(20px,1.54vw,23px)/1.18 var(--font-body); text-wrap:balance; }
+.option-q #get-started .risk-list p { text-wrap:pretty; font:400 clamp(17px,1.32vw,19px)/1.35 var(--font-body); }
+.option-q #get-started .risk-list li { grid-row:span 3; grid-template-rows:subgrid; }
+@media(max-width:1010px) {
+  .time-plan > div { grid-template-columns:1fr; gap:10px; padding:16px 0 22px; }
+  .time-plan dt { font-size:23px; gap:11px; }
+  .time-plan dt b { font-size:48px; }
+  .time-plan #annual-stress-test dd { max-width:none; }
+  .option-q #get-started .risk-overview { max-width:700px; }
+  .option-q #get-started .risk-list { display:block; text-align:left; }
+  .option-q #get-started .risk-list li {
+    grid-template-columns:62px 1fr; grid-template-rows:auto auto; column-gap:15px;
+    border-left:0; padding:0; margin:0;
+  }
+  .option-q #get-started .risk-list li+li { border-top:1px solid #d9d1c0; margin-top:15px; padding-top:15px; }
+  .option-q #get-started .risk-list .risk-icon { grid-column:1; grid-row:1 / 3; align-self:center; width:58px; margin:0; }
+  .option-q #get-started .risk-list p { grid-column:2; margin-top:4px; font-size:18px; }
+}
+@media(max-width:760px) {
+  .option-q .time-plan { max-width:620px; }
+  .option-q .when-needed { max-width:min(90%,580px); font-size:18px; margin-bottom:20px; }
+  .option-q #get-started .assumptions { text-align:center; margin:auto; }
+  .option-q #get-started .assumptions p { text-wrap:balance; }
+  .option-q #get-started #start-heading { text-align:center; }
+}
+@media(max-width:670px) {
+  .time-plan > div { padding:12px 0 20px; gap:9px; }
+  .time-plan ul.time-money, .time-plan ul.time-goals { display:block; }
+  .time-plan li { padding:0; position:relative; }
+  .time-plan li+li { border:0; margin-top:16px; }
+  .time-plan .time-money li { padding-left:80px; min-height:73px; }
+  .time-plan .time-money .basket { position:absolute; top:50%; left:32px; transform:translate(-50%,-50%) scale(.88); margin:0; }
+  .time-plan li strong { margin-bottom:2px; }
+  .time-plan .time-goals li { padding-left:1em; }
+  .time-plan .time-goals li::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--gold-700); position:absolute; left:1px; top:.5em; }
+  .option-q #get-started .risk-list li { grid-template-columns:50px 1fr; gap:0 12px; }
+  .option-q #get-started .risk-list .risk-icon { width:50px; }
+}
+
+/* The test is the third row of 321 and the introduction to the five links. */
+.option-q .chapter#the-plan { padding-bottom:0; }
+.option-q .time-goals strong { display:inline; }
+.option-q .chapter#get-started { padding-top:0; }
+.option-q #get-started .time-plan { margin-top:0; }
+.option-q #annual-stress-test { padding-bottom:0; }
+.option-q #annual-stress-test dd { max-width:none; }
+.option-q #what-if h2 { margin:0; font-size:clamp(30px,2.8vw,40px); line-height:1.15; }
+.option-q #what-if h2 em { color:var(--gold-700); font-weight:400; }
+.option-q #what-if p { margin:8px 0 0; font:inherit; }
+.option-q #get-started .risk-list li { grid-row:span 2; }
+@media(min-width:761px) and (max-width:1010px) {
+  .option-q #get-started .risk-overview { max-width:none; }
+  .option-q #get-started .risk-list { display:grid; text-align:center; }
+  .option-q #get-started .risk-list li {
+    grid-template-columns:1fr; grid-template-rows:subgrid; gap:0; padding:0 8px;
+  }
+  .option-q #get-started .risk-list li+li {
+    margin:0; border-top:0; border-left:1px solid #d9d1c0; padding-top:0;
+  }
+  .option-q #get-started .risk-list .risk-icon { grid-row:auto; width:68px; margin:0 auto 12px; }
+  .option-q #get-started .risk-list h3 { font-size:clamp(18px,2vw,20px); text-wrap:balance; }
+}
+@media(max-width:760px) {
+  .option-q #get-started .risk-list li { grid-template-rows:auto; }
+  .option-q #get-started .risk-list .risk-icon { grid-row:auto; }
+}
+@media(max-width:670px) {
+  .option-q .time-money li { display:flex; flex-direction:column; justify-content:center; }
+  .option-q .time-money li:first-child .basket { top:28%; }
+  .option-q .time-money li:nth-child(2) .basket { top:36%; }
+  .option-q .time-money li+li { margin-top:9px; }
+  .option-q .time-goals li+li { margin-top:8px; }
+}

@@ -46,20 +46,22 @@
   #l h2 span {background:#424836;color:#fff}
   #m h2 span {background:#523b64;color:#fff}
   #p h2 span {background:#164e49;color:white}
+  #q h2 span {background:#894a0a;color:white}
   #o h2 span {background:#723605;color:white}
   #n h2 span {background:#164e49;color:#fff}
-  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"]) main {grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));min-height:1050px;gap:12px}
-  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"])[data-mode="phone"] main {max-width:1730px}
-  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"]) h2 {font-size:15px;gap:6px}
-  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"]) .bar a span {display:none}
-  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"]) .bar {min-height:76px;gap:4px}
+  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"]) main {grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));min-height:1050px;gap:12px}
+  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"])[data-mode="phone"] main {max-width:1730px}
+  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"]) h2 {font-size:15px;gap:6px}
+  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"]) .bar a span {display:none}
+  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"]) .bar {min-height:76px;gap:4px}
   @media(max-width:1140px) {
-    body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"]) main {grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));min-height:1380px}
+    body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"]) main {grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));min-height:1380px}
   }
-  body:is([data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"]) main {grid-template-rows:repeat(4,minmax(0,1fr));min-height:1400px}
-  @media(max-width:1140px) {body:is([data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"]) main {grid-template-rows:repeat(5,minmax(0,1fr));min-height:1730px}}
+  body:is([data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"]) main {grid-template-rows:repeat(4,minmax(0,1fr));min-height:1400px}
+  @media(max-width:1140px) {body:is([data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"]) main {grid-template-rows:repeat(5,minmax(0,1fr));min-height:1730px}}
+  @media(min-width:1141px) {body[data-group="abcdefghijklmnopq"] main {grid-template-rows:repeat(5,minmax(0,1fr));min-height:1740px}}
   @media(min-width:691px) and (max-width:1140px) {
-    body[data-group="abcdefghijklmnop"] main {grid-template-rows:repeat(6,minmax(0,1fr));min-height:2070px}
+    body:is([data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"]) main {grid-template-rows:repeat(6,minmax(0,1fr));min-height:2070px}
   }
   body[data-group="abcdefghij"] main {grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));min-height:700px;gap:12px}
   body[data-group="abcdefghij"][data-mode="phone"] main {max-width:2150px}
@@ -144,7 +146,7 @@
     button {padding:6px 8px; font-size:14px}
     select {max-width:38vw; font-size:14px; justify-self:end; padding:7px}
     #group {display:none}
-    .switch {display:grid; grid-template-columns:repeat(16,minmax(0,1fr));gap:clamp(2px,1vw,7px);width:min(96%,530px);margin:8px auto 0}
+    .switch {display:grid; grid-template-columns:repeat(17,minmax(0,1fr));gap:clamp(2px,1vw,7px);width:min(96%,530px);margin:8px auto 0}
     .switch button {border:1px solid #b9b2a4;padding:7px 0;min-height:40px}
     .switch button span {display:none}
     main {display:flex; padding:0 8px 8px; max-width:510px}
@@ -157,9 +159,10 @@
     .tools button svg {display:none}
     header h1 {font-size:20px}
   }
+  @media(max-width:480px) { .switch {grid-template-columns:repeat(9,minmax(0,1fr));gap:3px} .switch button {min-height:33px;padding:4px 0} }
 </style>
 </head>
-<body data-show="p">
+<body data-show="q">
 <header>
   <div class="brand"><img src="/yields4u-site/assets/img/logo-full-name.png" alt="Yields For You"><h1>Homepage drafts</h1></div>
   <div class="tools">
@@ -169,6 +172,22 @@
     </div>
     <label class="sr" for="group">Choose drafts to compare</label>
     <select id="group">
+      <option value="pq">P + Q</option>
+      <option value="oq">O + Q</option>
+      <option value="nq">N + Q</option>
+      <option value="mq">M + Q</option>
+      <option value="lq">L + Q</option>
+      <option value="kq">K + Q</option>
+      <option value="jq">J + Q</option>
+      <option value="iq">I + Q</option>
+      <option value="hq">H + Q</option>
+      <option value="gq">G + Q</option>
+      <option value="fq">F + Q</option>
+      <option value="eq">E + Q</option>
+      <option value="dq">D + Q</option>
+      <option value="cq">C + Q</option>
+      <option value="bq">B + Q</option>
+      <option value="aq">A + Q</option>
       <option value="op">O + P</option>
       <option value="np">N + P</option>
       <option value="mp">M + P</option>
@@ -213,7 +232,8 @@
       <option value="an">A + N</option>
       <option value="abcdefghijklmn">A through N</option>
       <option value="abcdefghijklmno">A through O</option>
-      <option value="abcdefghijklmnop">All sixteen</option>
+      <option value="abcdefghijklmnop">A through P</option>
+      <option value="abcdefghijklmnopq">All seventeen</option>
       <option value="lm">L + M</option>
       <option value="km">K + M</option>
       <option value="jm">J + M</option>
@@ -312,19 +332,19 @@
       <option value="-1" disabled>Jump to section</option>
       <option value="" selected>Page top</option>
       <option value="conversation">First questions</option>
-      <option value="one-question" data-for="lmnop">One question</option>
+      <option value="one-question" data-for="lmnopq">One question</option>
       <option value="our-team">Mission and team</option>
       <option value="credibility">Credibility</option>
-      <option value="four-goals" data-for="fghijklmnop">Four goals</option>
-      <option value="money-and-time" data-for="efghijklmnop">Money &amp; time</option>
-      <option value="loved-ones" data-for="fghijklmnop">Loved ones</option>
+      <option value="four-goals" data-for="fghijklmnopq">Four goals</option>
+      <option value="money-and-time" data-for="efghijklmnopq">Money &amp; time</option>
+      <option value="loved-ones" data-for="fghijklmnopq">Loved ones</option>
       <option value="about-leibel">Leibel’s story</option>
-      <option value="one-more-year" data-for="klmnop">One more year</option>
-      <option value="already-retired" data-for="lmnop">Already retired</option>
-      <option value="the-plan" data-for="fghijklmnop">321 Plan</option>
-      <option value="planning-system" data-for="op">321 breakdown</option>
+      <option value="one-more-year" data-for="klmnopq">One more year</option>
+      <option value="already-retired" data-for="lmnopq">Already retired</option>
+      <option value="the-plan" data-for="fghijklmnopq">321 Plan</option>
+      <option value="planning-system" data-for="opq">321 breakdown</option>
       <option value="get-started">Five risks</option>
-      <option value="retirement-taxes" data-for="fjklmnop">Taxes</option>
+      <option value="retirement-taxes" data-for="fjklmnopq">Taxes</option>
       <option value="book-review" data-for="ghi">Book review</option>
       <option value="second-opinion">Closing invitation</option>
       <option value="site-footer">Disclosures</option>
@@ -348,7 +368,8 @@
   <button data-show="m" aria-label="Option M" aria-pressed="false"><span>Option </span>M</button>
   <button data-show="n" aria-label="Option N" aria-pressed="false"><span>Option </span>N</button>
   <button data-show="o" aria-label="Option O" aria-pressed="false"><span>Option </span>O</button>
-  <button data-show="p" aria-label="Option P" aria-pressed="true"><span>Option </span>P</button>
+  <button data-show="p" aria-label="Option P" aria-pressed="false"><span>Option </span>P</button>
+  <button data-show="q" aria-label="Option Q" aria-pressed="true"><span>Option </span>Q</button>
 </div>
 <main>
   <article id="a">
@@ -415,6 +436,10 @@
     <div class="bar"><h2><span>P</span>Three time buckets</h2><a href="/yields4u-site/homepage-p/" target="_blank" rel="noopener" aria-label="Open Option P in a new tab"><span>Full page </span>↗</a></div>
     <div class="view"><iframe title="Option P, three time buckets and the annual stress test" src="/yields4u-site/homepage-p/?pair=1"></iframe></div>
   </article>
+  <article id="q">
+    <div class="bar"><h2><span>Q</span>321 at a glance</h2><a href="/yields4u-site/homepage-q/" target="_blank" rel="noopener" aria-label="Open Option Q in a new tab"><span>Full page </span>↗</a></div>
+    <div class="view"><iframe title="Option Q, 321 at a glance" src="/yields4u-site/homepage-q/?pair=1"></iframe></div>
+  </article>
 </main>
 <script>
   const body = document.body, frames = [...document.querySelectorAll('iframe')];
@@ -423,7 +448,7 @@
   const narrow = matchMedia('(max-width:690px)');
   const params = new URLSearchParams(location.search);
   const requested = params.get('group');
-  group.value = [...group.options].some(o=>o.value===requested) ? requested : 'op';
+  group.value = [...group.options].some(o=>o.value===requested) ? requested : 'pq';
   // On phones show the newer member of a requested pair, with both drafts a tap away.
   if (requested && group.value === requested) {
     body.dataset.show = requested.slice(-1);
