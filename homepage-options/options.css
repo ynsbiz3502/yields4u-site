@@ -7,18 +7,22 @@
 .variants .draft-link { padding-inline:10px; }
 .variants [aria-current] { background:var(--ink-800); color:white; border-radius:3px; text-decoration:none; }
 .variants a:hover { text-decoration-thickness:2px; }
-@media(max-width:440px) {
-  .variants { gap:5px; padding-inline:4px; }
+/* Keep the seven draft choices on one line, including on small phones. */
+.variants[hidden] { display:none; }
+@media (max-width:520px) {
+  .variants { gap:4px; padding-inline:4px; }
   .variants a { padding-inline:3px; }
-  .variants .draft-link { padding-inline:6px; }
   .variants span { font-size:13px; }
-}
-@media(max-width:360px) {
-  .variants { gap:3px; }
   .variants .draft-link { padding-inline:6px; }
-  .variants { font-size:13px; }
+}
+@media (max-width:385px) {
+  .variants { gap:2px; font-size:13px; }
   .variants span { font-size:0; }
   .variants span::before { content:"Draft"; font-size:12px; }
+}
+@media (max-width:340px) {
+  .variants .draft-link { padding-inline:5px; }
+  .variants span { display:none; }
 }
 .variant { --page: min(1200px,90%); --side: max(5%,calc(50% - 600px)); }
 .variant .chapter { padding:clamp(54px,5.6vw,86px) 0; }

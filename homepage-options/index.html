@@ -38,6 +38,16 @@
   #d h2 span {background:#245555;color:white}
   #e h2 span {background:#58374d;color:white}
   #f h2 span {background:#62421e;color:#fff2d8}
+  #g h2 span {background:#1e4059;color:#fff}
+  body[data-group="abcdefg"] main {grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));min-height:660px;gap:12px}
+  body[data-group="abcdefg"][data-mode="phone"] main {max-width:1730px}
+  body[data-group="abcdefg"] h2 {font-size:15px;gap:6px}
+  body[data-group="abcdefg"] .bar a span {display:none}
+  body[data-group="abcdefg"] .bar {min-height:80px}
+  @media(max-width:1050px) {
+    body[data-group="abcdefg"] .bar {min-height:105px;gap:4px}
+    body[data-group="abcdefg"] h2 {font-size:14px}
+  }
   body[data-group="abcdef"] main {grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));min-height:670px;gap:12px}
   body[data-group="abcdef"][data-mode="phone"] main {max-width:1330px}
   body[data-group="abcdef"] h2 {font-size:16px;gap:7px}
@@ -98,7 +108,9 @@
     #group {display:none}
     .switch {display:flex; justify-content:center;gap:6px; margin:8px 0 0}
     .switch button {border:1px solid #b9b2a4;padding:7px 8px; min-width:44px}
-    @media(max-width:555px) { .switch button span {display:none} }
+    .switch button span {display:none}
+    .switch {gap:clamp(2px,1.2vw,7px)}
+    .switch button {min-width:clamp(39px,12vw,54px);min-height:40px}
     main {display:flex; padding:0 8px 8px; max-width:510px}
     article {width:100%}
     .bar {padding:9px 2px}
@@ -111,7 +123,7 @@
   }
 </style>
 </head>
-<body data-show="f">
+<body data-show="g">
 <header>
   <div class="brand"><img src="/yields4u-site/assets/img/logo-full-name.png" alt="Yields For You"><h1>Homepage drafts</h1></div>
   <div class="tools">
@@ -121,12 +133,19 @@
     </div>
     <label class="sr" for="group">Choose drafts to compare</label>
     <select id="group">
+      <option value="fg">F + G</option>
+      <option value="eg">E + G</option>
+      <option value="dg">D + G</option>
+      <option value="cg">C + G</option>
+      <option value="bg">B + G</option>
+      <option value="ag">A + G</option>
+      <option value="abcdefg">All seven</option>
       <option value="ef">E + F</option>
       <option value="df">D + F</option>
       <option value="cf">C + F</option>
       <option value="bf">B + F</option>
       <option value="af">A + F</option>
-      <option value="abcdef">All six</option>
+      <option value="abcdef">A to F</option>
       <option value="de">D + E</option>
       <option value="ae">A + E</option>
       <option value="be">B + E</option>
@@ -146,15 +165,16 @@
       <option value="-1" disabled>Jump to section</option>
       <option value="" selected>Page top</option>
       <option value="conversation">First questions</option>
-      <option value="our-team">Mission</option>
+      <option value="our-team">Mission and team</option>
       <option value="credibility">Credibility</option>
-      <option value="four-goals" data-for="f">Four goals (F)</option>
-      <option value="money-and-time" data-for="ef">Money &amp; time</option>
-      <option value="loved-ones" data-for="f">Loved ones (F)</option>
+      <option value="four-goals" data-for="fg">Four goals</option>
+      <option value="money-and-time" data-for="efg">Money &amp; time</option>
+      <option value="loved-ones" data-for="fg">Loved ones</option>
       <option value="about-leibel">Leibel’s story</option>
-      <option value="the-plan" data-for="f">321 Plan</option>
+      <option value="the-plan" data-for="fg">321 Plan</option>
       <option value="get-started">Five risks</option>
       <option value="retirement-taxes" data-for="f">Taxes (F)</option>
+      <option value="book-review" data-for="g">Book review (G)</option>
       <option value="second-opinion">Closing invitation</option>
       <option value="site-footer">Disclosures</option>
     </select>
@@ -167,7 +187,8 @@
   <button data-show="c" aria-label="Option C" aria-pressed="false"><span>Option </span>C</button>
   <button data-show="d" aria-label="Option D" aria-pressed="false"><span>Option </span>D</button>
   <button data-show="e" aria-label="Option E" aria-pressed="false"><span>Option </span>E</button>
-  <button data-show="f" aria-label="Option F" aria-pressed="true"><span>Option </span>F</button>
+  <button data-show="f" aria-label="Option F" aria-pressed="false"><span>Option </span>F</button>
+  <button data-show="g" aria-label="Option G" aria-pressed="true"><span>Option </span>G</button>
 </div>
 <main>
   <article id="a">
@@ -194,18 +215,24 @@
     <div class="bar"><h2><span>F</span>Taxes and the people you love</h2><a href="/yields4u-site/homepage-f/" target="_blank" rel="noopener" aria-label="Open Option F in a new tab"><span>Full page </span>↗</a></div>
     <div class="view"><iframe title="Option F, taxes and the people you love" src="/yields4u-site/homepage-f/?pair=1"></iframe></div>
   </article>
+  <article id="g">
+    <div class="bar"><h2><span>G</span>When I retire, I want to…</h2><a href="/yields4u-site/homepage-g/" target="_blank" rel="noopener" aria-label="Open Option G in a new tab"><span>Full page </span>↗</a></div>
+    <div class="view"><iframe title="Option G, when I retire, I want to…" src="/yields4u-site/homepage-g/?pair=1"></iframe></div>
+  </article>
 </main>
 <script>
   const body = document.body, frames = [...document.querySelectorAll('iframe')];
   const jump = document.getElementById('section');
   const group = document.getElementById('group');
   const narrow = matchMedia('(max-width:690px)');
-  group.value = 'ef';
+  group.value = 'fg';
   const widths = {desktop:1280, phone:390};
   let lastSection = '';
-  // Line up the other drafts with the nearest shared chapter when a new section of F is selected.
-  const nearby = {'four-goals':'our-team','money-and-time':'conversation','loved-ones':'credibility','the-plan':'get-started','retirement-taxes':'get-started'};
+  // Keep each draft on the nearest equivalent section, even when two sections were combined.
+  const nearby = {'four-goals':'our-team','money-and-time':'conversation','loved-ones':'credibility','the-plan':'get-started','retirement-taxes':'get-started','book-review':'about-leibel'};
+  const compact = {'conversation':'money-and-time','get-started':'the-plan','retirement-taxes':'four-goals','our-team':'welcome'};
   function target(doc,id) {
+    if (doc.body?.classList.contains('option-g')) id = compact[id] || id;
     return id && (doc.getElementById(id) || doc.getElementById(nearby[id]));
   }
   function place(frame, section) {
