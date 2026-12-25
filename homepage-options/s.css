@@ -275,6 +275,10 @@
   border:0; border-radius:18px 18px 18px 3px; background:#f4e7ce; margin:10px 6% 16px 0;
   padding:13px 20px; text-wrap:pretty; color:var(--ink-900); font:500 clamp(18px,1.54vw,22px)/1.37 var(--font-body);
 }
+.option-s .bucket-intro {
+  width:var(--page); max-width:60ch; margin:12px auto 0; text-align:center; text-wrap:balance;
+  color:var(--ink-700); font:400 clamp(18px,1.55vw,21px)/1.4 var(--font-body);
+}
 .option-s #what-if p { max-width:66ch; }
 .option-s #what-if p:first-child { margin-top:0; }
 .option-s .risk-list { margin-bottom:0; }
