@@ -45,18 +45,22 @@
   #k h2 span {background:#7b472c;color:#fff}
   #l h2 span {background:#424836;color:#fff}
   #m h2 span {background:#523b64;color:#fff}
+  #p h2 span {background:#164e49;color:white}
   #o h2 span {background:#723605;color:white}
   #n h2 span {background:#164e49;color:#fff}
-  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"]) main {grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));min-height:1050px;gap:12px}
-  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"])[data-mode="phone"] main {max-width:1730px}
-  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"]) h2 {font-size:15px;gap:6px}
-  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"]) .bar a span {display:none}
-  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"]) .bar {min-height:76px;gap:4px}
+  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"]) main {grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));min-height:1050px;gap:12px}
+  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"])[data-mode="phone"] main {max-width:1730px}
+  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"]) h2 {font-size:15px;gap:6px}
+  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"]) .bar a span {display:none}
+  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"]) .bar {min-height:76px;gap:4px}
   @media(max-width:1140px) {
-    body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"]) main {grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));min-height:1380px}
+    body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"]) main {grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));min-height:1380px}
   }
-  body:is([data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"]) main {grid-template-rows:repeat(4,minmax(0,1fr));min-height:1400px}
-  @media(max-width:1140px) {body:is([data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"]) main {grid-template-rows:repeat(5,minmax(0,1fr));min-height:1730px}}
+  body:is([data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"]) main {grid-template-rows:repeat(4,minmax(0,1fr));min-height:1400px}
+  @media(max-width:1140px) {body:is([data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"]) main {grid-template-rows:repeat(5,minmax(0,1fr));min-height:1730px}}
+  @media(min-width:691px) and (max-width:1140px) {
+    body[data-group="abcdefghijklmnop"] main {grid-template-rows:repeat(6,minmax(0,1fr));min-height:2070px}
+  }
   body[data-group="abcdefghij"] main {grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));min-height:700px;gap:12px}
   body[data-group="abcdefghij"][data-mode="phone"] main {max-width:2150px}
   body[data-group="abcdefghij"] h2 {font-size:15px;gap:6px}
@@ -140,7 +144,7 @@
     button {padding:6px 8px; font-size:14px}
     select {max-width:38vw; font-size:14px; justify-self:end; padding:7px}
     #group {display:none}
-    .switch {display:grid; grid-template-columns:repeat(15,minmax(0,1fr));gap:clamp(2px,1vw,7px);width:min(96%,530px);margin:8px auto 0}
+    .switch {display:grid; grid-template-columns:repeat(16,minmax(0,1fr));gap:clamp(2px,1vw,7px);width:min(96%,530px);margin:8px auto 0}
     .switch button {border:1px solid #b9b2a4;padding:7px 0;min-height:40px}
     .switch button span {display:none}
     main {display:flex; padding:0 8px 8px; max-width:510px}
@@ -155,7 +159,7 @@
   }
 </style>
 </head>
-<body data-show="o">
+<body data-show="p">
 <header>
   <div class="brand"><img src="/yields4u-site/assets/img/logo-full-name.png" alt="Yields For You"><h1>Homepage drafts</h1></div>
   <div class="tools">
@@ -165,6 +169,21 @@
     </div>
     <label class="sr" for="group">Choose drafts to compare</label>
     <select id="group">
+      <option value="op">O + P</option>
+      <option value="np">N + P</option>
+      <option value="mp">M + P</option>
+      <option value="lp">L + P</option>
+      <option value="kp">K + P</option>
+      <option value="jp">J + P</option>
+      <option value="ip">I + P</option>
+      <option value="hp">H + P</option>
+      <option value="gp">G + P</option>
+      <option value="fp">F + P</option>
+      <option value="ep">E + P</option>
+      <option value="dp">D + P</option>
+      <option value="cp">C + P</option>
+      <option value="bp">B + P</option>
+      <option value="ap">A + P</option>
       <option value="no">N + O</option>
       <option value="mo">M + O</option>
       <option value="lo">L + O</option>
@@ -193,7 +212,8 @@
       <option value="bn">B + N</option>
       <option value="an">A + N</option>
       <option value="abcdefghijklmn">A through N</option>
-      <option value="abcdefghijklmno">All fifteen</option>
+      <option value="abcdefghijklmno">A through O</option>
+      <option value="abcdefghijklmnop">All sixteen</option>
       <option value="lm">L + M</option>
       <option value="km">K + M</option>
       <option value="jm">J + M</option>
@@ -292,18 +312,19 @@
       <option value="-1" disabled>Jump to section</option>
       <option value="" selected>Page top</option>
       <option value="conversation">First questions</option>
-      <option value="one-question" data-for="lmno">One question</option>
+      <option value="one-question" data-for="lmnop">One question</option>
       <option value="our-team">Mission and team</option>
       <option value="credibility">Credibility</option>
-      <option value="four-goals" data-for="fghijklmno">Four goals</option>
-      <option value="money-and-time" data-for="efghijklmno">Money &amp; time</option>
-      <option value="loved-ones" data-for="fghijklmno">Loved ones</option>
+      <option value="four-goals" data-for="fghijklmnop">Four goals</option>
+      <option value="money-and-time" data-for="efghijklmnop">Money &amp; time</option>
+      <option value="loved-ones" data-for="fghijklmnop">Loved ones</option>
       <option value="about-leibel">Leibel’s story</option>
-      <option value="one-more-year" data-for="klmno">One more year</option>
-      <option value="already-retired" data-for="lmno">Already retired</option>
-      <option value="the-plan" data-for="fghijklmno">321 Plan</option>
+      <option value="one-more-year" data-for="klmnop">One more year</option>
+      <option value="already-retired" data-for="lmnop">Already retired</option>
+      <option value="the-plan" data-for="fghijklmnop">321 Plan</option>
+      <option value="planning-system" data-for="op">321 breakdown</option>
       <option value="get-started">Five risks</option>
-      <option value="retirement-taxes" data-for="fjklmno">Taxes</option>
+      <option value="retirement-taxes" data-for="fjklmnop">Taxes</option>
       <option value="book-review" data-for="ghi">Book review</option>
       <option value="second-opinion">Closing invitation</option>
       <option value="site-footer">Disclosures</option>
@@ -326,7 +347,8 @@
   <button data-show="l" aria-label="Option L" aria-pressed="false"><span>Option </span>L</button>
   <button data-show="m" aria-label="Option M" aria-pressed="false"><span>Option </span>M</button>
   <button data-show="n" aria-label="Option N" aria-pressed="false"><span>Option </span>N</button>
-  <button data-show="o" aria-label="Option O" aria-pressed="true"><span>Option </span>O</button>
+  <button data-show="o" aria-label="Option O" aria-pressed="false"><span>Option </span>O</button>
+  <button data-show="p" aria-label="Option P" aria-pressed="true"><span>Option </span>P</button>
 </div>
 <main>
   <article id="a">
@@ -389,6 +411,10 @@
     <div class="bar"><h2><span>O</span>One coordinated plan</h2><a href="/yields4u-site/homepage-o/" target="_blank" rel="noopener" aria-label="Open Option O in a new tab"><span>Full page </span>↗</a></div>
     <div class="view"><iframe title="Option O, one coordinated plan" src="/yields4u-site/homepage-o/?pair=1"></iframe></div>
   </article>
+  <article id="p">
+    <div class="bar"><h2><span>P</span>Three time buckets</h2><a href="/yields4u-site/homepage-p/" target="_blank" rel="noopener" aria-label="Open Option P in a new tab"><span>Full page </span>↗</a></div>
+    <div class="view"><iframe title="Option P, three time buckets and the annual stress test" src="/yields4u-site/homepage-p/?pair=1"></iframe></div>
+  </article>
 </main>
 <script>
   const body = document.body, frames = [...document.querySelectorAll('iframe')];
@@ -397,7 +423,7 @@
   const narrow = matchMedia('(max-width:690px)');
   const params = new URLSearchParams(location.search);
   const requested = params.get('group');
-  group.value = [...group.options].some(o=>o.value===requested) ? requested : 'no';
+  group.value = [...group.options].some(o=>o.value===requested) ? requested : 'op';
   // On phones show the newer member of a requested pair, with both drafts a tap away.
   if (requested && group.value === requested) {
     body.dataset.show = requested.slice(-1);
@@ -409,11 +435,11 @@
   const section = params.get('section');
   let lastSection = [...jump.options].some(o=>!o.disabled && o.value===section) ? section : '';
   // Keep each draft on the nearest equivalent section, even when two sections were combined.
-  const nearby = {'one-question':'conversation','already-retired':'one-more-year','one-more-year':'the-plan','four-goals':'our-team','money-and-time':'conversation','loved-ones':'credibility','the-plan':'get-started','retirement-taxes':'get-started','book-review':'about-leibel'};
+  const nearby = {'planning-system':'the-plan','one-question':'conversation','already-retired':'one-more-year','one-more-year':'the-plan','four-goals':'our-team','money-and-time':'conversation','loved-ones':'credibility','the-plan':'get-started','retirement-taxes':'get-started','book-review':'about-leibel'};
   const compact = {'conversation':'money-and-time','get-started':'the-plan','retirement-taxes':'four-goals','our-team':'welcome'};
   function target(doc,id) {
     if ((id === 'one-question' || id === 'already-retired') && !doc.getElementById(id)) id = nearby[id];
-    if (id === 'one-more-year' && !doc.getElementById(id)) id = 'the-plan';
+    if ((id === 'one-more-year' || id === 'planning-system') && !doc.getElementById(id)) id = 'the-plan';
     if (doc.body?.matches('.option-g') || (doc.body?.matches('.option-h,.option-i') && id !== 'our-team')) id = compact[id] || id;
     return id && (doc.getElementById(id) || doc.getElementById(nearby[id]));
   }
