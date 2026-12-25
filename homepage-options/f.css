@@ -8,6 +8,14 @@
 .goals-list a::after { content:""; position:absolute; inset:0; }
 .option-f main .goals-list a:not(.btn):is(:hover,:focus-visible) em { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:5px; }
 .goals-list li::after { pointer-events:none; }
+.goals-list a em::after {
+  content:"\00a0\2192" / "";
+  font:500 .87em/1 var(--font-body);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .goals-list svg { transition:transform .18s ease-out; }
+  .goals-list li:is(:hover,:focus-within) svg { transform:translateY(-4px); }
+}
 .goals-list li:focus-within { outline:2px solid var(--light-gold); outline-offset:3px; }
 .option-f .mission .opening__intro p+p { margin-top:15px; }
 .option-f .family-story .spread { margin-bottom:6px; }
