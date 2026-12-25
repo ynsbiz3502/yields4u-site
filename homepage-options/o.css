@@ -5,14 +5,25 @@
   gap:clamp(26px,5vw,66px); text-align:left;
 }
 .option-o .choice-story img { width:100%; height:100%; object-fit:cover; aspect-ratio:1.44; }
-.option-o .choice-story p:not(.eyebrow), .option-o .assumptions p:not(.eyebrow) {
+.option-o .choice-story p, .option-o .assumptions p:not(.eyebrow) {
   font:400 clamp(18px,1.58vw,21px)/1.42 var(--font-body);
   margin-top:14px; text-wrap:pretty;
 }
 .option-o .choice-story h2 { font-size:clamp(32px,3.06vw,46px); line-height:1.1; text-wrap:balance; }
-.option-o .choice-story .eyebrow, .option-o .assumptions .eyebrow { margin:0 0 12px; color:var(--gold-700); text-wrap:balance; }
+.option-o .assumptions .eyebrow { margin:0 0 12px; color:var(--gold-700); text-wrap:balance; }
 .option-o .choice-story em, .option-o .assumptions h2 em { color:var(--gold-700); font-weight:400; }
-.option-o .plan-numbers { max-width:1100px; }
+/* Name the system where readers see all three parts, including on small screens. */
+.option-o #planning-system {
+  display:flex; align-items:center; justify-content:center; gap:clamp(18px,2.2vw,32px);
+  width:var(--page); max-width:1100px; margin:clamp(30px,3.6vw,50px) auto 0;
+  font:500 clamp(29px,2.8vw,40px)/1.16 var(--font-serif); letter-spacing:-.025em;
+  text-align:center; text-wrap:balance; scroll-margin-top:105px;
+}
+.option-o #planning-system em { color:var(--gold-700); font-weight:500; font-size:1.2em; }
+.option-o #planning-system::before, .option-o #planning-system::after {
+  content:""; flex:1; height:1px; background:#d9ceb6;
+}
+.option-o .plan-story .plan-numbers { max-width:1100px; margin-top:0; border-top:0; }
 .option-o .plan-numbers dt { text-wrap:balance; }
 .option-o .choice-links { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px 36px; width:var(--page); margin:18px auto 0; }
 .option-o main .choice-links a:not(.btn) { margin:0; display:inline-block; font:600 clamp(18px,1.52vw,21px)/1.4 var(--font-body); padding:6px 0; }
@@ -31,7 +42,8 @@
   .option-o .choice-story { display:flex; flex-direction:column; gap:23px; max-width:620px; }
   .option-o .choice-story img { height:auto; aspect-ratio:1.85; }
   .option-o .choice-story h2 { font-size:clamp(29px,6.6vw,36px); }
-  .option-o .choice-story .eyebrow { font-size:14px; }
+  .option-o #planning-system { display:block; max-width:620px; font-size:clamp(25px,7vw,30px); }
+  .option-o .plan-story .plan-numbers { margin-top:18px; border-top:1px solid #d9ceb6; }
   .option-o .choice-links { align-items:flex-start; flex-direction:column; gap:1px; max-width:620px; margin-top:15px; }
   .option-o .risk-overview { text-align:left; }
   .option-o .assumptions { margin-left:0; }
