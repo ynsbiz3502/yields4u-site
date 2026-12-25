@@ -5,12 +5,11 @@
   gap:clamp(26px,5vw,66px); text-align:left;
 }
 .option-o .choice-story img { width:100%; height:100%; object-fit:cover; aspect-ratio:1.44; }
-.option-o .choice-story p, .option-o .assumptions p:not(.eyebrow) {
+.option-o .choice-story p, .option-o .assumptions p {
   font:400 clamp(18px,1.58vw,21px)/1.42 var(--font-body);
   margin-top:14px; text-wrap:pretty;
 }
 .option-o .choice-story h2 { font-size:clamp(32px,3.06vw,46px); line-height:1.1; text-wrap:balance; }
-.option-o .assumptions .eyebrow { margin:0 0 12px; color:var(--gold-700); text-wrap:balance; }
 .option-o .choice-story em, .option-o .assumptions h2 em { color:var(--gold-700); font-weight:400; }
 /* Name the system where readers see all three parts, including on small screens. */
 .option-o #planning-system {
@@ -31,9 +30,13 @@
 .option-o .plan-numbers li::marker { color:var(--gold-700); }
 .option-o .plan-numbers strong { white-space:nowrap; }
 .option-o .choice-links { width:var(--page); margin:18px auto 0; text-align:center; }
+.option-o .choice-links p {
+  max-width:65ch; margin:0 auto 6px; text-wrap:balance;
+  font:400 clamp(18px,1.58vw,21px)/1.42 var(--font-body);
+}
 .option-o main .choice-links a:not(.btn) { margin:0; display:inline-block; font:600 clamp(18px,1.52vw,21px)/1.4 var(--font-body); padding:6px 0; }
 .option-o .assumptions { margin:auto; max-width:65ch; }
-.option-o .assumptions p:not(.eyebrow) { text-wrap:balance; }
+.option-o .assumptions p { text-wrap:balance; }
 .option-o .risk-overview #start-heading { font:500 clamp(25px,2.1vw,32px)/1.2 var(--font-serif); letter-spacing:-.02em; text-wrap:balance; margin-top:32px; }
 .option-o .risk-overview .risk-list { margin-top:22px; }
 @media(min-width:761px) {
@@ -52,7 +55,7 @@
   .option-o .choice-links { margin-top:15px; }
   .option-o .risk-overview { text-align:left; }
   .option-o .assumptions { margin-left:0; }
-  .option-o .assumptions p:not(.eyebrow) { text-wrap:pretty; }
+  .option-o .assumptions p { text-wrap:pretty; }
 }
 .coordinated-plan .container, #decision-process .container { max-width:1050px; }
 .coordinated-plan .back-home { display:inline-block; font-size:17px; margin-bottom:25px; }
