@@ -279,6 +279,7 @@
   width:var(--page); max-width:60ch; margin:12px auto 0; text-align:center; text-wrap:balance;
   color:var(--ink-700); font:400 clamp(18px,1.55vw,21px)/1.4 var(--font-body);
 }
+.option-s .time-goals strong { display:block; }
 .option-s #what-if p { max-width:66ch; }
 .option-s #what-if p:first-child { margin-top:0; }
 .option-s .risk-list { margin-bottom:0; }
