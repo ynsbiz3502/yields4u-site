@@ -41,6 +41,15 @@
   #g h2 span {background:#1e4059;color:#fff}
   #h h2 span {background:#28513c;color:#fff}
   #i h2 span {background:#684058;color:#fff}
+  #j h2 span {background:#235360;color:#fff}
+  body[data-group="abcdefghij"] main {grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));min-height:700px;gap:12px}
+  body[data-group="abcdefghij"][data-mode="phone"] main {max-width:2150px}
+  body[data-group="abcdefghij"] h2 {font-size:15px;gap:6px}
+  body[data-group="abcdefghij"] .bar a span {display:none}
+  body[data-group="abcdefghij"] .bar {min-height:86px;gap:4px}
+  @media(max-width:1140px) {
+    body[data-group="abcdefghij"] main {grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));min-height:1380px}
+  }
   body[data-group="abcdefghi"] main {grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));min-height:1040px;gap:12px}
   body[data-group="abcdefghi"][data-mode="phone"] main {max-width:1330px}
   body[data-group="abcdefghi"] h2 {font-size:15px;gap:6px}
@@ -116,7 +125,7 @@
     button {padding:6px 8px; font-size:14px}
     select {max-width:38vw; font-size:14px; justify-self:end; padding:7px}
     #group {display:none}
-    .switch {display:grid; grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(2px,1vw,7px);width:min(96%,530px);margin:8px auto 0}
+    .switch {display:grid; grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(2px,1vw,7px);width:min(96%,530px);margin:8px auto 0}
     .switch button {border:1px solid #b9b2a4;padding:7px 0;min-height:40px}
     .switch button span {display:none}
     main {display:flex; padding:0 8px 8px; max-width:510px}
@@ -131,7 +140,7 @@
   }
 </style>
 </head>
-<body data-show="i">
+<body data-show="j">
 <header>
   <div class="brand"><img src="/yields4u-site/assets/img/logo-full-name.png" alt="Yields For You"><h1>Homepage drafts</h1></div>
   <div class="tools">
@@ -141,6 +150,16 @@
     </div>
     <label class="sr" for="group">Choose drafts to compare</label>
     <select id="group">
+      <option value="fj">F + J</option>
+      <option value="ij">I + J</option>
+      <option value="hj">H + J</option>
+      <option value="gj">G + J</option>
+      <option value="ej">E + J</option>
+      <option value="dj">D + J</option>
+      <option value="cj">C + J</option>
+      <option value="bj">B + J</option>
+      <option value="aj">A + J</option>
+      <option value="abcdefghij">All ten</option>
       <option value="hi">H + I</option>
       <option value="ghi">G + H + I</option>
       <option value="fghi">F + G + H + I</option>
@@ -151,7 +170,7 @@
       <option value="ci">C + I</option>
       <option value="bi">B + I</option>
       <option value="ai">A + I</option>
-      <option value="abcdefghi">All nine</option>
+      <option value="abcdefghi">A to I</option>
       <option value="fgh">F + G + H</option>
       <option value="gh">G + H</option>
       <option value="fh">F + H</option>
@@ -195,13 +214,13 @@
       <option value="conversation">First questions</option>
       <option value="our-team">Mission and team</option>
       <option value="credibility">Credibility</option>
-      <option value="four-goals" data-for="fghi">Four goals</option>
-      <option value="money-and-time" data-for="efghi">Money &amp; time</option>
-      <option value="loved-ones" data-for="fghi">Loved ones</option>
+      <option value="four-goals" data-for="fghij">Four goals</option>
+      <option value="money-and-time" data-for="efghij">Money &amp; time</option>
+      <option value="loved-ones" data-for="fghij">Loved ones</option>
       <option value="about-leibel">Leibel’s story</option>
-      <option value="the-plan" data-for="fghi">321 Plan</option>
+      <option value="the-plan" data-for="fghij">321 Plan</option>
       <option value="get-started">Five risks</option>
-      <option value="retirement-taxes" data-for="f">Taxes (F)</option>
+      <option value="retirement-taxes" data-for="fj">Taxes</option>
       <option value="book-review" data-for="ghi">Book review</option>
       <option value="second-opinion">Closing invitation</option>
       <option value="site-footer">Disclosures</option>
@@ -218,7 +237,8 @@
   <button data-show="f" aria-label="Option F" aria-pressed="false"><span>Option </span>F</button>
   <button data-show="g" aria-label="Option G" aria-pressed="false"><span>Option </span>G</button>
   <button data-show="h" aria-label="Option H" aria-pressed="false"><span>Option </span>H</button>
-  <button data-show="i" aria-label="Option I" aria-pressed="true"><span>Option </span>I</button>
+  <button data-show="i" aria-label="Option I" aria-pressed="false"><span>Option </span>I</button>
+  <button data-show="j" aria-label="Option J" aria-pressed="true"><span>Option </span>J</button>
 </div>
 <main>
   <article id="a">
@@ -257,6 +277,10 @@
     <div class="bar"><h2><span>I</span>Where to begin</h2><a href="/yields4u-site/homepage-i/" target="_blank" rel="noopener" aria-label="Open Option I in a new tab"><span>Full page </span>↗</a></div>
     <div class="view"><iframe title="Option I, where to begin with your retirement plan" src="/yields4u-site/homepage-i/?pair=1"></iframe></div>
   </article>
+  <article id="j">
+    <div class="bar"><h2><span>J</span>A shorter version of F</h2><a href="/yields4u-site/homepage-j/" target="_blank" rel="noopener" aria-label="Open Option J in a new tab"><span>Full page </span>↗</a></div>
+    <div class="view"><iframe title="Option J, a shorter version of Option F" src="/yields4u-site/homepage-j/?pair=1"></iframe></div>
+  </article>
 </main>
 <script>
   const body = document.body, frames = [...document.querySelectorAll('iframe')];
@@ -265,7 +289,14 @@
   const narrow = matchMedia('(max-width:690px)');
   const params = new URLSearchParams(location.search);
   const requested = params.get('group');
-  group.value = [...group.options].some(o=>o.value===requested) ? requested : 'hi';
+  group.value = [...group.options].some(o=>o.value===requested) ? requested : 'fj';
+  // On phones show the newer member of a requested pair, with both drafts a tap away.
+  if (requested && group.value === requested) {
+    body.dataset.show = requested.slice(-1);
+    for (const button of document.querySelectorAll('button[data-show]')) {
+      button.setAttribute('aria-pressed', String(button.dataset.show === body.dataset.show));
+    }
+  }
   const widths = {desktop:1280, phone:390};
   const section = params.get('section');
   let lastSection = [...jump.options].some(o=>!o.disabled && o.value===section) ? section : '';
