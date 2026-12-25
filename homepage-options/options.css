@@ -7,7 +7,7 @@
 .variants .draft-link { padding-inline:10px; }
 .variants [aria-current] { background:var(--ink-800); color:white; border-radius:3px; text-decoration:none; }
 .variants a:hover { text-decoration-thickness:2px; }
-/* Keep the seven draft choices on one line, including on small phones. */
+/* Keep the eight draft choices on one line, including on small phones. */
 .variants[hidden] { display:none; }
 @media (max-width:520px) {
   .variants { gap:4px; padding-inline:4px; }
@@ -15,12 +15,12 @@
   .variants span { font-size:13px; }
   .variants .draft-link { padding-inline:6px; }
 }
-@media (max-width:385px) {
+@media (max-width:414px) {
   .variants { gap:2px; font-size:13px; }
   .variants span { font-size:0; }
   .variants span::before { content:"Draft"; font-size:12px; }
 }
-@media (max-width:340px) {
+@media (max-width:365px) {
   .variants .draft-link { padding-inline:5px; }
   .variants span { display:none; }
 }
