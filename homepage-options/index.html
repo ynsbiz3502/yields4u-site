@@ -45,17 +45,18 @@
   #k h2 span {background:#7b472c;color:#fff}
   #l h2 span {background:#424836;color:#fff}
   #m h2 span {background:#523b64;color:#fff}
+  #o h2 span {background:#723605;color:white}
   #n h2 span {background:#164e49;color:#fff}
-  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"]) main {grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));min-height:1050px;gap:12px}
-  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"])[data-mode="phone"] main {max-width:1730px}
-  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"]) h2 {font-size:15px;gap:6px}
-  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"]) .bar a span {display:none}
-  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"]) .bar {min-height:76px;gap:4px}
+  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"]) main {grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));min-height:1050px;gap:12px}
+  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"])[data-mode="phone"] main {max-width:1730px}
+  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"]) h2 {font-size:15px;gap:6px}
+  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"]) .bar a span {display:none}
+  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"]) .bar {min-height:76px;gap:4px}
   @media(max-width:1140px) {
-    body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"]) main {grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));min-height:1380px}
+    body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"]) main {grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));min-height:1380px}
   }
-  body:is([data-group="abcdefghijklm"],[data-group="abcdefghijklmn"]) main {grid-template-rows:repeat(4,minmax(0,1fr));min-height:1400px}
-  @media(max-width:1140px) {body:is([data-group="abcdefghijklm"],[data-group="abcdefghijklmn"]) main {grid-template-rows:repeat(5,minmax(0,1fr));min-height:1730px}}
+  body:is([data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"]) main {grid-template-rows:repeat(4,minmax(0,1fr));min-height:1400px}
+  @media(max-width:1140px) {body:is([data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"]) main {grid-template-rows:repeat(5,minmax(0,1fr));min-height:1730px}}
   body[data-group="abcdefghij"] main {grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));min-height:700px;gap:12px}
   body[data-group="abcdefghij"][data-mode="phone"] main {max-width:2150px}
   body[data-group="abcdefghij"] h2 {font-size:15px;gap:6px}
@@ -139,7 +140,7 @@
     button {padding:6px 8px; font-size:14px}
     select {max-width:38vw; font-size:14px; justify-self:end; padding:7px}
     #group {display:none}
-    .switch {display:grid; grid-template-columns:repeat(14,minmax(0,1fr));gap:clamp(2px,1vw,7px);width:min(96%,530px);margin:8px auto 0}
+    .switch {display:grid; grid-template-columns:repeat(15,minmax(0,1fr));gap:clamp(2px,1vw,7px);width:min(96%,530px);margin:8px auto 0}
     .switch button {border:1px solid #b9b2a4;padding:7px 0;min-height:40px}
     .switch button span {display:none}
     main {display:flex; padding:0 8px 8px; max-width:510px}
@@ -154,7 +155,7 @@
   }
 </style>
 </head>
-<body data-show="n">
+<body data-show="o">
 <header>
   <div class="brand"><img src="/yields4u-site/assets/img/logo-full-name.png" alt="Yields For You"><h1>Homepage drafts</h1></div>
   <div class="tools">
@@ -164,6 +165,20 @@
     </div>
     <label class="sr" for="group">Choose drafts to compare</label>
     <select id="group">
+      <option value="no">N + O</option>
+      <option value="mo">M + O</option>
+      <option value="lo">L + O</option>
+      <option value="ko">K + O</option>
+      <option value="jo">J + O</option>
+      <option value="io">I + O</option>
+      <option value="ho">H + O</option>
+      <option value="go">G + O</option>
+      <option value="fo">F + O</option>
+      <option value="eo">E + O</option>
+      <option value="do">D + O</option>
+      <option value="co">C + O</option>
+      <option value="bo">B + O</option>
+      <option value="ao">A + O</option>
       <option value="mn">M + N</option>
       <option value="ln">L + N</option>
       <option value="kn">K + N</option>
@@ -177,7 +192,8 @@
       <option value="cn">C + N</option>
       <option value="bn">B + N</option>
       <option value="an">A + N</option>
-      <option value="abcdefghijklmn">All fourteen</option>
+      <option value="abcdefghijklmn">A through N</option>
+      <option value="abcdefghijklmno">All fifteen</option>
       <option value="lm">L + M</option>
       <option value="km">K + M</option>
       <option value="jm">J + M</option>
@@ -276,18 +292,18 @@
       <option value="-1" disabled>Jump to section</option>
       <option value="" selected>Page top</option>
       <option value="conversation">First questions</option>
-      <option value="one-question" data-for="lmn">One question</option>
+      <option value="one-question" data-for="lmno">One question</option>
       <option value="our-team">Mission and team</option>
       <option value="credibility">Credibility</option>
-      <option value="four-goals" data-for="fghijklmn">Four goals</option>
-      <option value="money-and-time" data-for="efghijklmn">Money &amp; time</option>
-      <option value="loved-ones" data-for="fghijklmn">Loved ones</option>
+      <option value="four-goals" data-for="fghijklmno">Four goals</option>
+      <option value="money-and-time" data-for="efghijklmno">Money &amp; time</option>
+      <option value="loved-ones" data-for="fghijklmno">Loved ones</option>
       <option value="about-leibel">Leibel’s story</option>
-      <option value="one-more-year" data-for="klmn">One more year</option>
-      <option value="already-retired" data-for="lmn">Already retired</option>
-      <option value="the-plan" data-for="fghijklmn">321 Plan</option>
+      <option value="one-more-year" data-for="klmno">One more year</option>
+      <option value="already-retired" data-for="lmno">Already retired</option>
+      <option value="the-plan" data-for="fghijklmno">321 Plan</option>
       <option value="get-started">Five risks</option>
-      <option value="retirement-taxes" data-for="fjklmn">Taxes</option>
+      <option value="retirement-taxes" data-for="fjklmno">Taxes</option>
       <option value="book-review" data-for="ghi">Book review</option>
       <option value="second-opinion">Closing invitation</option>
       <option value="site-footer">Disclosures</option>
@@ -309,7 +325,8 @@
   <button data-show="k" aria-label="Option K" aria-pressed="false"><span>Option </span>K</button>
   <button data-show="l" aria-label="Option L" aria-pressed="false"><span>Option </span>L</button>
   <button data-show="m" aria-label="Option M" aria-pressed="false"><span>Option </span>M</button>
-  <button data-show="n" aria-label="Option N" aria-pressed="true"><span>Option </span>N</button>
+  <button data-show="n" aria-label="Option N" aria-pressed="false"><span>Option </span>N</button>
+  <button data-show="o" aria-label="Option O" aria-pressed="true"><span>Option </span>O</button>
 </div>
 <main>
   <article id="a">
@@ -368,6 +385,10 @@
     <div class="bar"><h2><span>N</span>Which question is yours?</h2><a href="/yields4u-site/homepage-n/" target="_blank" rel="noopener" aria-label="Open Option N in a new tab"><span>Full page </span>↗</a></div>
     <div class="view"><iframe title="Option N, which retirement question is yours?" src="/yields4u-site/homepage-n/?pair=1"></iframe></div>
   </article>
+  <article id="o">
+    <div class="bar"><h2><span>O</span>One coordinated plan</h2><a href="/yields4u-site/homepage-o/" target="_blank" rel="noopener" aria-label="Open Option O in a new tab"><span>Full page </span>↗</a></div>
+    <div class="view"><iframe title="Option O, one coordinated plan" src="/yields4u-site/homepage-o/?pair=1"></iframe></div>
+  </article>
 </main>
 <script>
   const body = document.body, frames = [...document.querySelectorAll('iframe')];
@@ -376,7 +397,7 @@
   const narrow = matchMedia('(max-width:690px)');
   const params = new URLSearchParams(location.search);
   const requested = params.get('group');
-  group.value = [...group.options].some(o=>o.value===requested) ? requested : 'mn';
+  group.value = [...group.options].some(o=>o.value===requested) ? requested : 'no';
   // On phones show the newer member of a requested pair, with both drafts a tap away.
   if (requested && group.value === requested) {
     body.dataset.show = requested.slice(-1);

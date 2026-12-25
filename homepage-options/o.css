@@ -1,0 +1,76 @@
+/* The decision and risk sections share the spacing, type and icons of N. */
+.option-o .choice-story {
+  width:var(--page); max-width:1100px; margin:auto;
+  display:grid; grid-template-columns:.93fr 1.07fr; align-items:center;
+  gap:clamp(26px,5vw,66px); text-align:left;
+}
+.option-o .choice-story img { width:100%; height:100%; object-fit:cover; aspect-ratio:1.44; }
+.option-o .choice-story p:not(.eyebrow), .option-o .assumptions p:not(.eyebrow) {
+  font:400 clamp(18px,1.58vw,21px)/1.42 var(--font-body);
+  margin-top:14px; text-wrap:pretty;
+}
+.option-o .choice-story h2 { font-size:clamp(32px,3.06vw,46px); line-height:1.1; text-wrap:balance; }
+.option-o .choice-story .eyebrow, .option-o .assumptions .eyebrow { margin:0 0 12px; color:var(--gold-700); text-wrap:balance; }
+.option-o .choice-story em, .option-o .assumptions h2 em { color:var(--gold-700); font-weight:400; }
+.option-o .plan-numbers { max-width:1100px; }
+.option-o .plan-numbers dt { text-wrap:balance; }
+.option-o .choice-links { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:4px 36px; width:var(--page); margin:18px auto 0; }
+.option-o main .choice-links a:not(.btn) { margin:0; display:inline-block; font:600 clamp(18px,1.52vw,21px)/1.4 var(--font-body); padding:6px 0; }
+.option-o .assumptions { margin:auto; max-width:65ch; }
+.option-o .assumptions p:not(.eyebrow) { text-wrap:balance; }
+.option-o .risk-overview #start-heading { font:500 clamp(25px,2.1vw,32px)/1.2 var(--font-serif); letter-spacing:-.02em; text-wrap:balance; margin-top:32px; }
+.option-o .risk-overview .risk-list { margin-top:22px; }
+@media(min-width:761px) {
+  .option-o .plan-numbers>div { padding-inline:7%; }
+  .option-o .plan-numbers>div:first-child { padding-left:0; }
+  .option-o .plan-numbers>div:last-child { padding-right:0; }
+  .option-o .plan-numbers dt { display:flex; align-items:center; gap:11px; }
+  .option-o .plan-numbers dt b { font-size:clamp(45px,4vw,60px); margin:0; transform:translateY(-4px); }
+}
+@media(max-width:760px) {
+  .option-o .choice-story { display:flex; flex-direction:column; gap:23px; max-width:620px; }
+  .option-o .choice-story img { height:auto; aspect-ratio:1.85; }
+  .option-o .choice-story h2 { font-size:clamp(29px,6.6vw,36px); }
+  .option-o .choice-story .eyebrow { font-size:14px; }
+  .option-o .choice-links { align-items:flex-start; flex-direction:column; gap:1px; max-width:620px; margin-top:15px; }
+  .option-o .risk-overview { text-align:left; }
+  .option-o .assumptions { margin-left:0; }
+  .option-o .assumptions p:not(.eyebrow) { text-wrap:pretty; }
+}
+.coordinated-plan .container, #decision-process .container { max-width:1050px; }
+.coordinated-plan .back-home { display:inline-block; font-size:17px; margin-bottom:25px; }
+.coordinated-plan .lead { text-wrap:pretty; }
+.coordinated-plan .plan-steps dd { max-width:84ch; text-wrap:pretty; }
+.strategy-links { margin-top:20px; display:flex; align-items:center; flex-wrap:wrap; gap:14px 28px; }
+.strategy-links .text-link { margin:0; }
+#decision-process { border-top:1px solid var(--paper-200); scroll-margin-top:76px; }
+#decision-process [hidden] { display:none; }
+#decision-process h2 em, #decision-process .process-check h3 em { font-weight:400; color:var(--gold-700); }
+.choose-example { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 30px; }
+.choose-example button {
+  background:transparent; padding:10px 16px; border:1px solid #928978;
+  color:var(--ink-900); cursor:pointer; border-radius:4px;
+  font:600 18px/1.25 var(--font-body); min-height:46px;
+}
+.choose-example button:hover { border-color:var(--gold-700); background:var(--paper-100); }
+.choose-example button[aria-pressed="true"] { color:white; background:var(--ink-900); border-color:var(--ink-900); }
+#decision-examples h3, .process-check h3 { font:500 clamp(26px,2.25vw,34px)/1.18 var(--font-serif); letter-spacing:-.02em; text-wrap:balance; }
+#decision-examples h3 { margin:28px 0 18px; font-style:italic; color:var(--gold-700); }
+#decision-examples ol { list-style:none; padding:0; margin:0; counter-reset:step; }
+#decision-examples li { display:grid; grid-template-columns:minmax(190px,24%) 1fr; gap:24px; counter-increment:step; border-top:1px solid #d9ceb6; padding:18px 0; margin:0; }
+#decision-examples h4 { font:650 clamp(20px,1.72vw,24px)/1.35 var(--font-body); display:flex; gap:15px; align-items:baseline; margin:0; }
+#decision-examples h4::before { content:counter(step,decimal-leading-zero); font:italic 400 26px/1.1 var(--font-serif); color:var(--gold-700); }
+#decision-examples li div, .process-check p { font:400 clamp(18px,1.45vw,20px)/1.4 var(--font-body); text-wrap:pretty; }
+#decision-examples li p { margin:5px 0 0; color:var(--ink-700); font:inherit; }
+#decision-examples .text-link { margin-top:6px; display:inline-block; }
+.process-check { margin-top:32px; border-top:1px solid #d9ceb6; padding-top:25px; }
+.process-check p { margin:10px 0 0; max-width:72ch; }
+@media(max-width:740px) {
+  #decision-examples li { grid-template-columns:1fr; gap:7px; }
+  #decision-examples h4 { gap:10px; }
+  .choose-example { display:grid; grid-template-columns:repeat(2,1fr); gap:7px; margin-bottom:20px; }
+  .choose-example button { padding:8px 4px; font-size:17px; }
+  #decision-examples h3 { margin-top:20px; }
+  .coordinated-plan .back-home { margin-bottom:14px; }
+  .strategy-links {gap:16px 21px;}
+}
