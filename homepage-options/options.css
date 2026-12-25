@@ -7,21 +7,21 @@
 .variants .draft-link { padding-inline:10px; }
 .variants [aria-current] { background:var(--ink-800); color:white; border-radius:3px; text-decoration:none; }
 .variants a:hover { text-decoration-thickness:2px; }
-/* Keep the eight draft choices on one line, including on small phones. */
+/* Keep the nine draft choices on one line, including on small phones. */
 .variants[hidden] { display:none; }
-@media (max-width:520px) {
+@media (max-width:560px) {
   .variants { gap:4px; padding-inline:4px; }
   .variants a { padding-inline:3px; }
   .variants span { font-size:13px; }
   .variants .draft-link { padding-inline:6px; }
 }
-@media (max-width:414px) {
+@media (max-width:440px) {
   .variants { gap:2px; font-size:13px; }
   .variants span { font-size:0; }
   .variants span::before { content:"Draft"; font-size:12px; }
 }
-@media (max-width:365px) {
-  .variants .draft-link { padding-inline:5px; }
+@media (max-width:385px) {
+  .variants .draft-link { padding-inline:4px; }
   .variants span { display:none; }
 }
 .variant { --page: min(1200px,90%); --side: max(5%,calc(50% - 600px)); }
