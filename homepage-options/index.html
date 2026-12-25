@@ -48,21 +48,25 @@
   #p h2 span {background:#164e49;color:white}
   #q h2 span {background:#894a0a;color:white}
   #r h2 span {background:#29476d;color:white}
+  #s h2 span {background:#803e32;color:white}
+  @media(min-width:691px) and (max-width:1140px) {
+    body[data-group="abcdefghijklmnopqrs"][data-mode] main {grid-template-rows:repeat(7,minmax(0,1fr));min-height:2420px}
+  }
   #o h2 span {background:#723605;color:white}
   #n h2 span {background:#164e49;color:#fff}
-  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"],[data-group="abcdefghijklmnopqr"]) main {grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));min-height:1050px;gap:12px}
-  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"],[data-group="abcdefghijklmnopqr"])[data-mode="phone"] main {max-width:1730px}
-  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"],[data-group="abcdefghijklmnopqr"]) h2 {font-size:15px;gap:6px}
-  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"],[data-group="abcdefghijklmnopqr"]) .bar a span {display:none}
-  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"],[data-group="abcdefghijklmnopqr"]) .bar {min-height:76px;gap:4px}
+  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"],[data-group="abcdefghijklmnopqr"],[data-group="abcdefghijklmnopqrs"]) main {grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));min-height:1050px;gap:12px}
+  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"],[data-group="abcdefghijklmnopqr"],[data-group="abcdefghijklmnopqrs"])[data-mode="phone"] main {max-width:1730px}
+  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"],[data-group="abcdefghijklmnopqr"],[data-group="abcdefghijklmnopqrs"]) h2 {font-size:15px;gap:6px}
+  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"],[data-group="abcdefghijklmnopqr"],[data-group="abcdefghijklmnopqrs"]) .bar a span {display:none}
+  body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"],[data-group="abcdefghijklmnopqr"],[data-group="abcdefghijklmnopqrs"]) .bar {min-height:76px;gap:4px}
   @media(max-width:1140px) {
-    body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"],[data-group="abcdefghijklmnopqr"]) main {grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));min-height:1380px}
+    body:is([data-group="abcdefghijk"],[data-group="abcdefghijkl"],[data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"],[data-group="abcdefghijklmnopqr"],[data-group="abcdefghijklmnopqrs"]) main {grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));min-height:1380px}
   }
-  body:is([data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"],[data-group="abcdefghijklmnopqr"]) main {grid-template-rows:repeat(4,minmax(0,1fr));min-height:1400px}
-  @media(max-width:1140px) {body:is([data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"],[data-group="abcdefghijklmnopqr"]) main {grid-template-rows:repeat(5,minmax(0,1fr));min-height:1730px}}
-  @media(min-width:1141px) {body:is([data-group="abcdefghijklmnopq"],[data-group="abcdefghijklmnopqr"]) main {grid-template-rows:repeat(5,minmax(0,1fr));min-height:1740px}}
+  body:is([data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"],[data-group="abcdefghijklmnopqr"],[data-group="abcdefghijklmnopqrs"]) main {grid-template-rows:repeat(4,minmax(0,1fr));min-height:1400px}
+  @media(max-width:1140px) {body:is([data-group="abcdefghijklm"],[data-group="abcdefghijklmn"],[data-group="abcdefghijklmno"],[data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"],[data-group="abcdefghijklmnopqr"],[data-group="abcdefghijklmnopqrs"]) main {grid-template-rows:repeat(5,minmax(0,1fr));min-height:1730px}}
+  @media(min-width:1141px) {body:is([data-group="abcdefghijklmnopq"],[data-group="abcdefghijklmnopqr"],[data-group="abcdefghijklmnopqrs"]) main {grid-template-rows:repeat(5,minmax(0,1fr));min-height:1740px}}
   @media(min-width:691px) and (max-width:1140px) {
-    body:is([data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"],[data-group="abcdefghijklmnopqr"]) main {grid-template-rows:repeat(6,minmax(0,1fr));min-height:2070px}
+    body:is([data-group="abcdefghijklmnop"],[data-group="abcdefghijklmnopq"],[data-group="abcdefghijklmnopqr"],[data-group="abcdefghijklmnopqrs"]) main {grid-template-rows:repeat(6,minmax(0,1fr));min-height:2070px}
   }
   body[data-group="abcdefghij"] main {grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));min-height:700px;gap:12px}
   body[data-group="abcdefghij"][data-mode="phone"] main {max-width:2150px}
@@ -147,7 +151,7 @@
     button {padding:6px 8px; font-size:14px}
     select {max-width:38vw; font-size:14px; justify-self:end; padding:7px}
     #group {display:none}
-    .switch {display:grid; grid-template-columns:repeat(18,minmax(0,1fr));gap:clamp(2px,1vw,7px);width:min(96%,530px);margin:8px auto 0}
+    .switch {display:grid; grid-template-columns:repeat(19,minmax(0,1fr));gap:clamp(2px,1vw,7px);width:min(96%,530px);margin:8px auto 0}
     .switch button {border:1px solid #b9b2a4;padding:7px 0;min-height:40px}
     .switch button span {display:none}
     main {display:flex; padding:0 8px 8px; max-width:510px}
@@ -160,10 +164,10 @@
     .tools button svg {display:none}
     header h1 {font-size:20px}
   }
-  @media(max-width:480px) { .switch {grid-template-columns:repeat(9,minmax(0,1fr));gap:3px} .switch button {min-height:33px;padding:4px 0} }
+  @media(max-width:480px) { .switch {grid-template-columns:repeat(10,minmax(0,1fr));gap:3px} .switch button {min-height:33px;padding:4px 0} }
 </style>
 </head>
-<body data-show="r">
+<body data-show="s">
 <header>
   <div class="brand"><img src="/yields4u-site/assets/img/logo-full-name.png" alt="Yields For You"><h1>Homepage drafts</h1></div>
   <div class="tools">
@@ -173,6 +177,24 @@
     </div>
     <label class="sr" for="group">Choose drafts to compare</label>
     <select id="group">
+      <option value="rs">R + S</option>
+      <option value="qs">Q + S</option>
+      <option value="ps">P + S</option>
+      <option value="os">O + S</option>
+      <option value="ns">N + S</option>
+      <option value="ms">M + S</option>
+      <option value="ls">L + S</option>
+      <option value="ks">K + S</option>
+      <option value="js">J + S</option>
+      <option value="is">I + S</option>
+      <option value="hs">H + S</option>
+      <option value="gs">G + S</option>
+      <option value="fs">F + S</option>
+      <option value="es">E + S</option>
+      <option value="ds">D + S</option>
+      <option value="cs">C + S</option>
+      <option value="bs">B + S</option>
+      <option value="as">A + S</option>
       <option value="pqr">P + Q + R</option>
       <option value="qr">Q + R</option>
       <option value="pr">P + R</option>
@@ -253,7 +275,8 @@
       <option value="abcdefghijklmno">A through O</option>
       <option value="abcdefghijklmnop">A through P</option>
       <option value="abcdefghijklmnopq">A through Q</option>
-      <option value="abcdefghijklmnopqr">All eighteen</option>
+      <option value="abcdefghijklmnopqr">A through R</option>
+      <option value="abcdefghijklmnopqrs">All nineteen</option>
       <option value="lm">L + M</option>
       <option value="km">K + M</option>
       <option value="jm">J + M</option>
@@ -356,15 +379,15 @@
       <option value="our-team">Mission and team</option>
       <option value="credibility">Credibility</option>
       <option value="four-goals" data-for="fghijklmnopqr">Four goals</option>
-      <option value="money-and-time" data-for="efghijklmnopqr">Money &amp; time</option>
+      <option value="money-and-time" data-for="efghijklmnopqrs">Money &amp; time</option>
       <option value="loved-ones" data-for="fghijklmnopqr">Loved ones</option>
       <option value="about-leibel">Leibel’s story</option>
       <option value="one-more-year" data-for="klmnopqr">One more year</option>
       <option value="already-retired" data-for="lmnopqr">Already retired</option>
-      <option value="the-plan" data-for="fghijklmnopqr">321 Plan</option>
-      <option value="planning-system" data-for="opqr">321 breakdown</option>
+      <option value="the-plan" data-for="fghijklmnopqrs">321 Plan</option>
+      <option value="planning-system" data-for="opqrs">321 breakdown</option>
       <option value="get-started">Five risks</option>
-      <option value="retirement-taxes" data-for="fjklmnopqr">Taxes</option>
+      <option value="retirement-taxes" data-for="fjklmnopqrs">Taxes</option>
       <option value="book-review" data-for="ghi">Book review</option>
       <option value="second-opinion">Closing invitation</option>
       <option value="site-footer">Disclosures</option>
@@ -390,7 +413,8 @@
   <button data-show="o" aria-label="Option O" aria-pressed="false"><span>Option </span>O</button>
   <button data-show="p" aria-label="Option P" aria-pressed="false"><span>Option </span>P</button>
   <button data-show="q" aria-label="Option Q" aria-pressed="false"><span>Option </span>Q</button>
-  <button data-show="r" aria-label="Option R" aria-pressed="true"><span>Option </span>R</button>
+  <button data-show="r" aria-label="Option R" aria-pressed="false"><span>Option </span>R</button>
+  <button data-show="s" aria-label="Option S" aria-pressed="true"><span>Option </span>S</button>
 </div>
 <main>
   <article id="a">
@@ -465,6 +489,10 @@
     <div class="bar"><h2><span>R</span>321 for your family</h2><a href="/yields4u-site/homepage-r/" target="_blank" rel="noopener" aria-label="Open Option R in a new tab"><span>Full page </span>↗</a></div>
     <div class="view"><iframe title="Option R, 321 for your family" src="/yields4u-site/homepage-r/?pair=1"></iframe></div>
   </article>
+  <article id="s">
+    <div class="bar"><h2><span>S</span>One conversation</h2><a href="/yields4u-site/homepage-s/" target="_blank" rel="noopener" aria-label="Open Option S in a new tab"><span>Full page </span>↗</a></div>
+    <div class="view"><iframe title="Option S, one conversation" src="/yields4u-site/homepage-s/?pair=1"></iframe></div>
+  </article>
 </main>
 <script>
   const body = document.body, frames = [...document.querySelectorAll('iframe')];
@@ -473,7 +501,7 @@
   const narrow = matchMedia('(max-width:690px)');
   const params = new URLSearchParams(location.search);
   const requested = params.get('group');
-  group.value = [...group.options].some(o=>o.value===requested) ? requested : 'pqr';
+  group.value = [...group.options].some(o=>o.value===requested) ? requested : 'rs';
   // On phones show the newer member of a requested pair, with both drafts a tap away.
   if (requested && group.value === requested) {
     body.dataset.show = requested.slice(-1);
@@ -488,6 +516,10 @@
   const nearby = {'planning-system':'the-plan','one-question':'conversation','already-retired':'one-more-year','one-more-year':'the-plan','four-goals':'our-team','money-and-time':'conversation','loved-ones':'credibility','the-plan':'get-started','retirement-taxes':'get-started','book-review':'about-leibel'};
   const compact = {'conversation':'money-and-time','get-started':'the-plan','retirement-taxes':'four-goals','our-team':'welcome'};
   function target(doc,id) {
+    if (doc.body?.matches('.option-s')) {
+      id = ({'one-question':'conversation','four-goals':'welcome','loved-ones':'money-and-time',
+        'one-more-year':'conversation','already-retired':'conversation'})[id] || id;
+    }
     if ((id === 'one-question' || id === 'already-retired') && !doc.getElementById(id)) id = nearby[id];
     if ((id === 'one-more-year' || id === 'planning-system') && !doc.getElementById(id)) id = 'the-plan';
     if (doc.body?.matches('.option-g') || (doc.body?.matches('.option-h,.option-i') && id !== 'our-team')) id = compact[id] || id;

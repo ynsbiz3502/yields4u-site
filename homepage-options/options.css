@@ -9,33 +9,33 @@
 .variants a:hover { text-decoration-thickness:2px; }
 /* Keep the draft choices on one line, including on small phones. */
 .variants[hidden] { display:none; }
-@media (max-width:1038px) {
+@media (max-width:1062px) {
   .variants { gap:4px; padding-inline:4px; }
   .variants a { padding-inline:3px; }
   .variants span { font-size:13px; }
   .variants .draft-link { padding-inline:6px; }
 }
-@media (max-width:688px) {
+@media (max-width:712px) {
   .variants { gap:2px; font-size:13px; }
   .variants span { font-size:0; }
   .variants span::before { content:"Draft"; font-size:12px; }
 }
-@media (max-width:598px) {
+@media (max-width:622px) {
   .variants .draft-link { padding-inline:4px; }
   .variants span { display:none; }
 }
-@media (max-width:528px) {
+@media (max-width:552px) {
   .variants .draft-link { padding-inline:3px; }
   .variants { gap:1px; }
 }
-@media (max-width:468px) {
+@media (max-width:492px) {
   .variants .draft-link { padding-inline:2px; }
   .variants { padding-inline:1px; }
 }
-@media (max-width:418px) {
+@media (max-width:442px) {
   .variants .draft-link { padding-inline:1px; }
 }
-@media (max-width:344px) {
+@media (max-width:368px) {
   .variants .draft-link { padding-inline:.5px; }
 }
 .variant { --page: min(1200px,90%); --side: max(5%,calc(50% - 600px)); }
