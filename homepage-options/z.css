@@ -437,14 +437,16 @@
 /* The two questions lead straight into a single decision. */
 .option-z #main :is(#planning-system,#decision,#five-risks) { scroll-margin-top:105px; }
 .option-z #main .plain-plan .plan-bridge { max-width:min(71ch,90%); margin-top:12px; text-wrap:balance; }
-.option-z #main .plain-plan .guide-question {
-  width:var(--page); max-width:46ch; margin:20px auto 0; text-align:center; text-wrap:balance;
-  color:var(--gold-700); font:italic 400 clamp(23px,2.12vw,30px)/1.22 var(--font-serif);
+.option-z #the-plan .two-worries .guide-question {
+  margin-top:14px; text-wrap:balance;
+  color:var(--gold-700); font:italic 400 clamp(23px,2vw,29px)/1.22 var(--font-serif);
 }
+.option-z #main #planning-system em { font-size:1em; }
 .option-z #main .plain-plan .choice-result p {
-  font:500 clamp(24px,2.25vw,33px)/1.24 var(--font-serif);
-  letter-spacing:-.018em; margin:0 auto 6px; text-wrap:balance;
+  font:500 clamp(22px,2vw,30px)/1.26 var(--font-serif);
+  letter-spacing:-.018em; margin:0 auto 6px; text-wrap:balance; max-width:100%;
 }
+.option-z #main .choice-result p em { display:block; margin-top:.15em; }
 .option-z #main .choice-result a { text-wrap:balance; }
 @media (max-width:760px) {
   .option-z #main .plain-plan .plan-bridge { text-align:left; text-wrap:pretty; max-width:620px; width:var(--page); }
