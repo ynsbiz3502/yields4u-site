@@ -20,7 +20,7 @@
   .variants span { font-size:0; }
   .variants span::before { content:"Draft"; font-size:12px; }
 }
-@media (max-width:690px) {
+@media (max-width:710px) {
   .variants .draft-link { padding-inline:4px; }
   .variants span { display:none; }
 }
@@ -38,16 +38,16 @@
 @media (max-width:390px) {
   .variants .draft-link { padding-inline:.5px; }
 }
-@media (max-width:346px) {
+@media (max-width:365px) {
   .variants { gap:0; }
   .variants .draft-link { padding-inline:0; }
 }
 /* On the current drafts, make their phone shortcuts easy to tap.
    The comparison view still offers every earlier draft. */
 @media (max-width:690px) {
-  :is(.option-v,.option-w,.option-x,.option-y) .variants { gap:clamp(2px,1vw,7px); font-size:14px; }
-  :is(.option-v,.option-w,.option-x,.option-y) .variants a { min-width:42px; padding:10px 5px; text-align:center; }
-  :is(.option-v,.option-w,.option-x,.option-y) .variants .draft-link:not([aria-label="Option V"],[aria-label="Option W"],[aria-label="Option X"],[aria-label="Option Y"]) { display:none; }
+  :is(.option-v,.option-w,.option-x,.option-y,.option-z) .variants { gap:clamp(2px,1vw,7px); font-size:14px; }
+  :is(.option-v,.option-w,.option-x,.option-y,.option-z) .variants a { min-width:clamp(30px,10vw,42px); padding:10px 4px; text-align:center; }
+  :is(.option-v,.option-w,.option-x,.option-y,.option-z) .variants .draft-link:not([aria-label="Option V"],[aria-label="Option W"],[aria-label="Option X"],[aria-label="Option Y"],[aria-label="Option Z"]) { display:none; }
 }
 .variant { --page: min(1200px,90%); --side: max(5%,calc(50% - 600px)); }
 .variant .chapter { padding:clamp(54px,5.6vw,86px) 0; }
