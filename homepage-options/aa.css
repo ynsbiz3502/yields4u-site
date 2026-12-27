@@ -557,3 +557,14 @@
     pointer-events:none;
   }
 }
+
+/* Keep the six most recent drafts within reach on phones. */
+@media (max-width:690px) {
+  .option-aa .variants { gap:clamp(2px,1vw,7px); font-size:14px; }
+  .option-aa .variants a { min-width:clamp(30px,10vw,42px); padding:10px 4px; text-align:center; }
+  .option-aa .variants .draft-link:not([aria-label="Option W"],[aria-label="Option X"],[aria-label="Option Y"],[aria-label="Option Z"],[aria-label="Option AA"],[aria-label="Option AB"]) { display:none; }
+  .option-aa .variants a.draft-link[aria-label="Option AB"] { display:inline-block; }
+}
+@media (max-width:360px) {
+  .option-aa .variants a { min-width:27px; padding-inline:2px; }
+}
