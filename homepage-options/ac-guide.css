@@ -1,0 +1,31 @@
+/* Keep the example choices close to the heading and the book note below the invitation. */
+#decision-process .choose-example { margin:14px 0 22px; }
+#decision-process #decision-examples h3 { margin:18px 0; }
+#decision-examples li strong { display:block; text-wrap:pretty; }
+#decision-examples .decision-invitation {
+  margin:24px 0 16px; font:400 clamp(18px,1.46vw,20px)/1.45 var(--font-body);
+  text-wrap:pretty;
+}
+#decision-examples .decision-invitation p { margin:0; }
+#decision-examples .decision-invitation p+p { margin-top:5px; }
+#decision-examples .btn { text-align:center; max-width:100%; white-space:normal; }
+#decision-process .founder-note {
+  display:grid; grid-template-columns:auto 1fr; gap:clamp(18px,2.4vw,32px);
+  margin:clamp(32px,4vw,50px) 0 0; padding:clamp(20px,2.7vw,34px);
+  border-left:3px solid #d79935; background:var(--paper-100);
+}
+.founder-note img { width:clamp(88px,9vw,116px); height:auto; border-radius:50%; }
+#decision-process .founder-note h3 {
+  font:500 clamp(25px,2.3vw,32px)/1.2 var(--font-serif); letter-spacing:-.02em; margin:0;
+}
+.founder-note h3 em { color:var(--gold-700); }
+#decision-process .founder-note p {
+  font:400 clamp(18px,1.46vw,20px)/1.45 var(--font-body);
+  color:var(--ink-700); max-width:68ch; margin:12px 0 0; text-wrap:pretty;
+}
+@media(max-width:620px){
+  #decision-process .founder-note { display:block; padding:18px; }
+  .founder-note img { float:left; width:58px; margin:0 13px 0 0; }
+  #decision-process .founder-note h3 { min-height:58px; display:flex; flex-wrap:wrap; align-content:center; align-items:center; column-gap:.22em; }
+  #decision-process .founder-note p { clear:both; }
+}
