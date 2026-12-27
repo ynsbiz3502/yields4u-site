@@ -1,27 +1,33 @@
-/* The overview and the investment FAQ use the same three time buckets. */
-:is(#buckets,#each-bucket) .bucket-icon {
+/* Match the three steps of the plan and the investment FAQ. */
+:is(.bucket-icon,.decision-icon,.review-icon) {
   display:block; width:54px; aspect-ratio:1; height:auto; margin:0 0 12px;
   fill:none; stroke:#202633; stroke-width:2.2;
   stroke-linecap:round; stroke-linejoin:round;
 }
 .bucket-icon .coin { fill:#dd9524; stroke:none; }
-.bucket-icon .accent { stroke:#bd7911; stroke-width:2.6; }
-#buckets .time-money, #each-bucket {
+:is(.bucket-icon,.decision-icon,.review-icon) .accent { stroke:#bd7911; stroke-width:2.6; }
+:is(#buckets .time-money,#two-questions .time-goals), #each-bucket {
   --rule-color:#e4ddd1;
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0;
+  display:grid; grid-template-columns:repeat(var(--columns,3),minmax(0,1fr)); gap:0;
   padding:22px 0; margin-bottom:18px;
   border-radius:12px; border:1px solid var(--rule-color); background:var(--paper-0);
   box-shadow:0 4px 15px rgba(45,37,23,.035);
 }
-#buckets .time-money li, #each-bucket > div {
+:is(#buckets .time-money,#two-questions .time-goals) li, #each-bucket > div {
   min-height:0; margin:0; padding:0 clamp(16px,1.8vw,24px);
   background:none; border:none; border-radius:0; text-wrap:pretty;
 }
-#buckets .time-money li+li, #each-bucket > div+div { border-left:1px solid var(--rule-color); }
-#buckets .time-money strong, #each-bucket h3 {
+:is(#buckets .time-money,#two-questions .time-goals) li+li, #each-bucket > div+div { border-left:1px solid var(--rule-color); }
+:is(#buckets .time-money,#two-questions .time-goals) strong, #each-bucket h3 {
   font:650 clamp(19px,1.52vw,21px)/1.2 var(--font-body);
   color:#202633; margin:0 0 7px; text-wrap:balance;
 }
+#two-questions .time-goals { --columns:2; }
+#two-questions .time-goals li::before { content:none; }
+#annual-stress-test .annual-review {
+  position:relative; padding-left:72px; min-height:54px;
+}
+.annual-review .review-icon { position:absolute; left:0; top:0; margin:0; }
 @media(min-width:701px) {
   #each-bucket > div {
     display:grid; grid-row:span 4; grid-template-rows:subgrid; align-items:start;
@@ -29,23 +35,27 @@
   #each-bucket span { text-wrap:balance; }
 }
 @media(max-width:700px) {
-  #buckets .time-money, #each-bucket {
+  #annual-stress-test .annual-review { padding-left:60px; }
+  .annual-review .review-icon { width:44px; }
+  :is(#buckets .time-money,#two-questions .time-goals), #each-bucket {
     display:block; padding:0 clamp(14px,4vw,22px);
   }
-  #buckets .time-money li, #each-bucket > div {
+  :is(#buckets .time-money,#two-questions .time-goals) li, #each-bucket > div {
     position:relative; padding:18px 0 18px 60px;
   }
-  #buckets .time-money li+li, #each-bucket > div+div {
+  :is(#buckets .time-money,#two-questions .time-goals) li+li, #each-bucket > div+div {
     border:0; border-top:1px solid var(--rule-color);
   }
-  :is(#buckets,#each-bucket) .bucket-icon {
+  :is(.bucket-icon,.decision-icon) {
     width:44px; position:absolute; top:17px; left:0; margin:0;
   }
 }
 @media(max-width:420px) {
-  #buckets .time-money li, #each-bucket > div { padding:15px 0 17px; }
-  #buckets .time-money strong, #each-bucket h3 {
+  #annual-stress-test .annual-review { padding-left:0; }
+  .annual-review .review-icon { position:static; float:left; width:40px; margin:3px 14px 4px 0; }
+  :is(#buckets .time-money,#two-questions .time-goals) li, #each-bucket > div { padding:15px 0 17px; }
+  :is(#buckets .time-money,#two-questions .time-goals) strong, #each-bucket h3 {
     display:flex; align-items:center; padding-left:54px; min-height:40px;
   }
-  :is(#buckets,#each-bucket) .bucket-icon { width:40px; top:15px; }
+  :is(.bucket-icon,.decision-icon) { width:40px; top:15px; }
 }
