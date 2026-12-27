@@ -450,14 +450,27 @@
   color:var(--gold-700); font:italic 400 clamp(23px,2vw,29px)/1.22 var(--font-serif);
 }
 .option-z #main #planning-system em { font-size:1em; }
-.option-z #main .plain-plan .choice-result p {
-  font:500 clamp(22px,2vw,30px)/1.26 var(--font-serif);
+.option-z #main .plain-plan .choice-result h3 {
+  font:500 clamp(25px,2.35vw,33px)/1.26 var(--font-serif);
   letter-spacing:-.018em; margin:0 auto 6px; text-wrap:balance; max-width:100%;
 }
-.option-z #main .choice-result p em { display:block; margin-top:.15em; }
+.option-z #main .choice-result h3 em { color:var(--gold-700); }
 .option-z #main .choice-result a { text-wrap:balance; }
 @media (max-width:760px) {
   .option-z #the-plan .two-worries { text-align:left; max-width:620px; }
   .option-z #the-plan .two-worries .turn p { text-wrap:pretty; }
   .option-z #main .plain-plan .plan-bridge { text-align:left; text-wrap:pretty; max-width:620px; width:var(--page); }
+}
+
+/* Keep the first invitation, planning example and written review distinct. */
+.option-z #welcome .intro-copy p:first-child em { color:var(--gold-700); }
+.option-z #welcome .intro-copy .one-is-enough { max-width:100%; }
+.option-z #welcome .one-is-enough span { white-space:nowrap; }
+.option-z #main .plain-plan .choice-result .revisit {
+  font:400 clamp(18px,1.48vw,21px)/1.42 var(--font-body);
+  color:var(--ink-700); max-width:63ch; letter-spacing:normal; margin:9px auto 6px;
+}
+.option-z #main .year-invitation #next-step h2 { max-width:40ch; }
+@media(max-width:760px) {
+  .option-z #main .plain-plan .choice-result .revisit { text-align:left; text-wrap:pretty; }
 }
