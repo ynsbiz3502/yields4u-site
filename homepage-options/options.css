@@ -1,6 +1,6 @@
 /* Only the alternate draft homepages use this stylesheet. */
 .variants {
-  display:flex; align-items:center; justify-content:center; gap:clamp(10px,1.3vw,21px);
+  display:flex; align-items:center; justify-content:center; gap:clamp(10px,1vw,20px);
   padding:3px 10px; font:600 14px/1.3 var(--font-body);
 }
 .variants a { color:inherit; padding:5px 0; text-decoration:underline; text-underline-offset:3px; }
@@ -10,10 +10,10 @@
 /* Keep the draft choices on one line, including on small phones. */
 .variants[hidden] { display:none; }
 @media (max-width:1400px) {
-  .variants { gap:4px; padding-inline:4px; }
+  .variants { gap:3px; padding-inline:4px; }
   .variants a { padding-inline:3px; }
   .variants span { font-size:13px; }
-  .variants .draft-link { padding-inline:6px; }
+  .variants .draft-link { padding-inline:5px; }
 }
 @media (max-width:850px) {
   .variants { gap:2px; font-size:13px; }
@@ -21,33 +21,33 @@
   .variants span::before { content:"Draft"; font-size:12px; }
 }
 @media (max-width:710px) {
-  .variants .draft-link { padding-inline:4px; }
+  .variants .draft-link { padding-inline:3.5px; }
   .variants span { display:none; }
 }
 @media (max-width:578px) {
-  .variants .draft-link { padding-inline:3px; }
+  .variants .draft-link { padding-inline:2.5px; }
   .variants { gap:1px; }
 }
 @media (max-width:514px) {
-  .variants .draft-link { padding-inline:2px; }
+  .variants .draft-link { padding-inline:1.5px; }
   .variants { padding-inline:1px; }
 }
 @media (max-width:460px) {
-  .variants .draft-link { padding-inline:1px; }
-}
-@media (max-width:390px) {
   .variants .draft-link { padding-inline:.5px; }
 }
-@media (max-width:365px) {
-  .variants { gap:0; }
+@media (max-width:390px) {
+  .variants { gap:0; font-size:12px; }
   .variants .draft-link { padding-inline:0; }
 }
 /* On the current drafts, make their phone shortcuts easy to tap.
    The comparison view still offers every earlier draft. */
 @media (max-width:690px) {
-  :is(.option-v,.option-w,.option-x,.option-y,.option-z) .variants { gap:clamp(2px,1vw,7px); font-size:14px; }
-  :is(.option-v,.option-w,.option-x,.option-y,.option-z) .variants a { min-width:clamp(30px,10vw,42px); padding:10px 4px; text-align:center; }
-  :is(.option-v,.option-w,.option-x,.option-y,.option-z) .variants .draft-link:not([aria-label="Option V"],[aria-label="Option W"],[aria-label="Option X"],[aria-label="Option Y"],[aria-label="Option Z"]) { display:none; }
+  :is(.option-v,.option-w,.option-x,.option-y,.option-z,.option-aa) .variants { gap:clamp(2px,1vw,7px); font-size:14px; }
+  :is(.option-v,.option-w,.option-x,.option-y,.option-z,.option-aa) .variants a { min-width:clamp(30px,10vw,42px); padding:10px 4px; text-align:center; }
+  :is(.option-v,.option-w,.option-x,.option-y,.option-z,.option-aa) .variants .draft-link:not([aria-label="Option V"],[aria-label="Option W"],[aria-label="Option X"],[aria-label="Option Y"],[aria-label="Option Z"],[aria-label="Option AA"]) { display:none; }
+}
+@media (max-width:360px) {
+  :is(.option-v,.option-w,.option-x,.option-y,.option-z,.option-aa) .variants a { min-width:27px; padding-inline:2px; }
 }
 .variant { --page: min(1200px,90%); --side: max(5%,calc(50% - 600px)); }
 .variant .chapter { padding:clamp(54px,5.6vw,86px) 0; }
