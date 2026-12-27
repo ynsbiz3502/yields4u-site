@@ -487,3 +487,63 @@
     max-width:none; text-wrap:pretty;
   }
 }
+
+/* The five illustrated links share one palette and sit on a common baseline. */
+.option-aa #main #get-started .risk-list {
+  --etch: #30271f;
+  margin-top:clamp(19px,2.3vw,30px);
+}
+.option-aa #main #get-started .risk-list .risk-icon {
+  display:block; width:clamp(112px,14.3vw,160px); max-width:100%; height:auto;
+  aspect-ratio:4/3; border-radius:0; background:transparent;
+  color:var(--etch); stroke:currentColor; stroke-width:2; fill:none;
+  margin:0 auto 11px; align-self:center; pointer-events:none;
+}
+.option-aa .risk-icon .paper { fill:#fffdf6; }
+.option-aa .risk-icon .ink { fill:currentColor; }
+.option-aa .risk-icon .gilt { fill:url(#aa-gilt); }
+.option-aa .risk-icon .light { fill:#ffdc86; }
+.option-aa .risk-icon .shade { fill:#b76517; }
+.option-aa .risk-icon .slate { fill:#514940; }
+.option-aa .risk-icon .detail { stroke-width:1.25; }
+.option-aa #main #get-started .risk-list li {
+  display:flex; flex-direction:column; align-items:center; gap:0;
+  grid-row:auto; border:0; padding:0 10px; margin:0; text-align:center;
+}
+.option-aa #main #get-started .risk-list h3 {
+  display:flex; flex:1; align-items:center; max-width:15ch;
+  font:650 clamp(18px,1.77vw,22px)/1.22 var(--font-body);
+  text-wrap:balance; margin:0;
+}
+.option-aa #main #get-started .risk-list a:not(.btn) {
+  text-decoration:underline; text-underline-offset:4px;
+  text-decoration-color:#ca9f5a; text-decoration-thickness:1px;
+}
+.option-aa #main #get-started .risk-list li:is(:hover,:focus-within) a {
+  color:var(--gold-700); text-decoration-color:currentColor;
+}
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  .option-aa .risk-icon { transition:transform .2s ease; }
+  .option-aa .risk-list li:hover .risk-icon { transform:translateY(-3px); }
+}
+@media (min-width:761px) and (max-width:879px) {
+  .option-aa #main #get-started .risk-list li { padding-inline:4px; }
+}
+@media (max-width:760px) {
+  .option-aa #main #get-started .risk-list li {
+    flex-direction:row; padding:10px 0; gap:clamp(12px,4vw,22px); text-align:left;
+  }
+  .option-aa #main #get-started .risk-list li+li { border-top:1px solid #e3d7c4; }
+  .option-aa #main #get-started .risk-list .risk-icon {
+    flex:none; width:clamp(78px,22vw,104px); margin:0;
+  }
+  .option-aa #main #get-started .risk-list h3 {
+    max-width:none; font-size:clamp(18px,4.6vw,21px); text-wrap:pretty;
+  }
+  .option-aa #main #get-started .risk-list a:not(.btn) { text-decoration:none; }
+  .option-aa #main #get-started .risk-list li::after {
+    content:""; flex:none; width:8px; height:8px; border:solid var(--gold-700);
+    border-width:2px 2px 0 0; transform:rotate(45deg); margin-right:6px;
+    pointer-events:none;
+  }
+}
