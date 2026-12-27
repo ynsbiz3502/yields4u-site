@@ -488,62 +488,72 @@
   }
 }
 
-/* The five illustrated links share one palette and sit on a common baseline. */
+/* Five linked risk topics. Keep icon and label together as a single target. */
 .option-aa #main #get-started .risk-list {
-  --etch: #30271f;
-  margin-top:clamp(19px,2.3vw,30px);
+  --risk-ink:#202633;
+  --risk-gold:#bd7911;
+  --risk-line:#e4ddd1;
+  margin-top:clamp(22px,2.5vw,32px);
+  text-align:center;
+  background:var(--paper-0); border:1px solid var(--risk-line);
+  border-radius:12px; box-shadow:0 4px 15px rgba(45,37,23,.035);
+}
+.option-aa #main #get-started .risk-list li {
+  display:flex; flex-direction:column; align-items:center;
+  grid-row:auto; border:0; margin:0; gap:13px;
+  padding:0 clamp(7px,1.1vw,16px);
+  color:var(--risk-ink);
 }
 .option-aa #main #get-started .risk-list .risk-icon {
-  display:block; width:clamp(112px,14.3vw,160px); max-width:100%; height:auto;
-  aspect-ratio:4/3; border-radius:0; background:transparent;
-  color:var(--etch); stroke:currentColor; stroke-width:2; fill:none;
-  margin:0 auto 11px; align-self:center; pointer-events:none;
+  flex:none; height:auto; width:clamp(48px,4.5vw,56px); aspect-ratio:1;
+  margin:0; border-radius:0; background:none; color:inherit;
+  stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;
+  fill:none; pointer-events:none;
 }
-.option-aa .risk-icon .paper { fill:#fffdf6; }
-.option-aa .risk-icon .ink { fill:currentColor; }
-.option-aa .risk-icon .gilt { fill:url(#aa-gilt); }
-.option-aa .risk-icon .light { fill:#ffdc86; }
-.option-aa .risk-icon .shade { fill:#b76517; }
-.option-aa .risk-icon .slate { fill:#514940; }
-.option-aa .risk-icon .detail { stroke-width:1.25; }
-.option-aa #main #get-started .risk-list li {
-  display:flex; flex-direction:column; align-items:center; gap:0;
-  grid-row:auto; border:0; padding:0 10px; margin:0; text-align:center;
-}
+.option-aa .risk-list .accent { stroke:var(--risk-gold); stroke-width:2.6; }
+.option-aa .risk-list .gold-fill { fill:#dd9524; stroke:none; }
+.option-aa .risk-list .tint { fill:#fae7c2; }
 .option-aa #main #get-started .risk-list h3 {
-  display:flex; flex:1; align-items:center; max-width:15ch;
-  font:650 clamp(18px,1.77vw,22px)/1.22 var(--font-body);
-  text-wrap:balance; margin:0;
+  max-width:15ch; text-wrap:balance; margin:0;
+  font:600 clamp(18px,1.57vw,21px)/1.22 var(--font-body); letter-spacing:-.012em;
 }
 .option-aa #main #get-started .risk-list a:not(.btn) {
-  text-decoration:underline; text-underline-offset:4px;
-  text-decoration-color:#ca9f5a; text-decoration-thickness:1px;
+  color:inherit; text-decoration:none;
 }
 .option-aa #main #get-started .risk-list li:is(:hover,:focus-within) a {
-  color:var(--gold-700); text-decoration-color:currentColor;
+  text-decoration:underline; text-underline-offset:4px;
 }
-@media (prefers-reduced-motion:no-preference) and (hover:hover) {
-  .option-aa .risk-icon { transition:transform .2s ease; }
-  .option-aa .risk-list li:hover .risk-icon { transform:translateY(-3px); }
+.option-aa #main #get-started .risk-list li:is(:hover,:focus-within) {
+  color:var(--gold-700); --risk-gold:var(--gold-700);
 }
-@media (min-width:761px) and (max-width:879px) {
-  .option-aa #main #get-started .risk-list li { padding-inline:4px; }
+.option-aa #main .plain-plan .choice-result {
+  border:0; padding-top:0; margin-top:clamp(25px,2.6vw,36px);
 }
-@media (max-width:760px) {
+@media(min-width:761px) {
+  .option-aa #main #get-started .risk-list {
+    padding:24px 0 21px;
+  }
+  .option-aa #main #get-started .risk-list li+li { border-left:1px solid var(--risk-line);}
+  .option-aa #main #get-started .risk-list li::after {
+    content:""; width:17px; height:11px; margin-top:auto; color:var(--gold-700); background:currentColor;
+    clip-path:polygon(0% 44%,83% 44%,58% 9%,65% 0,100% 50%,65% 100%,58% 91%,83% 56%,0% 56%); pointer-events:none;
+  }
+}
+@media(max-width:760px) {
+  .option-aa #main #get-started .risk-list {
+    padding:0 clamp(13px,4.5vw,24px);
+  }
   .option-aa #main #get-started .risk-list li {
-    flex-direction:row; padding:10px 0; gap:clamp(12px,4vw,22px); text-align:left;
+    flex-direction:row; padding:17px 0; gap:clamp(12px,3.8vw,20px); text-align:left;
   }
-  .option-aa #main #get-started .risk-list li+li { border-top:1px solid #e3d7c4; }
-  .option-aa #main #get-started .risk-list .risk-icon {
-    flex:none; width:clamp(78px,22vw,104px); margin:0;
-  }
+  .option-aa #main #get-started .risk-list li+li {border-top:1px solid var(--risk-line);}
+  .option-aa #main #get-started .risk-list .risk-icon { width:clamp(32px,8.7vw,38px); }
   .option-aa #main #get-started .risk-list h3 {
-    max-width:none; font-size:clamp(18px,4.6vw,21px); text-wrap:pretty;
+    max-width:none; font-size:clamp(18px,4.8vw,20px); text-wrap:pretty; flex:1;
   }
-  .option-aa #main #get-started .risk-list a:not(.btn) { text-decoration:none; }
   .option-aa #main #get-started .risk-list li::after {
     content:""; flex:none; width:8px; height:8px; border:solid var(--gold-700);
-    border-width:2px 2px 0 0; transform:rotate(45deg); margin-right:6px;
+    border-width:2px 2px 0 0; transform:rotate(45deg); margin-right:4px;
     pointer-events:none;
   }
 }
