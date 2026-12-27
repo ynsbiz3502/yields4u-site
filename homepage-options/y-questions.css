@@ -1,0 +1,15 @@
+/* Y uses the same decision example on the homepage and in the plan overview. */
+.time-plan #two-questions { scroll-margin-top:105px; row-gap:20px; }
+.time-plan #two-questions p { font:inherit; color:inherit; text-wrap:pretty; }
+.time-plan #two-questions .cash-example { margin:0 0 14px; }
+.time-plan #two-questions .tax-example { margin:15px 0 0; text-wrap:balance; }
+.time-plan #two-questions .outlook {
+  grid-column:1/-1; text-align:center; text-wrap:balance;
+  font:500 clamp(23px,2vw,30px)/1.28 var(--font-serif); letter-spacing:-.02em;
+  color:var(--ink-900); padding:8px 0 2px;
+}
+.time-plan #two-questions .outlook em { color:var(--gold-700); }
+@media(max-width:1010px) {
+  .time-plan #two-questions { row-gap:10px; }
+  .time-plan #two-questions .outlook { margin-top:6px; }
+}
