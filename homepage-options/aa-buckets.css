@@ -1,11 +1,11 @@
-/* Match the three steps of the plan and the investment FAQ. */
-:is(.bucket-icon,.decision-icon,.review-icon) {
+/* Shared illustration style for the AA plan, investment FAQ and decision examples. */
+:is(.bucket-icon,.decision-icon,.review-icon,.step-icon) {
   display:block; width:54px; aspect-ratio:1; height:auto; margin:0 0 12px;
   fill:none; stroke:#202633; stroke-width:2.2;
   stroke-linecap:round; stroke-linejoin:round;
 }
-.bucket-icon .coin { fill:#dd9524; stroke:none; }
-:is(.bucket-icon,.decision-icon,.review-icon) .accent { stroke:#bd7911; stroke-width:2.6; }
+.bucket-icon .coin, .step-icon .gold-fill { fill:#dd9524; stroke:none; }
+:is(.bucket-icon,.decision-icon,.review-icon,.step-icon) .accent { stroke:#bd7911; stroke-width:2.6; }
 :is(#buckets .time-money,#two-questions .time-goals), #each-bucket {
   --rule-color:#e4ddd1;
   display:grid; grid-template-columns:repeat(var(--columns,3),minmax(0,1fr)); gap:0;
@@ -58,4 +58,28 @@
     display:flex; align-items:center; padding-left:54px; min-height:40px;
   }
   :is(.bucket-icon,.decision-icon) { width:40px; top:15px; }
+}
+
+/* Each example follows the same numbered sequence. */
+#decision-examples ol {
+  padding:0 clamp(15px,1.75vw,23px);
+  background:var(--paper-0); border:1px solid #e4ddd1; border-radius:12px;
+  box-shadow:0 4px 15px rgba(45,37,23,.035);
+}
+#decision-examples li {
+  grid-template-columns:minmax(218px,28%) minmax(0,1fr);
+  gap:clamp(16px,1.8vw,24px); align-items:center; border:0;
+}
+#decision-examples li+li { border-top:1px solid #e4ddd1; }
+#decision-examples h4 {
+  display:grid; align-items:center; grid-template-columns:44px 1.45em 1fr;
+  gap:10px; color:#202633;
+}
+#decision-examples h4::before { transform:translateY(-.12em); }
+#decision-examples .step-icon { width:44px; order:-1; margin:0; }
+#decision-examples .text-link { margin-top:18px; }
+@media(max-width:740px) {
+  #decision-examples li { grid-template-columns:1fr; gap:9px; padding:16px 0; }
+  #decision-examples h4 { grid-template-columns:38px 1.45em 1fr; gap:8px; }
+  #decision-examples .step-icon { width:38px; }
 }
