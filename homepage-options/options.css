@@ -9,18 +9,18 @@
 .variants a:hover { text-decoration-thickness:2px; }
 /* Keep the draft choices on one line, including on small phones. */
 .variants[hidden] { display:none; }
-@media (max-width:1300px) {
+@media (max-width:1400px) {
   .variants { gap:4px; padding-inline:4px; }
   .variants a { padding-inline:3px; }
   .variants span { font-size:13px; }
   .variants .draft-link { padding-inline:6px; }
 }
-@media (max-width:748px) {
+@media (max-width:810px) {
   .variants { gap:2px; font-size:13px; }
   .variants span { font-size:0; }
   .variants span::before { content:"Draft"; font-size:12px; }
 }
-@media (max-width:652px) {
+@media (max-width:690px) {
   .variants .draft-link { padding-inline:4px; }
   .variants span { display:none; }
 }
@@ -40,6 +40,13 @@
 }
 @media (max-width:346px) {
   .variants { gap:0; }
+}
+/* On the three current drafts, make their phone shortcuts easy to tap.
+   The comparison view still offers every earlier draft. */
+@media (max-width:690px) {
+  :is(.option-v,.option-w,.option-x) .variants { gap:clamp(2px,1vw,7px); font-size:14px; }
+  :is(.option-v,.option-w,.option-x) .variants a { min-width:42px; padding:10px 5px; text-align:center; }
+  :is(.option-v,.option-w,.option-x) .variants .draft-link:not([aria-label="Option V"],[aria-label="Option W"],[aria-label="Option X"]) { display:none; }
 }
 .variant { --page: min(1200px,90%); --side: max(5%,calc(50% - 600px)); }
 .variant .chapter { padding:clamp(54px,5.6vw,86px) 0; }
