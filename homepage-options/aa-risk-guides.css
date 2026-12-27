@@ -1,0 +1,80 @@
+/* Option AA. Same risk symbols as the homepage, sized for each reading layout. */
+.guide-risks {
+  --risk-ink:#202633;
+  --risk-gold:#bd7911;
+  --risk-line:#e4ddd1;
+}
+.guide-risks .risk-icon {
+  display:block; height:auto; aspect-ratio:1; margin:0;
+  color:var(--risk-ink); background:transparent; border-radius:0;
+  stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;
+  fill:none; pointer-events:none;
+}
+.guide-risks .accent { stroke:var(--risk-gold); stroke-width:2.6; }
+.guide-risks .gold-fill { fill:#dd9524; stroke:none; }
+.guide-risks .tint { fill:#fae7c2; }
+.guide-risks .risk-icon, .plan-guide .guide-risks {
+  box-sizing:border-box;
+}
+
+/* Keep each annual review question with its link to the full explanation. */
+.plan-guide .time-plan #annual-stress-test dd { max-width:none; }
+.plan-guide .time-plan #annual-stress-test dd>p { max-width:69ch; }
+.plan-guide .guide-risks {
+  --icon-width:40px;
+  padding:0 clamp(15px,1.75vw,23px); background:var(--paper-0);
+  border:1px solid var(--risk-line); border-radius:12px;
+  box-shadow:0 4px 15px rgba(45,37,23,.035);
+}
+.plan-guide .guide-risks li {
+  position:relative; align-items:center; margin:0;
+  grid-template-columns:minmax(142px,33%) 1fr auto;
+  gap:clamp(14px,1.6vw,24px); padding:17px 3px 17px calc(var(--icon-width) + 16px);
+  border:0;
+}
+.plan-guide .guide-risks li+li { border-top:1px solid var(--risk-line); }
+.plan-guide .guide-risks li::after {
+  content:""; width:8px; height:8px; border:solid var(--gold-700);
+  border-width:2px 2px 0 0; transform:rotate(45deg); pointer-events:none;
+}
+.plan-guide .guide-risks .risk-icon {
+  position:absolute; left:0; top:50%; transform:translateY(-50%); width:var(--icon-width);
+}
+.plan-guide .time-plan .guide-risks a {
+  color:var(--risk-ink); line-height:1.22; text-decoration:none; text-wrap:balance;
+}
+.plan-guide .guide-risks a::after { content:""; position:absolute; inset:0; }
+.plan-guide .guide-risks li:is(:hover,:focus-within) a {
+  color:var(--gold-700); text-decoration:underline; text-underline-offset:4px;
+}
+.plan-guide .guide-risks a:focus-visible::after { outline:2px solid var(--gold-700); outline-offset:2px; }
+@media (max-width:700px) {
+  .plan-guide .guide-risks { --icon-width:34px; }
+  .plan-guide .guide-risks li { display:block; padding:17px 18px 17px 46px; }
+  .plan-guide .guide-risks a { display:block; margin:0 0 5px; font-size:19px; }
+  .plan-guide .guide-risks .risk-icon { top:14px; transform:none; }
+  .plan-guide .guide-risks li::after { position:absolute; right:2px; top:24px; }
+}
+@media (max-width:420px) {
+  .plan-guide .guide-risks li { padding:15px 0 17px; }
+  .plan-guide .guide-risks a {
+    display:flex; align-items:center; min-height:34px; padding:0 16px 0 44px; margin-bottom:8px;
+  }
+  .plan-guide .guide-risks li::after { top:28px; }
+}
+
+/* The detailed guide pairs the same icons with its five existing headings. */
+.guide-body.guide-risks .risk-icon {
+  width:clamp(76px,7.3vw,84px); padding:12px; background:var(--paper-0);
+  border:1px solid var(--risk-line); border-radius:12px;
+}
+@media (max-width:620px) {
+  .guide-body.guide-risks section:not(.guide-summary) {
+    display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:0 14px;
+  }
+  .guide-body.guide-risks .risk-icon { width:58px; padding:9px; margin-bottom:18px; }
+  .guide-body.guide-risks section:not(.guide-summary)>div { display:contents; }
+  .guide-body.guide-risks section:not(.guide-summary) h2 { margin-bottom:18px; text-wrap:balance; }
+  .guide-body.guide-risks section:not(.guide-summary) h2+p { margin-top:0; }
+  .guide-body.guide-risks section:not(.guide-summary) :is(p,a.text-link) { grid-column:1/-1; justify-self:start; }
+}
