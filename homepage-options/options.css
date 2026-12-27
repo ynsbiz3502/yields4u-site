@@ -9,7 +9,7 @@
 .variants a:hover { text-decoration-thickness:2px; }
 /* Keep the draft choices on one line, including on small phones. */
 .variants[hidden] { display:none; }
-@media (max-width:1160px) {
+@media (max-width:1240px) {
   .variants { gap:4px; padding-inline:4px; }
   .variants a { padding-inline:3px; }
   .variants span { font-size:13px; }
