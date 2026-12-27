@@ -434,11 +434,19 @@
  #main .plain-plan .risk-list{margin-top:16px}
 }
 
-/* The two questions lead straight into a single decision. */
+/* Keep the two worries, the pause and the reader’s question in one reading column. */
+.option-z #the-plan .two-worries {
+  display:block; text-align:center; max-width:670px;
+}
+.option-z #the-plan .two-worries .turn {
+  border:0; padding:0; margin:18px auto 0;
+}
+.option-z #the-plan .two-worries .turn p { text-wrap:balance; }
+.option-z #the-plan .two-worries .turn em { white-space:nowrap; }
 .option-z #main :is(#planning-system,#decision,#five-risks) { scroll-margin-top:105px; }
 .option-z #main .plain-plan .plan-bridge { max-width:min(71ch,90%); margin-top:12px; text-wrap:balance; }
 .option-z #the-plan .two-worries .guide-question {
-  margin-top:14px; text-wrap:balance;
+  margin-top:14px;
   color:var(--gold-700); font:italic 400 clamp(23px,2vw,29px)/1.22 var(--font-serif);
 }
 .option-z #main #planning-system em { font-size:1em; }
@@ -449,5 +457,7 @@
 .option-z #main .choice-result p em { display:block; margin-top:.15em; }
 .option-z #main .choice-result a { text-wrap:balance; }
 @media (max-width:760px) {
+  .option-z #the-plan .two-worries { text-align:left; max-width:620px; }
+  .option-z #the-plan .two-worries .turn p { text-wrap:pretty; }
   .option-z #main .plain-plan .plan-bridge { text-align:left; text-wrap:pretty; max-width:620px; width:var(--page); }
 }
