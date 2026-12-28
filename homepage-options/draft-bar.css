@@ -2,13 +2,16 @@
 .variants { flex-wrap:wrap; }
 .variants > * { white-space:nowrap; }
 @media (min-width:1401px) {
-  .variants { gap:clamp(5px,calc(3vw - 37px),20px); }
+  .variants { gap:clamp(5px,calc(2.8vw - 35px),20px); }
 }
-@media (max-width:900px) {
+@media (max-width:1000px) {
   .variants span { display:none; }
 }
-@media (min-width:691px) and (max-width:780px) {
+@media (min-width:691px) and (max-width:850px) {
   .variants .draft-link { padding-inline:3px; }
+}
+@media (min-width:851px) and (max-width:1000px) {
+  .variants .draft-link { padding-inline:4px; }
 }
 @media (max-width:690px) {
   body.variant .variants { row-gap:0; }
