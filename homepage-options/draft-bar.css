@@ -1,0 +1,16 @@
+/* Fit thirty draft choices, and allow a second line for larger text. */
+.variants { flex-wrap:wrap; }
+.variants > * { white-space:nowrap; }
+@media (min-width:1401px) {
+  .variants { gap:clamp(8px,calc(3vw - 36px),20px); }
+}
+@media (max-width:900px) {
+  .variants span { display:none; }
+}
+@media (min-width:691px) and (max-width:780px) {
+  .variants .draft-link { padding-inline:3px; }
+}
+@media (max-width:690px) {
+  body.variant .variants { row-gap:0; }
+  .variants .draft-link { padding-inline:4px; }
+}
