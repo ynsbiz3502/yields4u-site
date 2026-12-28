@@ -1,8 +1,8 @@
-/* Fit thirty draft choices, and allow a second line for larger text. */
+/* Fit the homepage draft links, and allow a second line for larger text. */
 .variants { flex-wrap:wrap; }
 .variants > * { white-space:nowrap; }
 @media (min-width:1401px) {
-  .variants { gap:clamp(8px,calc(3vw - 36px),20px); }
+  .variants { gap:clamp(5px,calc(3vw - 37px),20px); }
 }
 @media (max-width:900px) {
   .variants span { display:none; }

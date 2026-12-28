@@ -562,8 +562,8 @@
 @media (max-width:690px) {
   .option-aa .variants { gap:clamp(2px,1vw,7px); font-size:14px; }
   .option-aa .variants a { min-width:clamp(30px,10vw,42px); padding:10px 4px; text-align:center; }
-  .option-aa .variants .draft-link:not([aria-label="Option Z"],[aria-label="Option AA"],[aria-label="Option AB"],[aria-label="Option AC"],[aria-label="Option AD"],[aria-label="Option AE"]) { display:none; }
-  .option-aa .variants a.draft-link:is([aria-label="Option AB"],[aria-label="Option AC"],[aria-label="Option AD"],[aria-label="Option AE"]) { display:inline-block; }
+  .option-aa .variants .draft-link:not([aria-label="Option AA"],[aria-label="Option AB"],[aria-label="Option AC"],[aria-label="Option AD"],[aria-label="Option AE"],[aria-label="Option AF"]) { display:none; }
+  .option-aa .variants a.draft-link:is([aria-label="Option AB"],[aria-label="Option AC"],[aria-label="Option AD"],[aria-label="Option AE"],[aria-label="Option AF"]) { display:inline-block; }
 }
 @media (max-width:360px) {
   .option-aa .variants a { min-width:27px; padding-inline:2px; }
