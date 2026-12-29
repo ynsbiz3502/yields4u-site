@@ -1,0 +1,78 @@
+/* Option AJ. Shared typography, colors and navigation come from the site. */
+.option-aj #next-step .faq-link,
+.booking .booking__intro .faq-link {
+  display:inline-block;
+  margin-top:16px;
+  padding-block:5px;
+  font-size:17px;
+}
+.option-aj #next-step .faq-link { color:#f4bf65; }
+.option-aj #next-step .faq-link:hover { color:#fff; }
+.booking .intro-layout .booking__intro .call-fee { margin-top:12px; }
+.booking .intro-layout #calendar-label {
+  max-width:62ch;
+  margin-inline:auto;
+  padding-inline:16px;
+  line-height:1.45;
+  text-wrap:pretty;
+}
+.booking #calendar-label strong { display:block; }
+.booking #calendar-label a { display:inline-block; margin-top:4px; }
+.aj-faq .faq-wrap {
+  margin:0 auto;
+  width:min(850px,90%);
+  padding:clamp(32px,5vw,65px) 0;
+}
+.aj-faq .faq-wrap h1 {
+  font-size:clamp(34px,4.3vw,54px);
+  line-height:1.12;
+  margin:10px 0 26px;
+  text-wrap:balance;
+}
+.aj-faq .faq-topics {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 32px;
+}
+.aj-faq .faq-topics a {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  border-bottom:1px solid #dccdb6;
+  padding:12px 0;
+  line-height:1.3;
+  font-weight:600;
+  color:#884f08;
+  text-decoration:none;
+}
+.aj-faq .faq-topics a:hover { text-decoration:underline; }
+.aj-faq #main :is(section,details) { scroll-margin-top:100px; }
+.aj-faq .faq-wrap section { margin-top:clamp(36px,5vw,58px); }
+.aj-faq #main h2 { margin:0 0 14px; font-size:clamp(28px,3vw,36px); line-height:1.18; text-wrap:balance; }
+.aj-faq .faq-wrap details { margin:0; padding:0; border:0; border-bottom:1px solid #dccdb6; }
+.aj-faq .faq-wrap summary {
+  cursor:pointer;
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  padding:17px 0;
+  font-size:clamp(18px,2vw,21px);
+  font-weight:600;
+  line-height:1.35;
+}
+.aj-faq summary::-webkit-details-marker { display:none; }
+.aj-faq .faq-wrap summary::after { content:'+'; font-size:26px; font-weight:400; line-height:1; color:#905609; }
+.aj-faq .faq-wrap details[open] summary::after { content:'−'; }
+.aj-faq .faq-wrap :is(summary:hover,details[open] summary) { color:#884f08; }
+.aj-faq .faq-wrap details p { margin:0 0 22px; max-width:65ch; text-wrap:pretty; }
+.aj-faq .faq-invite { text-align:center; background:#1c1b19; color:#fffcf7; padding:44px 5%; }
+.aj-faq .faq-invite h2 { color:inherit; }
+.aj-faq .faq-invite em { color:#f4bf65; }
+.aj-faq .faq-invite p { margin:0; text-wrap:balance; }
+.aj-faq .faq-invite .btn { margin:22px 0 12px; }
+.aj-faq .faq-invite p:last-child { font-size:16px; }
+@media (max-width:760px) {
+  .aj-faq .faq-topics { grid-template-columns:1fr; }
+}

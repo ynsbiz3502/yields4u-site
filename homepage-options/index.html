@@ -201,6 +201,7 @@
   #ag h2 span { background:#75491f; color:#fff; }
   #ah h2 span { background:#29545c; color:#fff; }
   #ai h2 span { background:#543667; color:#fff; }
+  #aj h2 span { background:#19574c; color:#fff; }
   #af h2 span { background:#2b5b51; color:#fff; }
   #ae h2 span { background:#835125; color:#fff; }
   #ad h2 span { background:#225274; color:#fff; }
@@ -209,9 +210,12 @@
     .switch.pair.trio:not(.expanded) { grid-template-columns:repeat(3,1fr) 1.55fr; }
     .switch.pair.trio:not(.expanded) button span { display:none; }
   }
+  @media(min-width:1141px) {
+    body[data-group="all"][data-mode] main {grid-template-rows:repeat(8,minmax(0,1fr));min-height:2760px}
+  }
 </style>
 </head>
-<body data-show="ai">
+<body data-show="aj">
 <header>
   <div class="brand"><img src="/yields4u-site/assets/img/logo-full-name.png" alt="Yields For You"><h1>Homepage drafts</h1></div>
   <div class="tools">
@@ -221,6 +225,7 @@
     </div>
     <label class="sr" for="group">Choose drafts to compare</label>
     <select id="group">
+      <option value="ai-aj">AI + AJ</option>
       <option value="ag-ah-ai">AG + AH + AI</option>
       <option value="ah-ai">AH + AI</option>
       <option value="ag-ai">AG + AI</option>
@@ -516,7 +521,7 @@
       <option value="abcdefghijklmnopq">A through Q</option>
       <option value="abcdefghijklmnopqr">A through R</option>
       <option value="abcdefghijklmnopqrs">A through S</option>
-      <option value="all">All thirty-five</option>
+      <option value="all">All thirty-six</option>
       <option value="abcdefghijklmnopqrstuvwxyz">A through Z</option>
       <option value="abcdefghijklmnopqrstuvwxy">All twenty-five</option>
       <option value="abcdefghijklmnopqrstuvwx">All twenty-four</option>
@@ -626,20 +631,20 @@
       <option value="our-team">Mission and team</option>
       <option value="credibility">Credibility</option>
       <option value="four-goals" data-for="f g h i j k l m n o p q r">Four goals</option>
-      <option value="money-and-time" data-for="e f g h i j k l m n o p q r s t u v w x y z aa ab ac ad ae af ag ah ai">Money &amp; time</option>
+      <option value="money-and-time" data-for="e f g h i j k l m n o p q r s t u v w x y z aa ab ac ad ae af ag ah ai aj">Money &amp; time</option>
       <option value="loved-ones" data-for="f g h i j k l m n o p q r">Loved ones</option>
       <option value="about-leibel">Leibel’s story</option>
       <option value="one-more-year" data-for="k l m n o p q r">One more year</option>
       <option value="already-retired" data-for="l m n o p q r">Already retired</option>
-      <option value="the-plan" data-for="f g h i j k l m n o p q r s t u v w x y z aa ab ac ad ae af ag ah ai">321 Plan</option>
+      <option value="the-plan" data-for="f g h i j k l m n o p q r s t u v w x y z aa ab ac ad ae af ag ah ai aj">321 Plan</option>
       <option value="timing-risk" data-for="t u v w x y">Timing risk</option>
-      <option value="planning-system" data-for="o p q r s t u v w x y z aa ab ac ad ae af ag ah ai">321 breakdown</option>
+      <option value="planning-system" data-for="o p q r s t u v w x y z aa ab ac ad ae af ag ah ai aj">321 breakdown</option>
       <option value="investment-goals" data-for="s t u v w x y">The 2 in 321</option>
       <option value="get-started">Five risks</option>
-      <option value="retirement-taxes" data-for="f j k l m n o p q r s t u v w x y z aa ab ac ad ae af ag ah ai">Taxes</option>
+      <option value="retirement-taxes" data-for="f j k l m n o p q r s t u v w x y z aa ab ac ad ae af ag ah ai aj">Taxes</option>
       <option value="book-review" data-for="g h i">Book review</option>
-      <option value="decision" data-for="v w x y z aa ab ac ad ae af ag ah ai">The decision</option>
-      <option value="ways-to-work" data-for="ag ah ai">Services &amp; fees</option>
+      <option value="decision" data-for="v w x y z aa ab ac ad ae af ag ah ai aj">The decision</option>
+      <option value="ways-to-work" data-for="ag ah ai aj">Services &amp; fees</option>
       <option value="second-opinion">Closing invitation</option>
       <option value="site-footer">Disclosures</option>
     </select>
@@ -681,7 +686,8 @@
   <button data-show="af" aria-label="Option AF" aria-pressed="false"><span>Option </span>AF</button>
   <button data-show="ag" aria-label="Option AG" aria-pressed="false"><span>Option </span>AG</button>
   <button data-show="ah" aria-label="Option AH" aria-pressed="false"><span>Option </span>AH</button>
-  <button data-show="ai" aria-label="Option AI" aria-pressed="true"><span>Option </span>AI</button>
+  <button data-show="ai" aria-label="Option AI" aria-pressed="false"><span>Option </span>AI</button>
+  <button data-show="aj" aria-label="Option AJ" aria-pressed="true"><span>Option </span>AJ</button>
   <button type="button" id="more-drafts" aria-expanded="false" hidden>All drafts</button>
 </div>
 <main>
@@ -825,6 +831,10 @@
     <div class="bar"><h2><span>AI</span>What might you miss?</h2><a href="/yields4u-site/homepage-ai/" target="_blank" rel="noopener" aria-label="Open Option AI in a new tab"><span>Full page </span>↗</a></div>
     <div class="view"><iframe title="Option AI, what might you miss?" src="/yields4u-site/homepage-ai/?pair=1"></iframe></div>
   </article>
+  <article id="aj">
+    <div class="bar"><h2><span>AJ</span>One decision at a time</h2><a href="/yields4u-site/homepage-aj/" target="_blank" rel="noopener" aria-label="Open Option AJ in a new tab"><span>Full page </span>↗</a></div>
+    <div class="view"><iframe title="Option AJ, one decision at a time" src="/yields4u-site/homepage-aj/?pair=1"></iframe></div>
+  </article>
 </main>
 <script>
   const body = document.body, frames = [...document.querySelectorAll('iframe')];
@@ -838,7 +848,7 @@
     return value.includes('-') ? value.split('-') : [...value];
   }
   const requested = ['plans','all-steps'].includes(params.get('group')) ? null : params.get('group');
-  group.value = [...group.options].some(o=>o.value===requested) ? requested : 'ag-ah-ai';
+  group.value = [...group.options].some(o=>o.value===requested) ? requested : 'ai-aj';
   // On phones show the newer member of a requested pair, with both drafts a tap away.
   if (requested && group.value === requested) {
     body.dataset.show = members(requested).at(-1);
