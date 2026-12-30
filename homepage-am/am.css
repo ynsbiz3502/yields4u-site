@@ -1,0 +1,117 @@
+/* AM uses the type, risk illustrations and accessible controls from AK. */
+.option-am #welcome .intro-copy .am-promise {
+  border-left:3px solid var(--gold-500); padding-left:16px; margin-top:18px;
+}
+.option-am #welcome .intro-copy .am-choice { margin-top:18px; font-size:clamp(17px,1.4vw,20px); }
+.option-am .am-advisors {
+  grid-area:founder; padding-top:16px; margin-top:16px;
+  border-top:1px solid #dacdb5; text-align:center;
+}
+.option-am .am-advisors ul {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px;
+  margin:0; padding:0; list-style:none;
+}
+.option-am .am-advisors li { display:flex; flex-direction:column; gap:3px; line-height:1.2; }
+.option-am .am-advisors li a {
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  font-size:clamp(17px,1.38vw,20px); color:var(--ink-900);
+  text-decoration:none; border:0; text-wrap:balance;
+}
+.option-am .am-advisors img {
+  border-radius:50%; width:clamp(68px,5.9vw,86px); aspect-ratio:1; height:auto;
+  object-fit:cover; object-position:center top;
+}
+.option-am .am-advisors strong { font-weight:650; }
+.option-am .am-advisors span { color:var(--ink-600); font-size:16px; text-wrap:balance; }
+.option-am .am-advisors li a:is(:hover,:focus-visible) strong,
+.option-am .am-book:is(:hover,:focus-visible) h3 {
+  color:var(--gold-700); text-decoration:underline; text-underline-offset:4px;
+}
+.option-am #welcome .am-advisors p {
+  max-width:62ch; text-wrap:balance; margin:14px auto 4px;
+  font:400 clamp(16px,1.26vw,18px)/1.4 var(--font-body); color:var(--ink-700);
+}
+.option-am #main :is(.am-advisors,.am-books) .text-link {
+  display:inline-block; margin:0; padding-block:5px;
+  font:600 clamp(17px,1.4vw,20px)/1.3 var(--font-body);
+}
+.option-am .am-books { background:#f4f0e7; }
+.option-am .am-library { width:var(--page); max-width:1100px; margin:auto; text-align:center; }
+.option-am #books .eyebrow { margin:0 auto 10px; color:var(--gold-700); }
+.option-am #books h2 { text-wrap:balance; margin:auto; }
+.option-am .am-titles { display:grid; grid-template-columns:1fr 1fr; margin:30px 0 22px; }
+.option-am #books .am-book {
+  display:grid; grid-template-columns:auto 1fr; align-items:center; gap:clamp(18px,2vw,30px);
+  padding:0 7% 0 2%; border:0; text-align:left; color:inherit; text-decoration:none;
+}
+.option-am #books .am-book+.am-book { border-left:1px solid #d8c9af; padding:0 0 0 7%; }
+.option-am #books .am-book img {
+  height:clamp(158px,15vw,204px); width:auto; max-width:100%;
+  box-shadow:0 9px 17px #331f0b22,0 2px 4px #331f0b20; border-radius:1px 3px 3px 1px;
+}
+.option-am #books .am-book h3 {
+  font:500 clamp(23px,2vw,30px)/1.13 var(--font-serif);
+  margin:0; text-wrap:pretty; letter-spacing:-.017em;
+}
+.option-am #books .am-book p {
+  font:400 clamp(18px,1.48vw,21px)/1.4 var(--font-body);
+  margin:12px 0 0; text-align:left; text-wrap:pretty; color:var(--ink-700);
+}
+.option-am .ak-work { background:var(--paper-50); }
+.option-am #main .am-bridge {
+  padding-bottom:24px; margin-bottom:28px; border-bottom:1px solid #dacdb5;
+}
+.option-am #main .am-bridge p {
+  margin:0 auto; max-width:54ch; font:400 clamp(18px,1.5vw,21px)/1.45 var(--font-body);
+  text-align:center; text-wrap:balance;
+}
+.option-am #main .am-bridge em {
+  display:block; font:italic 400 clamp(30px,2.7vw,42px)/1.12 var(--font-serif);
+  color:var(--gold-700); margin:8px 0;
+}
+.option-am #main #consultation .closing-question { max-width:46ch; }
+.option-am #main #consultation .opening__terms { max-width:55ch; margin-top:13px; }
+.option-am #main #consultation .opening__terms+.opening__terms { margin-top:4px; }
+@media (min-width:1011px) and (max-width:1160px) {
+  .option-am .site-header .site-header__logo { width:158px; }
+  .option-am .site-header .nav { gap:15px; font-size:14px; }
+}
+@media (max-width:1050px) {
+  .option-am .am-advisors li a { font-size:17px; }
+  .option-am .am-advisors span { font-size:15px; }
+  .option-am .am-advisors ul { gap:5px; }
+  .option-am #books .am-book { padding:0 5% 0 0; }
+  .option-am #books .am-book+.am-book { padding-left:5%; }
+}
+@media (max-width:935px) { .option-am #books .am-book img { height:144px; } }
+@media (max-width:760px) {
+  .option-am .am-library { max-width:580px; }
+  .option-am #books .am-titles { grid-template-columns:1fr; margin:20px 0 15px; }
+  .option-am #books .am-book { padding:0 0 21px; }
+  .option-am #books .am-book+.am-book { border-left:0; border-top:1px solid #d8c9af; padding:21px 0 0; }
+  .option-am #books .am-book img { height:clamp(132px,37vw,185px); }
+  .option-am #books .am-book h3 { font-size:clamp(21px,5.8vw,27px); }
+  .option-am #books .am-book p { margin-top:8px; }
+  .option-am #welcome .intro-copy .am-promise { padding-left:12px; margin-top:14px; }
+  .option-am #welcome .intro-copy .btn { margin-top:18px; }
+  .option-am #main #consultation .opening__terms { text-wrap:pretty; }
+}
+@media (max-width:550px), (min-width:761px) and (max-width:935px) {
+  .option-am .am-advisors strong { max-width:9ch; }
+  .option-am .am-advisors span { max-width:10ch; align-self:center; }
+  .option-am .am-advisors li a { flex:1; }
+}
+@media (max-width:550px) {
+  .option-am .site-header .mobile-call {
+    white-space:normal; line-height:1.22; text-align:center; text-wrap:balance;
+    justify-content:center; padding:3px 1px; max-width:15ch; min-height:44px;
+  }
+  .option-am .site-header .site-header__logo { width:clamp(95px,32vw,155px); }
+}
+@media (max-width:380px) {
+  .option-am .site-header .site-header__logo { width:29vw; }
+  .option-am #main .btn { font-size:15px; padding-inline:7px; }
+  .option-am #books .am-book { gap:13px; }
+  .option-am .am-advisors li a { font-size:16px; }
+  .option-am .am-advisors span { font-size:14px; }
+}
