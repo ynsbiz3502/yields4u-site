@@ -1,0 +1,22 @@
+.option-al #welcome .intro-copy .al-promise {
+  margin-top:20px;
+  padding-left:17px;
+  border-left:3px solid var(--gold-500, #e6a338);
+  text-wrap:pretty;
+}
+.option-al #welcome .intro-founder .al-supervision {
+  color:var(--ink-900);
+  margin:8px 0;
+  font-weight:550;
+}
+.option-al #main .al-relationship .ak-column { max-width:680px; }
+.option-al #main .al-relationship h2 { text-wrap:balance; }
+.option-al #main .al-relationship h2 em { display:block; margin-top:5px; }
+.option-al #main .al-relationship p { text-align:center; text-wrap:balance; }
+.option-al #main .ak-more h2 { text-wrap:pretty; }
+@media (max-width:760px) {
+  .option-al #main .al-relationship .ak-column { max-width:580px; }
+  .option-al #main .al-relationship p { text-align:left; text-wrap:pretty; }
+  .option-al #welcome .intro-copy .al-promise { padding-left:13px; margin-top:16px; }
+  .option-al #welcome .intro-founder { align-items:flex-start; }
+}
