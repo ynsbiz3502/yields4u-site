@@ -1,0 +1,37 @@
+<svg viewBox="0 0 1440 480" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gold">
+      <stop stop-color="#edae49" stop-opacity=".57"/>
+      <stop offset=".26" stop-color="#d48e27" stop-opacity=".22"/>
+      <stop offset=".54" stop-color="#e8a33d" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#d48e27" stop-opacity="0"/>
+    </linearGradient>
+    <g id="ribbons" fill="none" stroke="url(#gold)" stroke-width=".85">
+      <path d="M-15 66 C92 98 84 380 600 456"/>
+      <path d="M-15 76 C97 109 87 382 603 453"/>
+      <path d="M-15 86 C102 120 90 384 606 450"/>
+      <path d="M-15 96 C107 131 93 386 609 447"/>
+      <path d="M-15 106 C112 142 96 388 612 444"/>
+      <path d="M-15 116 C117 153 99 390 615 441"/>
+      <path d="M-15 126 C122 164 102 392 618 438"/>
+      <path d="M-15 136 C127 175 105 394 621 435"/>
+      <path d="M-15 146 C132 186 108 396 624 432"/>
+      <path d="M-15 156 C137 197 111 398 627 429"/>
+      <path d="M-15 166 C142 208 114 400 630 426"/>
+      <path d="M-15 176 C147 219 117 402 633 423"/>
+      <path d="M-15 186 C152 230 120 404 636 420"/>
+      <path d="M-15 196 C157 241 123 406 639 417"/>
+      <path d="M-15 206 C162 252 126 408 642 414"/>
+      <path d="M-15 216 C167 263 129 410 645 411"/>
+      <path d="M-15 226 C172 274 132 412 648 408"/>
+      <path d="M-15 236 C177 285 135 414 651 405"/>
+      <path d="M-15 246 C182 296 138 416 654 402"/>
+      <path d="M-15 256 C187 307 141 418 657 399"/>
+      <path d="M-15 266 C192 318 144 420 660 396"/>
+      <path d="M-15 276 C197 329 147 422 663 393"/>
+      <path d="M-15 286 C202 340 150 424 666 390"/>
+    </g>
+  </defs>
+  <use href="#ribbons"/>
+  <use href="#ribbons" transform="translate(1440 0) scale(-1 1)"/>
+</svg>
