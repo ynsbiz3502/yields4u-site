@@ -122,16 +122,16 @@
     body:is([data-group="abcd"],[data-group="fghi"]) .bar a span {display:none}
     body:is([data-group="abcd"],[data-group="fghi"]) .bar a {font-size:19px}
   }
-  body:is([data-group="abc"],[data-group="fgh"],[data-group="ghi"],[data-group="pqr"],[data-group="vwx"],[data-group="aa-ab-ac"],[data-group="ag-ah-ai"],[data-group="ak-al-am"]) main {grid-template-columns:repeat(3,minmax(0,1fr))}
-  body:is([data-group="abc"],[data-group="fgh"],[data-group="ghi"],[data-group="pqr"],[data-group="vwx"],[data-group="aa-ab-ac"],[data-group="ag-ah-ai"],[data-group="ak-al-am"])[data-mode="phone"] main {max-width:1330px}
-  body:is([data-group="abc"],[data-group="fgh"],[data-group="ghi"],[data-group="pqr"],[data-group="vwx"],[data-group="aa-ab-ac"],[data-group="ag-ah-ai"],[data-group="ak-al-am"]) h2 {font-size:clamp(16px,1.24vw,22px)}
+  body:is([data-group="abc"],[data-group="fgh"],[data-group="ghi"],[data-group="pqr"],[data-group="vwx"],[data-group="aa-ab-ac"],[data-group="ag-ah-ai"],[data-group="ak-al-am"],[data-group="am-an-ao"]) main {grid-template-columns:repeat(3,minmax(0,1fr))}
+  body:is([data-group="abc"],[data-group="fgh"],[data-group="ghi"],[data-group="pqr"],[data-group="vwx"],[data-group="aa-ab-ac"],[data-group="ag-ah-ai"],[data-group="ak-al-am"],[data-group="am-an-ao"])[data-mode="phone"] main {max-width:1330px}
+  body:is([data-group="abc"],[data-group="fgh"],[data-group="ghi"],[data-group="pqr"],[data-group="vwx"],[data-group="aa-ab-ac"],[data-group="ag-ah-ai"],[data-group="ak-al-am"],[data-group="am-an-ao"]) h2 {font-size:clamp(16px,1.24vw,22px)}
   @media(max-width:1220px) {
-    body:is([data-group="abc"],[data-group="fgh"],[data-group="ghi"],[data-group="pqr"],[data-group="vwx"],[data-group="aa-ab-ac"],[data-group="ag-ah-ai"],[data-group="ak-al-am"]) .bar a span {display:none}
-    body:is([data-group="abc"],[data-group="fgh"],[data-group="ghi"],[data-group="pqr"],[data-group="vwx"],[data-group="aa-ab-ac"],[data-group="ag-ah-ai"],[data-group="ak-al-am"]) .bar a {font-size:19px}
-    body:is([data-group="abc"],[data-group="fgh"],[data-group="ghi"],[data-group="pqr"],[data-group="vwx"],[data-group="aa-ab-ac"],[data-group="ag-ah-ai"],[data-group="ak-al-am"]) h2 {gap:6px}
+    body:is([data-group="abc"],[data-group="fgh"],[data-group="ghi"],[data-group="pqr"],[data-group="vwx"],[data-group="aa-ab-ac"],[data-group="ag-ah-ai"],[data-group="ak-al-am"],[data-group="am-an-ao"]) .bar a span {display:none}
+    body:is([data-group="abc"],[data-group="fgh"],[data-group="ghi"],[data-group="pqr"],[data-group="vwx"],[data-group="aa-ab-ac"],[data-group="ag-ah-ai"],[data-group="ak-al-am"],[data-group="am-an-ao"]) .bar a {font-size:19px}
+    body:is([data-group="abc"],[data-group="fgh"],[data-group="ghi"],[data-group="pqr"],[data-group="vwx"],[data-group="aa-ab-ac"],[data-group="ag-ah-ai"],[data-group="ak-al-am"],[data-group="am-an-ao"]) h2 {gap:6px}
   }
   @media(min-width:691px) and (max-width:1300px) {
-    body:is([data-group="fgh"],[data-group="ghi"],[data-group="fghi"],[data-group="pqr"],[data-group="vwx"],[data-group="aa-ab-ac"],[data-group="ag-ah-ai"],[data-group="ak-al-am"]) .bar {min-height:75px}
+    body:is([data-group="fgh"],[data-group="ghi"],[data-group="fghi"],[data-group="pqr"],[data-group="vwx"],[data-group="aa-ab-ac"],[data-group="ag-ah-ai"],[data-group="ak-al-am"],[data-group="am-an-ao"]) .bar {min-height:75px}
   }
   .bar a {white-space:nowrap; font-size:15px}
   .view {position:relative; width:100%; flex:1 1 0; min-height:0; overflow:hidden; background:white; border-radius:5px; outline:1px solid #d5d0c4; box-shadow:0 5px 18px #3e362914}
@@ -201,6 +201,7 @@
   #ag h2 span { background:#75491f; color:#fff; }
   #ah h2 span { background:#29545c; color:#fff; }
   #ai h2 span { background:#543667; color:#fff; }
+  #ao h2 span { background:#eabc5c; color:#0e0e0f; }
   #an h2 span { background:#0e0e0f; color:#eabc5c; }
   #am h2 span { background:#69401a; color:#fff; }
   #al h2 span { background:#2a584f; color:#fff; }
@@ -215,11 +216,11 @@
     .switch.pair.trio:not(.expanded) button span { display:none; }
   }
   @media(min-width:1141px) {
-    body[data-group="all"][data-mode] main {grid-template-rows:repeat(8,minmax(0,1fr));min-height:2760px}
+    body[data-group="all"][data-mode] main {grid-template-rows:repeat(9,minmax(0,1fr));min-height:3110px}
   }
 </style>
 </head>
-<body data-show="an">
+<body data-show="ao">
 <header>
   <div class="brand"><img src="/yields4u-site/assets/img/logo-full-name.png" alt="Yields For You"><h1>Homepage drafts</h1></div>
   <div class="tools">
@@ -229,6 +230,9 @@
     </div>
     <label class="sr" for="group">Choose drafts to compare</label>
     <select id="group">
+      <option value="am-an-ao">AM + AN + AO</option>
+      <option value="an-ao">AN + AO</option>
+      <option value="am-ao">AM + AO</option>
       <option value="am-an">AM + AN</option>
       <option value="ak-al-am">AK + AL + AM</option>
       <option value="al-am">AL + AM</option>
@@ -641,21 +645,21 @@
       <option value="our-team">Mission and team</option>
       <option value="credibility">Credibility</option>
       <option value="four-goals" data-for="f g h i j k l m n o p q r">Four goals</option>
-      <option value="money-and-time" data-for="e f g h i j k l m n o p q r s t u v w x y z aa ab ac ad ae af ag ah ai aj ak al am an">Money &amp; time</option>
+      <option value="money-and-time" data-for="e f g h i j k l m n o p q r s t u v w x y z aa ab ac ad ae af ag ah ai aj ak al am an ao">Money &amp; time</option>
       <option value="loved-ones" data-for="f g h i j k l m n o p q r">Loved ones</option>
       <option value="about-leibel">Leibel’s story</option>
       <option value="one-more-year" data-for="k l m n o p q r">One more year</option>
       <option value="already-retired" data-for="l m n o p q r">Already retired</option>
-      <option value="the-plan" data-for="f g h i j k l m n o p q r s t u v w x y z aa ab ac ad ae af ag ah ai aj ak al am an">321 Plan</option>
+      <option value="the-plan" data-for="f g h i j k l m n o p q r s t u v w x y z aa ab ac ad ae af ag ah ai aj ak al am an ao">321 Plan</option>
       <option value="timing-risk" data-for="t u v w x y">Timing risk</option>
-      <option value="planning-system" data-for="o p q r s t u v w x y z aa ab ac ad ae af ag ah ai aj ak al am an">321 breakdown</option>
+      <option value="planning-system" data-for="o p q r s t u v w x y z aa ab ac ad ae af ag ah ai aj ak al am an ao">321 breakdown</option>
       <option value="investment-goals" data-for="s t u v w x y">The 2 in 321</option>
       <option value="get-started">Five risks</option>
-      <option value="retirement-taxes" data-for="f j k l m n o p q r s t u v w x y z aa ab ac ad ae af ag ah ai aj ak al am an">Taxes</option>
+      <option value="retirement-taxes" data-for="f j k l m n o p q r s t u v w x y z aa ab ac ad ae af ag ah ai aj ak al am an ao">Taxes</option>
       <option value="book-review" data-for="g h i">Book review</option>
-      <option value="decision" data-for="v w x y z aa ab ac ad ae af ag ah ai aj ak al am an">The decision</option>
-      <option value="books" data-for="am an">Books</option>
-      <option value="ways-to-work" data-for="ag ah ai aj ak al am an">Services &amp; fees</option>
+      <option value="decision" data-for="v w x y z aa ab ac ad ae af ag ah ai aj ak al am an ao">The decision</option>
+      <option value="books" data-for="am an ao">Books</option>
+      <option value="ways-to-work" data-for="ag ah ai aj ak al am an ao">Services &amp; fees</option>
       <option value="how-long" data-for="al">How long we work together</option>
       <option value="second-opinion">Closing invitation</option>
       <option value="site-footer">Disclosures</option>
@@ -703,7 +707,8 @@
   <button data-show="ak" aria-label="Option AK" aria-pressed="false"><span>Option </span>AK</button>
   <button data-show="al" aria-label="Option AL" aria-pressed="false"><span>Option </span>AL</button>
   <button data-show="am" aria-label="Option AM" aria-pressed="false"><span>Option </span>AM</button>
-  <button data-show="an" aria-label="Option AN" aria-pressed="true"><span>Option </span>AN</button>
+  <button data-show="an" aria-label="Option AN" aria-pressed="false"><span>Option </span>AN</button>
+  <button data-show="ao" aria-label="Option AO" aria-pressed="true"><span>Option </span>AO</button>
   <button type="button" id="more-drafts" aria-expanded="false" hidden>All drafts</button>
 </div>
 <main>
@@ -867,6 +872,10 @@
     <div class="bar"><h2><span>AN</span>Black and gold</h2><a href="/yields4u-site/homepage-an/" target="_blank" rel="noopener" aria-label="Open Option AN in a new tab"><span>Full page </span>↗</a></div>
     <div class="view"><iframe title="Option AN, black and gold" data-src="/yields4u-site/homepage-an/?pair=1&amp;v=gold1"></iframe></div>
   </article>
+  <article id="ao">
+    <div class="bar"><h2><span>AO</span>A second opinion</h2><a href="/yields4u-site/homepage-ao/" target="_blank" rel="noopener" aria-label="Open Option AO in a new tab"><span>Full page </span>↗</a></div>
+    <div class="view"><iframe title="Option AO, a second opinion" data-src="/yields4u-site/homepage-ao/?pair=1&amp;v=1"></iframe></div>
+  </article>
 </main>
 <script>
   const body = document.body, frames = [...document.querySelectorAll('iframe')];
@@ -880,7 +889,7 @@
     return value.includes('-') ? value.split('-') : [...value];
   }
   const requested = ['plans','all-steps'].includes(params.get('group')) ? null : params.get('group');
-  group.value = [...group.options].some(o=>o.value===requested) ? requested : 'am-an';
+  group.value = [...group.options].some(o=>o.value===requested) ? requested : 'am-an-ao';
   // On phones show the newer member of a requested pair, with both drafts a tap away.
   if (requested && group.value === requested) {
     body.dataset.show = members(requested).at(-1);
@@ -897,7 +906,7 @@
   }
   function updateChooser() {
     const ids = members(group.value);
-    const trio = ['aa-ab-ac','ag-ah-ai','ak-al-am'].includes(group.value);
+    const trio = ['aa-ab-ac','ag-ah-ai','ak-al-am','am-an-ao'].includes(group.value);
     const pair = ids.length === 2 || trio;
     chooser.classList.toggle('trio', trio);
     chooser.classList.toggle('pair', pair);
@@ -921,16 +930,16 @@
   const nearby = {'books':'decision','how-long':'ways-to-work','ways-to-work':'decision','decision':'get-started','timing-risk':'the-plan','investment-goals':'the-plan','planning-system':'the-plan','one-question':'conversation','already-retired':'one-more-year','one-more-year':'the-plan','four-goals':'our-team','money-and-time':'conversation','loved-ones':'credibility','the-plan':'get-started','retirement-taxes':'get-started','book-review':'about-leibel'};
   const compact = {'conversation':'money-and-time','get-started':'the-plan','retirement-taxes':'four-goals','our-team':'welcome'};
   function target(doc,id) {
-    if (doc.body?.matches('.option-z,.option-aa,.option-ab,.option-ac,.option-ad,.option-ae,.option-af,.option-ag,.option-an')) {
+    if (doc.body?.matches('.option-z,.option-aa,.option-ab,.option-ac,.option-ad,.option-ae,.option-af,.option-ag,.option-an,.option-ao')) {
       id = ({'get-started':'five-risks','investment-goals':'planning-system','timing-risk':'the-plan'})[id] || id;
     }
     if (id === 'investment-goals' && doc.body?.matches('.option-y')) id = 'two-questions';
     if (id === 'get-started' && doc.body?.matches('.option-v,.option-w,.option-x,.option-y')) id = 'annual-stress-test';
-    if (doc.body?.matches('.option-s,.option-t,.option-u,.option-v,.option-w,.option-x,.option-y,.option-z,.option-aa,.option-ab,.option-ac,.option-ad,.option-ae,.option-af,.option-ag,.option-an')) {
+    if (doc.body?.matches('.option-s,.option-t,.option-u,.option-v,.option-w,.option-x,.option-y,.option-z,.option-aa,.option-ab,.option-ac,.option-ad,.option-ae,.option-af,.option-ag,.option-an,.option-ao')) {
       id = ({'one-question':'conversation','four-goals':'welcome','loved-ones':'money-and-time',
         'one-more-year':'conversation','already-retired':'conversation'})[id] || id;
     }
-    if (doc.body?.matches('.option-ad,.option-ae,.option-af,.option-ag,.option-an') && ['the-plan','money-and-time'].includes(id)) id = 'planning-system';
+    if (doc.body?.matches('.option-ad,.option-ae,.option-af,.option-ag,.option-an,.option-ao') && ['the-plan','money-and-time'].includes(id)) id = 'planning-system';
     if ((id === 'one-question' || id === 'already-retired') && !doc.getElementById(id)) id = nearby[id];
     if ((id === 'one-more-year' || id === 'planning-system') && !doc.getElementById(id)) id = 'the-plan';
     if (doc.body?.matches('.option-g') || (doc.body?.matches('.option-h,.option-i') && id !== 'our-team')) id = compact[id] || id;

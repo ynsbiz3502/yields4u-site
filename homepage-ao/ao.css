@@ -1,0 +1,128 @@
+/* AO shares the black and gold base with AN. */
+.welcome { background:none }
+.intro-copy .lead { max-width:40em }
+#credibility { background:linear-gradient(to top, white 50%, var(--dark) 50%) }
+.media-band {
+  display:block; padding:20px clamp(16px,4vw,60px) 26px; text-decoration:none;
+  border:1px solid var(--line); box-shadow:0 9px 25px #14110c0b; background:#fff;
+}
+.media-band .eyebrow {
+  display:flex; align-items:center; justify-content:center; gap:16px;
+  font-size:14px; margin-bottom:16px; letter-spacing:.11em;
+}
+.media-band .eyebrow::before, .media-band .eyebrow::after {
+  content:""; width:min(11%,76px); height:1px; background:#dbc39a;
+}
+.outlets {
+  display:grid; grid-template-columns:2.1fr 1fr .52fr 1.32fr 1fr 1fr;
+  align-items:center; justify-items:center; gap:4.4%; filter:grayscale(1) contrast(1.35);
+}
+.outlets > * { width:100%; height:auto; overflow:hidden }
+.media-band:is(:hover,:focus-visible) .outlets { filter:none }
+.media-band:is(:hover,:focus-visible) .eyebrow { text-decoration:underline }
+.start-here {
+  margin-top:clamp(26px,3vw,42px);
+  padding-block:clamp(30px,3vw,48px);
+}
+.assurance { max-width:40em; margin:14px auto 0; color:#faf7ef; text-wrap:balance }
+.start-here .questions { margin-top:24px }
+.start-here .talk-link { margin-top:26px }
+.advisors { border-top:1px solid var(--line); padding-top:var(--space) }
+.advisor-panel { margin-top:clamp(30px,4vw,54px); text-align:center }
+.risk-list li:focus-within { background:#fbf3e1 }
+@media (min-width:681px) {
+  .risk-list li { display:flex; flex-direction:column; align-items:center; padding-bottom:16px }
+  .risk-list li::after { content:"→"; color:var(--gold-deep); font:24px/1 Arial,sans-serif; padding-top:12px; margin-top:auto }
+}
+@media (max-width:1010px) {
+  .site-header .mobile-call {
+    display:inline-flex; font-size:clamp(14px,3.8vw,16px); line-height:1.3; font-weight:600;
+    color:#eabc5c; background:none; white-space:nowrap; text-decoration:underline;
+    min-height:44px; padding:10px 0; border-radius:0; margin-left:auto;
+  }
+  .site-header .mobile-call:hover { color:white }
+  .nav-toggle { margin-left:4px }
+  .outlets { gap:3% }
+}
+@media (min-width:761px) and (max-width:1010px) {
+  .intro-copy { padding-block:30px }
+  .intro-copy .lead { margin-block:16px 20px; font-size:18px }
+  .media-band { padding-block:16px 20px }
+  .start-here .questions { grid-template-columns:1fr 1fr; margin-top:20px }
+  .start-here summary { min-height:94px; padding:12px 14px; gap:10px; font-size:16px }
+  .start-here summary::after { width:32px; height:32px }
+}
+@media (max-width:760px) {
+  .media-band { padding:17px 5% 22px }
+  .outlets {
+    max-width:450px; margin:auto; grid-template-columns:repeat(12,minmax(0,1fr));
+    gap:17px 2%; align-items:center;
+  }
+  .outlets > * { grid-column:span 4; width:84% }
+  .outlets img { grid-column:span 6; width:100% }
+  .outlets svg:nth-child(2) { width:78% }
+  .outlets svg:nth-child(3) { grid-column:span 2; width:78% }
+  .outlets svg:nth-child(4) { width:100% }
+}
+@media (max-width:680px) {
+  .site-header__logo img { width:clamp(110px,35vw,158px) }
+  .start-here { padding-inline:16px }
+  .start-here .questions { gap:12px }
+  .intro-copy .lead { max-width:30em }
+  .media-band .eyebrow { font-size:13px }
+  .column > p { text-align:left; text-wrap:pretty }
+}
+@media (max-width:360px) {
+  .advisor-panel { padding-inline:6px }
+  .advisor-panel strong { font-size:14px }
+}
+
+/* The AO scheduling page keeps the booking options in view. */
+.intro-page { background:var(--paper) }
+.intro-page .site-header { position:relative }
+.back-link { color:#eabc5c; font-size:15px; font-weight:600; padding:10px 0 }
+.call-layout { display:grid; grid-template-columns:4fr 6fr; gap:5%; padding:clamp(32px,4vw,60px) 0 48px; align-items:start }
+.call-info { padding-top:12px }
+.call-info h1 { font-size:clamp(39px,4vw,60px); color:var(--ink) }
+.call-info h1 em { color:var(--gold-deep) }
+.call-info p { margin-top:1em }
+.call-info .host {
+  display:flex; align-items:center; gap:16px; color:var(--ink); line-height:1.45;
+  margin-block:26px; font-size:17px;
+}
+.host img { width:62px; height:62px; border-radius:50%; outline:1px solid #ba7f22; outline-offset:3px }
+.call-info .prep, .call-info details { font-size:16px }
+.call-info details { border-top:1px solid #dbccb2; margin-top:20px; padding:14px 0 }
+.call-info summary { color:var(--gold-deep); font-weight:600 }
+.call-info summary::after { content:" +"; margin-left:4px }
+.call-info details[open] summary::after { content:" −" }
+.scheduler {
+  background:#fff; border:1px solid var(--line); border-radius:var(--corner);
+  padding:24px 0 0; text-align:center; overflow:hidden; box-shadow:0 6px 20px #14110c09; min-width:0;
+}
+.scheduler h2 { font-size:28px }
+.calendar-link { margin:5px auto 0; font-size:15px }
+.calendar-link .btn { margin:12px 0 20px; font-size:16px; padding:14px 18px }
+#calendar { height:710px; width:100%; overflow:auto }
+#calendar:empty { height:0 }
+#calendar.pending { max-height:0; overflow:hidden }
+#calendar iframe { display:block }
+#calendar-help { margin:0 auto; max-width:32em }
+#calendar-help, .scheduler noscript { display:block; padding:22px; font-size:16px }
+#calendar-help { padding-top:0 }
+#calendar-help[hidden] { display:none }
+@media (max-width:900px) {
+  .call-layout { display:block; max-width:650px; padding:26px 0 40px }
+  .call-info { padding:0 2%; font-size:16px }
+  .call-info .host { margin-block:18px; font-size:16px }
+  .host img { width:48px; height:48px }
+  .call-info h1 { font-size:clamp(32px,6vw,40px) }
+  .call-info h1 em { display:inline }
+  .call-info p { margin-top:10px }
+  .call-info details { margin:14px 0 10px; padding-block:10px }
+}
+@media (max-width:365px) {
+  .call-layout { width:100% }
+  .call-info { padding-inline:5% }
+  .scheduler { border-inline:0 }
+}
