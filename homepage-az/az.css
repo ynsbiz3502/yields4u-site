@@ -265,6 +265,8 @@ body:has(#service-choices[open]) { overflow:hidden }
 #service-choices [data-service] { grid-template-columns:12.5em 1fr 24px }
 .service-examples { max-width:36em }
 .service-examples strong { font-weight:500; color:#ffdb99; display:inline }
+.service-examples p:first-child strong { display:inline-block }
+.plan-purpose { display:block; text-wrap:balance }
 .together { margin-top:.85em }
 .intro-team strong { color:#fff }
 .conversation-links { flex-wrap:wrap; gap:12px 26px; margin-top:24px }
