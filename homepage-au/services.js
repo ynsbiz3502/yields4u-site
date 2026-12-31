@@ -13,7 +13,8 @@
       plan: ['Am I being so careful about making my money last', 'that I’m missing out on the life I saved for?'],
       test: 'If you spent more this year, could you still afford help at home later?',
       guide: ['?decision=trip#decision-process', 'Walk through a spending decision'],
-      team: ['You don’t have to pick a retirement date', 'on your own.'],
+      team: ['You don’t have to figure out retirement', 'on your own.'],
+      teamIntro: 'Maybe you’re wondering if you can stop working. Maybe you already have and still think twice about spending what you saved. Our advisors will sit down with you and work through the numbers.',
       bridge: ['You can know exactly how much you’ve saved and still wonder,', '“Is it enough for the way I want to live?”'],
       close: ['Let’s talk about', 'what you’ve been putting off.'],
       invitation: 'Maybe you’re deciding when to stop working. Maybe you retired years ago and still hesitate to spend. Either is a good place to start.',
@@ -34,6 +35,7 @@
       test: 'If the market stayed down, how long could you pay your bills without selling stocks at a loss?',
       guide: ['#buckets', 'See how the three buckets work'],
       team: ['You can manage your own money', 'and still want a second opinion.'],
+      teamIntro: 'Show us what you own and tell us what you’re thinking of changing. We’ll walk through what that change could do for you. If we’d leave things alone, we’ll tell you.',
       bridge: ['You can follow the markets every day and still wonder,', '“Does anything in my account actually need to change?”'],
       close: ['Want a second opinion', 'on your investments?'],
       invitation: 'Tell us what you’re thinking of changing and why. You’re welcome to keep managing your own accounts.',
@@ -54,6 +56,7 @@
       test: 'Would a Roth conversion still make sense if your tax rate fell?',
       guide: ['?decision=roth#decision-process', 'Walk through a Roth conversion decision'],
       team: ['Your tax return tells you what happened.', 'What about next year?'],
+      teamIntro: 'Before we talk about how much of your IRA to convert to a Roth, our advisors ask, “Should you convert any of it?” If the numbers say no, we’ll tell you.',
       bridge: ['You can read an entire book about Roth conversions and still have one question left.', '“Should I do one?”'],
       close: ['Which tax decision', 'are you weighing?'],
       invitation: 'A Roth conversion? A withdrawal? Start with the decision that’s on your mind. You don’t need to dig out your tax returns for the intro call.',
@@ -74,6 +77,7 @@
       test: 'If you waited to take Social Security and the market fell, which account would cover your bills?',
       guide: ['?decision=social-security#decision-process', 'Compare taking Social Security now with waiting'],
       team: ['Let’s work out where', 'your next paycheck comes from.'],
+      teamIntro: 'Start with an ordinary month. What comes in? What goes out? Our advisors will help you work out which account could cover the difference and what you’d keep after taxes.',
       bridge: ['A statement can tell you what your accounts are worth. You may still be asking,', '“How much can I put in checking every month?”'],
       close: ['Let’s talk about', 'your retirement paycheck.'],
       invitation: 'Whether you’re about to get your last paycheck or already drawing from savings, tell us which part of paying yourself feels uncertain.',
@@ -93,7 +97,8 @@
       plan: ['I already have some coverage.', 'What would life insurance or an annuity change?'],
       test: 'If one income stopped, would your savings and insurance cover the bills?',
       guide: ['#two-questions', 'See how we compare two possible outcomes'],
-      team: ['We don’t sell life insurance', 'or annuities.'],
+      team: ['What do you want your life insurance', 'or annuity to do for you?'],
+      teamIntro: 'Whether you’ve had it for years or you’re thinking of buying it, our advisors will walk you through what it covers, what it costs and what else you could do with that money.',
       bridge: ['You can understand exactly how a policy or an annuity works and still wonder,', '“Does it make sense for me?”'],
       close: ['Want a second opinion', 'before you decide?'],
       invitation: 'Maybe someone recommended an annuity. Maybe you’re wondering whether to keep your life insurance. Tell us what’s giving you pause.',
@@ -114,6 +119,7 @@
       test: 'If you needed help every day, where would the extra money come from?',
       guide: ['?decision=care#decision-process', 'Walk through a decision about care at home'],
       team: ['You can start planning for care', 'before you know what you’ll need.'],
+      teamIntro: 'What would help you stay in your own home? Our advisors will start there. Then we’ll talk through what that help might cost and where the money could come from.',
       bridge: ['You can look up the cost of care and still wonder,', '“Could I pay for it and keep my home?”'],
       close: ['Let’s talk about', 'the help you’d want.'],
       invitation: 'You can start with what you’d like to keep doing on your own. We’ll listen and explain how we could help you plan for the cost of care.',
@@ -134,6 +140,7 @@
       test: 'If you made that gift now, could you still pay for your own care?',
       guide: ['#two-questions', 'See how we compare what you gain and give up'],
       team: ['The people you love', 'can be part of the conversation.'],
+      teamIntro: 'If someone had to step in tomorrow, would they know which bills to pay and where to find the money? Our advisors can help you make that first month a little easier for them.',
       bridge: ['You may already know what you’d like to leave someone. There’s another question worth asking.', '“What would they need the first month I’m gone?”'],
       close: ['Tell us who', 'you’re thinking about.'],
       invitation: 'You may be thinking about a gift today or the bills someone would face without you. Bring whichever question matters most to you.',
@@ -223,7 +230,7 @@
     selection = key;
     change.hidden = false;
     connect(key);
-    for (const link of document.querySelectorAll('.book-call .btn, #consultation .btn')) {
+    for (const link of document.querySelectorAll('.book-call .btn, .team-call, #consultation .btn')) {
       link.setAttribute('aria-label', link.textContent + ' about ' + service.subject);
     }
     const tab = controls.find(button => button.dataset.service === key);
@@ -239,6 +246,7 @@
     $('.discover-plan').href = plan + guide.search;
     put('#decision a', service.guide[1] + ' →');
     put('#advisors-heading', ...emphasis(service.team));
+    put('.team-invitation', service.teamIntro);
     titles.replaceChildren(...(key === 'taxes' ? [...books].reverse() : books));
     put('.bridge p:first-child', service.bridge[0]);
     put('.bridge em', service.bridge[1]);
