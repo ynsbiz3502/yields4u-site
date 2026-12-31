@@ -197,27 +197,20 @@
   const questions = [...$('#home-heading').children];
   const answers = [...$('#service-answer').children];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const toggle = $('.rotation');
   const change = $('.change-service');
   const list = $('#service-questions');
-  const originalQuestions = Array.from(list.children);
   const titles = $('.titles');
   const books = Array.from(titles.children);
   const guide = $('#decision a');
   const resource = $('#learn .text-link:last-child');
-  const allResources = resource.href;
-  const original = new Map();
   let selection = null;
   let index = 0;
   let playing = !motion.matches;
   let visible = false;
   let timer;
 
-  // Retain the general version so Play can return to it without a page reload.
   function put(selector, ...content) {
-    const node = $(selector);
-    if (!original.has(node)) original.set(node, Array.from(node.childNodes));
-    node.replaceChildren(...content);
+    $(selector).replaceChildren(...content);
   }
 
   function makeQuestion([question, answer], i) {
@@ -235,20 +228,10 @@
   function personalize(key) {
     const service = services[key];
     selection = key;
-    change.hidden = !service;
+    change.hidden = false;
     connect(key);
     for (const link of document.querySelectorAll('.book-call .btn, #consultation .btn')) {
-      if (service) link.setAttribute('aria-label', link.textContent + ' about ' + service.subject);
-      else link.removeAttribute('aria-label');
-    }
-    for (const el of originalQuestions) el.open = false;
-    if (!service) {
-      for (const [node, children] of original) node.replaceChildren(...children);
-      list.replaceChildren(...originalQuestions);
-      titles.replaceChildren(...books);
-      guide.href = plan;
-      resource.href = allResources;
-      return;
+      link.setAttribute('aria-label', link.textContent + ' about ' + service.subject);
     }
     const tab = controls.find(button => button.dataset.service === key);
     index = controls.indexOf(tab);
@@ -283,11 +266,6 @@
   }
 
   function showQuestion() {
-    const label = playing ? 'Pause questions' : selection ? 'Show all topics and resume rotation' : 'Play questions';
-    toggle.setAttribute('aria-label', label);
-    toggle.title = label;
-    toggle.querySelector('path').setAttribute('d', playing ?
-      'M4 2h3v12H4zM10 2h3v12h-3z' : 'M4 1.5L14 8 4 14.5Z');
     $('#home-heading').setAttribute('aria-live', playing ? 'off' : 'polite');
     $('.service-phrase').textContent = controls[index].dataset.phrase;
     for (const [i, button] of controls.entries()) {
@@ -300,11 +278,10 @@
   }
 
   function choose(key) {
-    playing = !key;
+    playing = false;
     if (selection !== key) personalize(key);
     const next = new URL(location.href);
-    if (key) next.searchParams.set('service', key);
-    else next.searchParams.delete('service');
+    next.searchParams.set('service', key);
     // The previous anchor may refer to a question from a different service.
     if (next.hash && next.hash !== '#welcome') next.hash = '';
     history.replaceState(history.state, '', next);
@@ -333,13 +310,6 @@
       dialog.close();
     });
   }
-  toggle.addEventListener('click', () => {
-    if (selection) choose(null);
-    else {
-      playing = !playing;
-      showQuestion();
-    }
-  });
   change.addEventListener('click', event => {
     event.preventDefault();
     $('#welcome').scrollIntoView();

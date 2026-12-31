@@ -1,7 +1,7 @@
 /* AQ builds on the AP hero. Keep each invitation still as the questions change. */
 .intro-copy { padding-block:clamp(18px,1.85vw,32px) clamp(24px,2vw,36px) }
 .service-picker:not([hidden]) {
-  display:flex; justify-content:center; align-items:center; gap:5px; position:relative;
+  display:flex; justify-content:center; align-items:center;
   margin-bottom:clamp(14px,1.7vw,22px); font-size:clamp(15px,1.35vw,17px); color:#f6efe3;
 }
 .service-picker button {
@@ -14,8 +14,6 @@
 }
 .service-phrase { border-bottom:1px solid #ac8648 }
 .service-prompt:is(:hover,:focus-visible) .service-phrase { border-color:currentColor }
-.rotation svg { width:28px; height:28px; border:1px solid #9d8254; padding:6px; border-radius:50%; color:#f0c77b }
-.rotation:hover svg { color:white; border-color:currentColor }
 #service-choices {
   margin:auto; width:min(500px,92vw); max-width:96vw; max-height:92dvh;
   padding:clamp(16px,3vw,30px); color:#f6efe3; background:#151514;
@@ -87,7 +85,6 @@
 }
 @media (max-width:455px) {
   .service-prompt { flex-direction:column; gap:4px; min-height:54px }
-  .rotation { position:absolute; right:0 }
 }
 @media (max-width:370px) {
   .promise { font-size:17px }
