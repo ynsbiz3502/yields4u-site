@@ -191,6 +191,7 @@
   }
 
   const picker = $('.service-picker');
+  const intro = picker.closest('.intro-copy');
   const prompt = $('.service-prompt');
   const dialog = $('#service-choices');
   const phrase = $('.service-phrase');
@@ -265,12 +266,12 @@
     typing.hidden = true;
   }
 
-  function showPhrase(text) {
+  function showPhrase(text, animate) {
     finishTyping();
     // Reserve the full label for layout and screen readers. Only the overlay types.
     phrase.textContent = text;
     prompt.classList.toggle('rotating', !selection && !motion.matches);
-    if (!playing || document.hidden || motion.matches) return;
+    if (!animate || document.hidden || motion.matches) return;
     let length = 0;
     prompt.classList.add('is-typing');
     typing.hidden = false;
@@ -285,19 +286,21 @@
 
   function schedule() {
     clearTimeout(timer);
-    if (document.hidden) finishTyping();
+    if (document.hidden || !visible) finishTyping();
     if (playing && visible && !document.hidden) {
       timer = setTimeout(() => {
         index = (index + 1) % controls.length;
-        showQuestion();
+        showQuestion(true);
       }, 7000);
     }
   }
 
-  function showQuestion() {
+  function showQuestion(animate = false) {
+    // First paint, direct links and explicit choices should be immediately readable.
+    intro.classList.toggle('rotating-questions', animate);
     $('#home-heading').setAttribute('aria-live', playing ? 'off' : 'polite');
     examples.setAttribute('aria-live', playing ? 'off' : 'polite');
-    showPhrase(controls[index].dataset.phrase);
+    showPhrase(controls[index].dataset.phrase, animate);
     for (const [i, button] of controls.entries()) {
       button.setAttribute('aria-pressed', String(i === index));
       questions[i].setAttribute('aria-hidden', String(i !== index));
