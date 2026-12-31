@@ -191,9 +191,9 @@
   }
 
   const picker = $('.service-picker');
-  const prompt = $('.service-prompt');
-  const dialog = $('#service-choices');
-  const controls = [...picker.querySelectorAll('[data-service]')];
+  const topics = $('#service-choices');
+  const preview = topics.options[0];
+  const options = [...topics.querySelectorAll('[data-topic]')];
   const questions = [...$('#home-heading').children];
   const answers = [...$('#service-answer').children];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -250,9 +250,8 @@
       resource.href = allResources;
       return;
     }
-    const tab = controls.find(button => button.dataset.service === key);
-    index = controls.indexOf(tab);
-    put('#conversation .eyebrow', tab.textContent);
+    index = options.findIndex(option => option.value === key);
+    put('#conversation .eyebrow', options[index].dataset.topic);
     put('#questions-heading', ...emphasis(service.heading));
     list.replaceChildren(...service.questions.map(makeQuestion));
     put('#conversation .talk-link', 'Book a free intro call about ' + service.subject + ' →');
@@ -276,7 +275,7 @@
     clearTimeout(timer);
     if (playing && visible && !document.hidden) {
       timer = setTimeout(() => {
-        index = (index + 1) % controls.length;
+        index = (index + 1) % options.length;
         showQuestion();
       }, 7000);
     }
@@ -289,11 +288,10 @@
     toggle.querySelector('path').setAttribute('d', playing ?
       'M4 2h3v12H4zM10 2h3v12h-3z' : 'M4 1.5L14 8 4 14.5Z');
     $('#home-heading').setAttribute('aria-live', playing ? 'off' : 'polite');
-    $('.service-phrase').textContent = controls[index].dataset.phrase;
-    for (const [i, button] of controls.entries()) {
-      button.setAttribute('aria-pressed', String(i === index));
-      questions[i].setAttribute('aria-hidden', String(i !== index));
-    }
+    // Keep the rotating preview separate so even the topic on screen can be chosen.
+    if (!selection) preview.textContent = options[index].textContent;
+    topics.value = selection || '';
+    questions.forEach((question, i) => question.setAttribute('aria-hidden', String(i !== index)));
     const answer = selection ? index + 1 : 0;
     answers.forEach((p, i) => p.setAttribute('aria-hidden', String(i !== answer)));
     schedule();
@@ -317,22 +315,9 @@
     showQuestion();
   }
 
-  function openTopics() {
-    pause();
-    prompt.focus({preventScroll:true});
-    dialog.showModal();
-    controls[index].focus();
-  }
-
-  prompt.addEventListener('focus', pause);
-  prompt.addEventListener('click', openTopics);
-  $('.service-close').addEventListener('click', () => dialog.close());
-  for (const button of controls) {
-    button.addEventListener('click', () => {
-      choose(button.dataset.service);
-      dialog.close();
-    });
-  }
+  topics.addEventListener('focus', pause);
+  topics.addEventListener('pointerdown', pause);
+  topics.addEventListener('change', () => choose(topics.value));
   toggle.addEventListener('click', () => {
     if (selection) choose(null);
     else {
@@ -343,7 +328,8 @@
   change.addEventListener('click', event => {
     event.preventDefault();
     $('#welcome').scrollIntoView();
-    openTopics();
+    topics.focus({preventScroll:true});
+    topics.showPicker?.();
   });
   motion.addEventListener('change', () => {
     if (motion.matches) {

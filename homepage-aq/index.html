@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="/yields4u-site/homepage-ap/ap.css?v=1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FinancialService", "name": "Yields For You, LLC", "url": "https://yields4u.com", "logo": "https://ynsbiz3502.github.io/yields4u-site/assets/img/logo-full-name.png", "email": "hello@yields4u.com", "founder": {"@type": "Person", "name": "Leibel Sternbach"}, "areaServed": "US"}</script>
 <script defer src="/yields4u-site/homepage-options/navigation.js?v=0d6d2674"></script>
-<link rel="stylesheet" href="/yields4u-site/homepage-aq/aq.css?v=3">
+<link rel="stylesheet" href="/yields4u-site/homepage-aq/aq.css?v=4">
 </head>
 <body class="option-aq">
 <a class="skip" href="#main">Skip to content</a>
@@ -73,30 +73,25 @@
 <section class="welcome" id="welcome" aria-labelledby="home-heading">
   <div class="intro-copy">
     <div class="service-picker" hidden>
-      <button type="button" class="service-prompt" aria-haspopup="dialog" aria-controls="service-choices">
+      <label class="service-prompt" for="service-choices">
         I have a question about
-        <span><span class="service-phrase">my retirement</span>
+        <span>
+          <select id="service-choices" aria-controls="home-heading service-answer">
+            <option value="" hidden disabled selected>my retirement</option>
+            <option value="retirement-planning" data-topic="Retirement Planning">my retirement</option>
+            <option value="investments" data-topic="Investments">my investments</option>
+            <option value="taxes" data-topic="Taxes">my taxes</option>
+            <option value="income" data-topic="Income">my income</option>
+            <option value="insurance" data-topic="Insurance">my insurance</option>
+            <option value="health" data-topic="Health">paying for care</option>
+            <option value="legacy" data-topic="Legacy">my legacy</option>
+          </select>
           <svg aria-hidden="true" viewBox="0 0 14 8" width="12" height="8" fill="none"><path d="m1 1 6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
         </span>
-      </button>
+      </label>
       <button type="button" class="rotation" aria-label="Pause questions" title="Pause questions">
         <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2h3v12H4zM10 2h3v12h-3z"/></svg>
       </button>
-      <dialog id="service-choices" aria-labelledby="service-title" closedby="any">
-        <div class="service-top">
-          <h2 id="service-title">I have a question about…</h2>
-          <button type="button" class="service-close" aria-label="Close topics">
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="m5 5 14 14M5 19 19 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          </button>
-        </div>
-        <button type="button" data-service="retirement-planning" data-phrase="my retirement">Retirement Planning</button>
-        <button type="button" data-service="investments" data-phrase="my investments">Investments</button>
-        <button type="button" data-service="taxes" data-phrase="my taxes">Taxes</button>
-        <button type="button" data-service="income" data-phrase="my income">Income</button>
-        <button type="button" data-service="insurance" data-phrase="my insurance">Insurance</button>
-        <button type="button" data-service="health" data-phrase="paying for care">Health</button>
-        <button type="button" data-service="legacy" data-phrase="my legacy">Legacy</button>
-      </dialog>
     </div>
     <h1 id="home-heading" aria-live="off" aria-atomic="true">
       <span>Will my money last <em>if I live the way I want to?</em></span>
@@ -165,7 +160,7 @@
 </section>
 
 <section class="chapter plain-plan" id="get-started" aria-labelledby="planning-system">
-  <p class="eyebrow">The 321 Retirement Plan</p>
+  <p class="eyebrow">Discover the Yields for You Difference</p>
   <h2 id="planning-system"><span>Am I being so careful about making my money last <em>that I’m missing out on the life I saved for?</em></span></h2>
   <p class="plan-bridge">Think about the last time you said, <em>“Maybe next year.”</em> What would waiting a year buy you? And what might you miss?</p>
   <p class="plan-bridge">We can compare what you’d have left either way. We can’t predict what the market or your taxes will do. So we ask two questions.</p>
@@ -400,7 +395,7 @@
     </section>
   </div>
 </footer>
-<script src="/yields4u-site/homepage-aq/services.js?v=2"></script>
+<script src="/yields4u-site/homepage-aq/services.js?v=3"></script>
 <script src="/yields4u-site/assets/js/visits.js?v=fbdbb9ee"></script>
 <script>
   (function () {
