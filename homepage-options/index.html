@@ -958,7 +958,7 @@
   </article>
   <article id="ba">
     <div class="bar"><h2><span>BA</span>Before the call</h2><a href="/yields4u-site/homepage-ba/" target="_blank" rel="noopener" aria-label="Open Option BA in a new tab"><span>Full page </span>↗</a></div>
-    <div class="view"><iframe title="Option BA, before the call" data-src="/yields4u-site/homepage-ba/?pair=1&amp;v=1"></iframe></div>
+    <div class="view"><iframe title="Option BA, before the call" data-src="/yields4u-site/homepage-ba/?pair=1&amp;v=2"></iframe></div>
   </article>
 </main>
 <script>
@@ -1144,7 +1144,8 @@
             }
           } else if (otherDoc && (previous.get('service') !== topic || (shareQuestion && previous.has('question')))) {
             const button = [...otherDoc.querySelectorAll('[data-service]')].find(b => b.dataset.service === topic);
-            button?.click();
+            if (button) button.click();
+            else if (sibling === 'ba') otherDoc.dispatchEvent(new CustomEvent('yfy:service', {detail: topic}));
           }
           const here = new URL(location.href);
           here.searchParams.set('group', pair);

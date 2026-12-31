@@ -504,15 +504,7 @@
     return;
   }
 
-  const picker = $('.service-picker');
-  const prompt = $('.service-prompt');
-  const dialog = $('#service-choices');
-  const phrase = $('.service-phrase');
-  const typing = $('.typing');
-  const controls = [...picker.querySelectorAll('[data-service]')];
-  const questions = [...$('#home-heading').children];
-  const answers = [...$('.service-examples').children];
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const heroCopy = document.querySelectorAll('#welcome [data-topic]');
   const list = $('#service-questions');
   const titles = $('.titles');
   const books = Array.from(titles.children);
@@ -521,10 +513,7 @@
   const groups = [...list.querySelectorAll('[data-area]')];
   const rows = [...list.querySelectorAll('details[data-question]')];
   let expanded = false;
-  let selection = null;
   let current = null;
-  let index = 0;
-  let typingTimer;
 
   function put(selector, ...content) {
     $(selector).replaceChildren(...content);
@@ -533,7 +522,6 @@
   function personalize(key, slug = null) {
     const service = services[key];
     const detail = slug ? decisions[slug] : service;
-    selection = key;
     current = slug;
     connect(key, slug);
     const compare = $('.variants');
@@ -545,7 +533,9 @@
     for (const link of document.querySelectorAll('.book-call .btn, .plan-call, .team-call, #consultation .btn')) {
       link.setAttribute('aria-label', link.textContent + ' about ' + service.subject);
     }
-    index = controls.findIndex(button => button.dataset.service === key);
+    for (const item of heroCopy) {
+      item.setAttribute('aria-hidden', String(item.dataset.topic !== key));
+    }
     put('.plan-question', ...emphasis(detail.plan));
     put('.team-invitation', service.teamIntro);
     titles.replaceChildren(...(key === 'taxes' || slug === 'inheritance' ? [...books].reverse() : books));
@@ -560,36 +550,6 @@
     setTopic(learning, key, slug);
     resource.href = learning.pathname + learning.search + learning.hash;
     put('#learn .text-link:last-child', service.resource[1] + ' →');
-  }
-
-  function finishTyping() {
-    clearTimeout(typingTimer);
-    prompt.classList.remove('is-typing');
-    typing.hidden = true;
-  }
-
-  // Only the introductory label types. The full phrase stays available to assistive technology.
-  function typeOnce() {
-    const text = phrase.textContent;
-    let length = 0;
-    prompt.classList.add('is-typing');
-    typing.hidden = false;
-    function typeLetter() {
-      typing.textContent = text.slice(0, ++length);
-      typingTimer = length < text.length
-        ? setTimeout(typeLetter, 52)
-        : setTimeout(finishTyping, 160);
-    }
-    typeLetter();
-  }
-
-  function showQuestion() {
-    phrase.textContent = controls[index].dataset.phrase;
-    for (const [i, button] of controls.entries()) {
-      button.setAttribute('aria-pressed', String(i === index));
-      questions[i].setAttribute('aria-hidden', String(i !== index));
-      answers[i].setAttribute('aria-hidden', String(i !== index));
-    }
   }
 
   // All answers are in the document. Expanding the directory doesn't select a topic.
@@ -610,26 +570,23 @@
     history.replaceState(history.state, '', next);
   }
 
-  function choose(key) {
-    finishTyping();
-    if (selection !== key || current) personalize(key);
+  // AZ's topic picker can still set the topic in the side-by-side comparison.
+  document.addEventListener('yfy:service', ({detail: key}) => {
+    if (!Object.hasOwn(services, key)) return;
+    personalize(key);
     for (const row of rows) row.open = false;
     displayGroups(key);
     updateAddress(key, null);
-    showQuestion();
-    if (dialog.open) dialog.close();
-  }
+  });
 
   function openAnswer(row, initial = false) {
     const slug = row.dataset.question;
     const key = decisions[slug].service;
-    finishTyping();
     // Keep the question in place when rows above it close or the hero changes.
     const top = row.getBoundingClientRect().top;
     for (const other of rows) if (other !== row && other.open) other.open = false;
     displayGroups(key);
     personalize(key, slug);
-    showQuestion();
     if (!initial) {
       updateAddress(key, slug);
       const delta = row.getBoundingClientRect().top - top;
@@ -663,28 +620,6 @@
     }
   });
 
-  function openQuestions() {
-    finishTyping();
-    prompt.focus({preventScroll:true});
-    dialog.showModal();
-    controls[index].focus();
-  }
-
-  // The choices use the exact same questions as the headline.
-  for (const [i, button] of controls.entries()) {
-    const topic = document.createElement('span');
-    topic.className = 'topic';
-    topic.textContent = button.textContent;
-    const question = document.createElement('span');
-    question.textContent = questions[i].textContent.trim();
-    button.replaceChildren(topic, question);
-    button.addEventListener('click', () => choose(button.dataset.service));
-  }
-  prompt.addEventListener('click', openQuestions);
-  $('.service-close').addEventListener('click', () => dialog.close());
-  motion.addEventListener('change', finishTyping);
-  window.addEventListener('pagehide', finishTyping);
-
   const linked = rows.find(row => '#' + row.id === location.hash) ||
     rows.find(row => row.dataset.question === initialQuestion);
   if (linked) {
@@ -696,7 +631,4 @@
   }
   list.classList.add('ready');
   browse.hidden = false;
-  showQuestion();
-  picker.hidden = false;
-  if (!linked && !start && !motion.matches && !document.hidden) typeOnce();
 })();

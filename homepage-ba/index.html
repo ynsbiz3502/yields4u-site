@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" href="/yields4u-site/assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="/yields4u-site/homepage-ba/services.js?v=1" as="script">
+<link rel="preload" href="/yields4u-site/homepage-ba/services.js?v=2" as="script">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&amp;family=Poppins:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="/yields4u-site/homepage-an/an.css?v=gold1">
 <link rel="stylesheet" href="/yields4u-site/homepage-ao/ao.css?v=1">
@@ -24,7 +24,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FinancialService", "name": "Yields For You, LLC", "url": "https://yields4u.com", "logo": "https://ynsbiz3502.github.io/yields4u-site/assets/img/logo-full-name.png", "email": "hello@yields4u.com", "founder": {"@type": "Person", "name": "Leibel Sternbach"}, "areaServed": "US"}</script>
 <script defer src="/yields4u-site/homepage-options/navigation.js?v=0d6d2674"></script>
 <link rel="stylesheet" href="/yields4u-site/homepage-options/advisor-story.css?v=1">
-<link rel="stylesheet" href="/yields4u-site/homepage-ba/ba.css?v=2">
+<link rel="stylesheet" href="/yields4u-site/homepage-ba/ba.css?v=3">
 </head>
 <body class="option-ba">
 <a class="skip" href="#main">Skip to content</a>
@@ -68,70 +68,46 @@
 <main id="main">
 <section class="welcome" id="welcome" aria-labelledby="home-heading">
   <div class="intro-copy">
-    <div class="service-picker" hidden>
-      <button type="button" class="service-prompt" aria-haspopup="dialog" aria-controls="service-choices">
-        <span class="picker-label">What’s on your mind?</span>
-        <span class="picker-value"><span class="service-phrase">My retirement</span><span class="typing" aria-hidden="true" hidden></span>
-          <svg aria-hidden="true" viewBox="0 0 14 8" width="12" height="8" fill="none"><path d="m1 1 6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-        </span>
-      </button>
-      <dialog id="service-choices" aria-labelledby="service-title" closedby="any">
-        <div class="service-top">
-          <h2 id="service-title">What’s on your mind?</h2>
-          <button type="button" class="service-close" aria-label="Close questions">
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22"><path d="m5 5 14 14M5 19 19 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          </button>
-        </div>
-        <button type="button" data-service="retirement-planning" data-phrase="My retirement">Retirement Planning</button>
-        <button type="button" data-service="taxes" data-phrase="My taxes">Taxes &amp; Roth Conversions</button>
-        <button type="button" data-service="investments" data-phrase="My investments">Investments</button>
-        <button type="button" data-service="income" data-phrase="My income">Income</button>
-        <button type="button" data-service="insurance" data-phrase="My insurance">Life insurance &amp; annuities</button>
-        <button type="button" data-service="health" data-phrase="Paying for care">Paying for care</button>
-        <button type="button" data-service="legacy" data-phrase="My legacy">Loved ones</button>
-      </dialog>
-    </div>
     <h1 id="home-heading" aria-live="polite" aria-atomic="true">
-      <span>Will my money last <em>if I live the way I want to?</em></span>
-      <span aria-hidden="true">Is a Roth conversion <em>worth it for me?</em></span>
-      <span aria-hidden="true">If the market drops, <em>will I have to cut back?</em></span>
-      <span aria-hidden="true">How much can I spend <em>and still be okay later?</em></span>
-      <span aria-hidden="true">Do I really need <em>an annuity?</em></span>
-      <span aria-hidden="true">If I need help at home, <em>how will I pay for it?</em></span>
-      <span aria-hidden="true">If someone had to step in, <em>would they know where to start?</em></span>
+      <span data-topic="retirement-planning">Will my money last <em>if I live the way I want to?</em></span>
+      <span data-topic="taxes" aria-hidden="true">Is a Roth conversion <em>worth it for me?</em></span>
+      <span data-topic="investments" aria-hidden="true">If the market drops, <em>will I have to cut back?</em></span>
+      <span data-topic="income" aria-hidden="true">How much can I spend <em>and still be okay later?</em></span>
+      <span data-topic="insurance" aria-hidden="true">Do I really need <em>an annuity?</em></span>
+      <span data-topic="health" aria-hidden="true">If I need help at home, <em>how will I pay for it?</em></span>
+      <span data-topic="legacy" aria-hidden="true">If someone had to step in, <em>would they know where to start?</em></span>
     </h1>
     <div class="lead" id="service-answer">
       <div class="service-examples" aria-live="polite" aria-atomic="true">
-        <p>
+        <p data-topic="retirement-planning">
           You’ve spent years saving for retirement. You shouldn’t have to spend your retirement second-guessing every dollar.
           <span class="plan-origin">That’s why we developed the <strong>321 Retirement Planning System</strong>.</span>
         </p>
-        <p aria-hidden="true">
+        <p data-topic="taxes" aria-hidden="true">
           <span class="plan-origin">That’s why we built the <strong>321 Retirement Planning System</strong>.</span>
           We’ll compare the tax you’d pay to convert now with what you might save down the road.
         </p>
-        <p aria-hidden="true">
+        <p data-topic="investments" aria-hidden="true">
           <span class="plan-origin">That’s why we built the <strong>321 Retirement Planning System</strong>.</span>
           We’ll see how long you could pay your bills without having to sell investments while prices are down.
         </p>
-        <p aria-hidden="true">
+        <p data-topic="income" aria-hidden="true">
           <span class="plan-origin">That’s why we built the <strong>321 Retirement Planning System</strong>.</span>
           We’ll work out what you could pay yourself each month after taxes and how long your savings could last.
         </p>
-        <p aria-hidden="true">
+        <p data-topic="insurance" aria-hidden="true">
           <span class="plan-origin">That’s why we built the <strong>321 Retirement Planning System</strong>.</span>
           We’ll compare an annuity’s monthly check with what you could draw from your savings instead.
         </p>
-        <p aria-hidden="true">
+        <p data-topic="health" aria-hidden="true">
           <span class="plan-origin">That’s why we built the <strong>321 Retirement Planning System</strong>.</span>
           Together, we’ll look at what help at home might cost and what you’d have left for everyday expenses.
         </p>
-        <p aria-hidden="true">
+        <p data-topic="legacy" aria-hidden="true">
           <span class="plan-origin">That’s why we built the <strong>321 Retirement Planning System</strong>.</span>
           We’ll walk through that first month together. Which bills would come due? How would they pay them?
         </p>
       </div>
-      <p class="promise">Retirement Solutions Designed for <em>Your Peace of Mind</em></p>
     </div>
     <div class="book-call">
       <a class="btn" href="/yields4u-site/homepage-ba/book-a-call/" aria-describedby="intro-details">Book a free intro call</a>
@@ -635,7 +611,7 @@
     </section>
   </div>
 </footer>
-<script src="/yields4u-site/homepage-ba/services.js?v=1"></script>
+<script src="/yields4u-site/homepage-ba/services.js?v=2"></script>
 <script src="/yields4u-site/assets/js/visits.js?v=fbdbb9ee"></script>
 <script>
   (function () {
