@@ -10,10 +10,15 @@
 }
 .service-prompt { gap:.45em }
 .service-prompt > span {
-  display:inline-flex; align-items:center; gap:9px; font-weight:500; color:#efbf65;
+  display:inline-flex; align-items:center; gap:9px; font-weight:500; color:#efbf65; position:relative;
 }
 .service-phrase { border-bottom:1px solid #ac8648 }
 .service-prompt:is(:hover,:focus-visible) .service-phrase { border-color:currentColor }
+.service-prompt.is-typing .service-phrase { opacity:0 }
+.typing { position:absolute; left:0; white-space:pre; border-right:1.5px solid currentColor }
+@media (min-width:456px) {
+  .service-prompt.rotating > span { min-width:9.7em }
+}
 #service-choices {
   margin:auto; width:min(500px,92vw); max-width:96vw; max-height:92dvh;
   padding:clamp(16px,3vw,30px); color:#f6efe3; background:#151514;
@@ -28,20 +33,15 @@
 #service-choices [data-service]::after { content:"→"; font:20px Arial; color:#efbf65 }
 #service-choices button:is(:hover,:focus-visible,[aria-pressed=true]) { color:#efbf65 }
 #service-choices [aria-pressed=true]::after { content:"✓" }
-#home-heading, #service-answer { display:grid; align-items:center }
+#home-heading, .service-examples { display:grid; align-items:center }
 #home-heading { font-size:clamp(42px,4.35vw,64px); line-height:1.14 }
-#home-heading span, #service-answer p { grid-area:1/1 }
-#home-heading span { opacity:1; transition:opacity .27s ease .16s }
-#home-heading span[aria-hidden=true] {
+#home-heading span, .service-examples p { grid-area:1/1; opacity:1; transition:opacity .27s ease .16s }
+#home-heading span[aria-hidden=true], .service-examples p[aria-hidden=true] {
   opacity:0; transition:opacity .16s ease; user-select:none; pointer-events:none;
 }
-#service-answer p[aria-hidden=true] { visibility:hidden }
 #service-answer p { text-wrap:balance }
 #service-answer strong { font-weight:600 }
-#service-answer p > strong { white-space:nowrap }
-@media (min-width:570px) {
-  #service-answer p > span { display:block }
-}
+.service-examples strong { white-space:nowrap }
 .hero-rule { width:60px; height:1px; margin:clamp(16px,1.5vw,24px) auto; background:#b78b44 }
 .promise { font:400 clamp(22px,2.26vw,33px)/1.28 var(--serif); letter-spacing:-.025em; text-wrap:balance }
 .promise em { color:#efbf65; white-space:nowrap }
@@ -102,5 +102,5 @@
   #service-answer { margin-block:6px 10px }
 }
 @media (prefers-reduced-motion:reduce) {
-  #home-heading span, #home-heading span[aria-hidden=true] { transition:none }
+  #home-heading span, #home-heading span[aria-hidden=true], .service-examples p, .service-examples p[aria-hidden=true] { transition:none }
 }

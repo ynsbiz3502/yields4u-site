@@ -193,9 +193,12 @@
   const picker = $('.service-picker');
   const prompt = $('.service-prompt');
   const dialog = $('#service-choices');
+  const phrase = $('.service-phrase');
+  const typing = $('.typing');
   const controls = [...picker.querySelectorAll('[data-service]')];
   const questions = [...$('#home-heading').children];
-  const answers = [...$('#service-answer').children];
+  const examples = $('.service-examples');
+  const answers = [...examples.children];
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const change = $('.change-service');
   const list = $('#service-questions');
@@ -208,6 +211,7 @@
   let playing = !motion.matches;
   let visible = false;
   let timer;
+  let typingTimer;
 
   function put(selector, ...content) {
     $(selector).replaceChildren(...content);
@@ -255,8 +259,33 @@
     put('#learn .text-link:last-child', service.resource[1] + ' →');
   }
 
+  function finishTyping() {
+    clearTimeout(typingTimer);
+    prompt.classList.remove('is-typing');
+    typing.hidden = true;
+  }
+
+  function showPhrase(text) {
+    finishTyping();
+    // Reserve the full label for layout and screen readers. Only the overlay types.
+    phrase.textContent = text;
+    prompt.classList.toggle('rotating', !selection && !motion.matches);
+    if (!playing || document.hidden || motion.matches) return;
+    let length = 0;
+    prompt.classList.add('is-typing');
+    typing.hidden = false;
+    function typeLetter() {
+      typing.textContent = text.slice(0, ++length);
+      typingTimer = length < text.length
+        ? setTimeout(typeLetter, 52)
+        : setTimeout(finishTyping, 160);
+    }
+    typeLetter();
+  }
+
   function schedule() {
     clearTimeout(timer);
+    if (document.hidden) finishTyping();
     if (playing && visible && !document.hidden) {
       timer = setTimeout(() => {
         index = (index + 1) % controls.length;
@@ -267,13 +296,13 @@
 
   function showQuestion() {
     $('#home-heading').setAttribute('aria-live', playing ? 'off' : 'polite');
-    $('.service-phrase').textContent = controls[index].dataset.phrase;
+    examples.setAttribute('aria-live', playing ? 'off' : 'polite');
+    showPhrase(controls[index].dataset.phrase);
     for (const [i, button] of controls.entries()) {
       button.setAttribute('aria-pressed', String(i === index));
       questions[i].setAttribute('aria-hidden', String(i !== index));
+      answers[i].setAttribute('aria-hidden', String(i !== index));
     }
-    const answer = selection ? index + 1 : 0;
-    answers.forEach((p, i) => p.setAttribute('aria-hidden', String(i !== answer)));
     schedule();
   }
 
@@ -323,7 +352,10 @@
   });
   document.addEventListener('visibilitychange', schedule);
   window.addEventListener('pageshow', schedule);
-  window.addEventListener('pagehide', () => clearTimeout(timer));
+  window.addEventListener('pagehide', () => {
+    clearTimeout(timer);
+    finishTyping();
+  });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
