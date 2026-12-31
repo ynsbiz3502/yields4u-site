@@ -91,6 +91,8 @@ body:has(#service-choices[open]) { overflow:hidden }
 }
 #service-answer .promise em { color:#f2be60 }
 #decision .promise { margin:0 0 13px }
+.plan-origin { display:block }
+.service-examples p:first-child .plan-origin { margin-top:.5em }
 #service-answer .plan-origin strong { display:inline-block; color:#ffdb99; font-weight:500 }
 #advisors-heading { font-size:clamp(27px,2.45vw,37px); line-height:1.2; text-wrap:balance }
 #advisors-heading em { display:block; color:var(--gold-deep); font-weight:400; font-style:italic }
