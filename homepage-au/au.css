@@ -1,0 +1,158 @@
+/* AU gives each question one answer and introduces the full system below the FAQs. */
+.intro-copy { padding-block:clamp(14px,1.45vw,26px) clamp(20px,1.85vw,30px) }
+.service-picker {
+  display:flex; justify-content:center; align-items:center;
+  margin-bottom:clamp(9px,1vw,16px); font-size:clamp(15px,1.26vw,17px); color:#f6efe3;
+}
+.service-picker[hidden] { visibility:hidden }
+@media (scripting:none) {
+  .service-picker[hidden] { display:none }
+}
+.service-picker button {
+  display:flex; align-items:center; justify-content:center; border:0; background:transparent;
+  padding:0; min-height:44px; min-width:44px; line-height:1.4;
+}
+.service-picker .service-prompt {
+  gap:16px; padding:12px 19px; border-radius:12px; font-weight:500;
+}
+.picker-label { font-size:.95em }
+.picker-value {
+  display:inline-flex; align-items:center; justify-content:space-between; gap:14px;
+  padding-left:16px; border-left:1px solid #705c3b; position:relative; color:#ffca6f;
+}
+.service-phrase { white-space:nowrap }
+.service-prompt.is-typing .service-phrase { color:transparent }
+.typing { position:absolute; left:16px; white-space:pre; border-right:1.5px solid currentColor }
+#service-choices {
+  margin:auto; width:min(700px,94vw); max-width:96vw; max-height:92dvh; overflow-y:auto;
+  padding:clamp(12px,2.5vw,26px); color:#f6efe3; background:#151514;
+  border:1px solid #78603c; border-radius:18px; overscroll-behavior:contain;
+}
+body:has(#service-choices[open]) { overflow:hidden }
+#service-choices::backdrop { background:rgb(0 0 0 / .72) }
+.service-top { display:flex; align-items:center; justify-content:space-between; gap:6px; margin-bottom:12px }
+#service-title { font-size:clamp(21px,4.5vw,29px); font-weight:400; color:inherit; text-align:left }
+#service-choices [data-service] {
+  display:grid; grid-template-columns:9.9em 1fr 24px; gap:12px; width:100%;
+  min-height:58px; padding:13px 6px; border-top:1px solid #453c2c; text-align:left; font-size:16px;
+}
+#service-choices .topic { font-size:14px; color:#efbf65; font-weight:600 }
+#service-choices [data-service]::after { content:"→"; font:20px Arial; color:#efbf65; justify-self:end }
+#service-choices button:is(:hover,:focus-visible) { background:#2c2418; color:#ffdc9e }
+#service-choices [aria-pressed=true] { background:#241f16 }
+#service-choices [aria-pressed=true]::after { content:"✓" }
+#service-choices button:focus-visible { outline-color:#efbf65; outline-offset:-2px }
+#home-heading, .service-examples { display:grid; align-items:center }
+#home-heading { font-size:clamp(40px,3.9vw,56px); line-height:1.11 }
+#home-heading span, .service-examples p { grid-area:1/1 }
+#home-heading span[aria-hidden=true], .service-examples p[aria-hidden=true] { visibility:hidden }
+#service-answer {
+  margin:15px auto 24px; max-width:43em; line-height:1.5;
+  font-size:clamp(16px,1.3vw,19px);
+}
+#service-answer p { text-wrap:balance }
+.service-examples { max-width:33em; margin-inline:auto }
+.service-examples strong { color:#f6cb7c; font-weight:600 }
+.together { margin:1.15em auto 0; color:#f7f4ec; font-size:max(15px,.94em) }
+.together strong { display:block; color:#fff; font-weight:600 }
+
+/* The 321 overview. The two questions stay the same for every decision. */
+#planning-system { margin-bottom:16px; line-height:1.17; font-size:clamp(32px,3.6vw,50px); letter-spacing:-.03em }
+.discover-plan { color:var(--ink); text-decoration:none }
+.discover-plan em { font-weight:400; font-style:italic; color:var(--gold-deep) }
+.discover-plan svg { display:inline-block; width:.58em; height:.58em; color:var(--gold-deep); margin-left:.28em; vertical-align:.03em }
+.discover-plan span { white-space:nowrap }
+.discover-plan:is(:hover,:focus-visible) { text-decoration:underline; text-decoration-color:var(--gold); text-decoration-thickness:1px; text-underline-offset:.17em }
+.plan-question { font-size:clamp(17px,1.65vw,21px); line-height:1.5; max-width:34em; margin-inline:auto; text-wrap:balance }
+.plan-question em { font-style:normal; font-weight:500; color:var(--ink) }
+.system-parts {
+  display:grid; grid-template-columns:1.05fr .9fr 1.05fr; margin:30px auto 40px;
+  background:linear-gradient(100deg,#faf6ec,#fffcf7 52%,#faf6ec);
+  border-block:1px solid var(--line); padding:28px 0 32px;
+}
+.system-parts > div { padding-inline:clamp(14px,2.1vw,32px) }
+.system-parts > div + div { border-left:1px solid #dfceb3 }
+.system-parts h3 { margin:0 0 10px; font-size:clamp(21px,1.95vw,26px); line-height:1.2; letter-spacing:-.02em }
+.system-parts h3 span { display:block; margin-bottom:12px; color:var(--gold-deep); font:italic 400 clamp(52px,5.2vw,74px)/1 var(--serif) }
+.system-parts p { font-size:clamp(15px,1.25vw,17px); margin:0 auto; max-width:24em; line-height:1.6; text-wrap:pretty }
+#five-risks { font-size:clamp(24px,2.15vw,31px); letter-spacing:-.02em }
+.risk-overview .risk-list { margin-top:24px }
+@media (max-width:760px) {
+  #planning-system { font-size:clamp(25px,6.3vw,36px) }
+  .discover-plan span:first-child { display:block }
+  .system-parts { display:block; padding:2px 20px; margin:24px auto 30px; text-align:left }
+  .system-parts > div { position:relative; padding:20px 0 20px 54px }
+  .system-parts > div + div { border-left:0; border-top:1px solid #dfceb3 }
+  .system-parts h3 { margin-bottom:6px }
+  .system-parts h3 span { position:absolute; top:17px; left:0; width:36px; text-align:center; font-size:46px }
+  .system-parts p { max-width:none }
+  .plan-question { font-size:16px }
+}
+@media (max-width:450px) {
+  .service-examples strong { display:inline-block; max-width:100% }
+  .system-parts { padding-inline:14px }
+  .system-parts > div { padding-left:43px }
+  .system-parts h3 span { width:28px; font-size:40px }
+}
+.intro-team { --portrait:53px; margin-top:15px }
+.promise { margin-top:32px; font:400 clamp(22px,2.26vw,33px)/1.28 var(--serif); letter-spacing:-.025em; text-wrap:balance }
+.promise em { color:var(--gold-deep); white-space:nowrap }
+.conversation-links { display:flex; align-items:baseline; justify-content:center; flex-wrap:wrap; gap:8px 32px; margin-top:24px }
+.conversation-links .talk-link { margin:0 }
+.change-service { font-size:15px; color:#fbf5e8 }
+#conversation details { scroll-margin-top:110px }
+#questions-heading, #next-step-heading { max-width:26em; margin-inline:auto }
+.intro-page .call-topic { font-size:15px; margin:0 0 12px; color:var(--gold-deep); font-weight:600 }
+.intro-page .call-topic + h1 { font-size:clamp(36px,3.55vw,52px); text-wrap:pretty }
+
+@media (min-width:901px) and (max-height:810px) {
+  .intro-copy { padding-block:10px 17px }
+  .service-picker { margin-bottom:6px }
+  #home-heading { font-size:clamp(39px,3.45vw,48px) }
+  #service-answer { font-size:16px; margin-block:12px 20px; line-height:1.45 }
+  .intro-copy .btn { padding-block:14px }
+  .intro-team strong { font-size:15px }
+  .intro-team { margin-top:14px; --portrait:52px }
+}
+@media (max-width:900px) {
+  .intro-page .call-topic + h1 { font-size:clamp(32px,6vw,40px) }
+  .intro-page .call-topic { margin-bottom:6px }
+}
+@media (max-width:760px) {
+  .intro-copy { padding:10px 3.5% 20px }
+  #home-heading { font-size:clamp(21px,6.55vw,45px) }
+  #service-answer { max-width:35em; margin-block:12px 20px; padding-inline:1%; font-size:clamp(15px,3.9vw,16px) }
+  .intro-team { max-width:510px; margin-top:14px }
+}
+@media (max-width:660px) {
+  .conversation-links { flex-direction:column; align-items:center; gap:14px }
+  #service-choices [data-service] { grid-template-columns:1fr 22px; gap:3px 8px; padding:10px 6px; font-size:15px }
+  #service-choices [data-service]::after { grid-area:1/2/3/3 }
+  .service-top { margin-bottom:6px }
+}
+@media (max-width:535px) {
+  .promise em { display:block }
+  #service-answer { max-width:28em; line-height:1.45 }
+  .service-picker { margin-bottom:6px }
+  .intro-team { gap:10px; --portrait:43px }
+  .intro-team p { max-width:18em; font-size:13px }
+  .intro-team strong { font-size:14px }
+  .intro-copy .btn { padding-block:14px }
+  .service-picker .service-prompt { padding:11px 12px; gap:11px }
+  .picker-value { gap:10px; padding-left:11px }
+  .typing { left:11px }
+}
+@media (min-width:371px) and (max-width:389px) {
+  .service-picker .service-prompt { font-size:14px; padding-inline:8px }
+}
+@media (max-width:370px) {
+  .service-picker .service-prompt { flex-direction:column; gap:2px; padding:7px 20px }
+  .picker-value { padding-left:0; border:0 }
+  .typing { left:0 }
+  #service-answer { padding:0 }
+}
+@media (max-width:450px) and (max-height:700px) {
+  .intro-copy { padding-top:10px }
+  .service-picker { margin-bottom:4px }
+  #service-answer { margin-block:10px 15px; line-height:1.42 }
+}
