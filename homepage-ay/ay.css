@@ -237,7 +237,7 @@ body:has(#service-choices[open]) { overflow:hidden }
 /* The closing bell group and the founder's personal note. */
 .team-actions { display:flex; flex-wrap:wrap; gap:0 24px }
 .team-actions .text-link:last-child { color:var(--ink); font-weight:500 }
-.team-intro figcaption { margin-top:10px; color:#504a41; line-height:1.5; text-wrap:pretty }
+.team-intro figcaption { margin-top:8px; font-size:12.5px; color:#504a41; line-height:1.5; text-wrap:pretty }
 .advisors .mission-story { grid-template-columns:minmax(0,4fr) minmax(0,5fr) }
 .founder-portrait { justify-self:center; max-width:390px; text-align:center }
 .founder-portrait img { display:block; width:100%; height:auto; border-radius:20px }
@@ -320,10 +320,10 @@ body:has(#service-choices[open]) { overflow:hidden }
 
 /* Keep the promise, planner and call details together above the press logos. */
 .option-ay .mission-banner__message { border:0; padding-right:0 }
+.book-call { width:fit-content; max-width:100%; margin-inline:auto; text-align:center }
 .intro-team { gap:13px }
 .intro-team__portraits { gap:5px }
 .book-call .intro-team__portraits img:nth-child(n) { width:46px; height:46px; margin:0; opacity:1 }
-.book-call .reassure { margin:7px 0 0; font-size:15px; color:#fff }
 .media-band { padding-block:12px 14px }
 .media-band .eyebrow { margin-bottom:9px }
 .outlets { max-width:850px; margin:auto }
@@ -342,9 +342,8 @@ body:has(#service-choices[open]) { overflow:hidden }
 @media (max-width:720px) {
   .book-call .intro-team__portraits img:nth-child(n) { width:35px; height:35px }
   .intro-team__portraits { gap:3px }
-  .book-call .reassure { font-size:14px; text-wrap:balance }
   .intro-team { gap:10px }
-  #intro-details { max-width:235px; text-wrap:balance }
+  #intro-details { max-width:15.6em; text-wrap:balance }
   .intro-copy { padding-bottom:16px }
   .media-band { padding:10px 4% 14px }
   .outlets { gap:8px 2%; max-width:285px }
