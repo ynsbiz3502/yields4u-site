@@ -191,6 +191,8 @@
   }
 
   const picker = $('.service-picker');
+  const prompt = $('.service-prompt');
+  const dialog = $('#service-choices');
   const controls = [...picker.querySelectorAll('[data-service]')];
   const questions = [...$('#home-heading').children];
   const answers = [...$('#service-answer').children];
@@ -287,6 +289,7 @@
     toggle.querySelector('path').setAttribute('d', playing ?
       'M4 2h3v12H4zM10 2h3v12h-3z' : 'M4 1.5L14 8 4 14.5Z');
     $('#home-heading').setAttribute('aria-live', playing ? 'off' : 'polite');
+    $('.service-phrase').textContent = controls[index].dataset.phrase;
     for (const [i, button] of controls.entries()) {
       button.setAttribute('aria-pressed', String(i === index));
       questions[i].setAttribute('aria-hidden', String(i !== index));
@@ -308,8 +311,27 @@
     showQuestion();
   }
 
+  function pause() {
+    if (!playing) return;
+    playing = false;
+    showQuestion();
+  }
+
+  function openTopics() {
+    pause();
+    prompt.focus({preventScroll:true});
+    dialog.showModal();
+    controls[index].focus();
+  }
+
+  prompt.addEventListener('focus', pause);
+  prompt.addEventListener('click', openTopics);
+  $('.service-close').addEventListener('click', () => dialog.close());
   for (const button of controls) {
-    button.addEventListener('click', () => choose(button.dataset.service));
+    button.addEventListener('click', () => {
+      choose(button.dataset.service);
+      dialog.close();
+    });
   }
   toggle.addEventListener('click', () => {
     if (selection) choose(null);
@@ -318,12 +340,10 @@
       showQuestion();
     }
   });
-  change.addEventListener('click', () => controls[index].focus({preventScroll:true}));
-  picker.addEventListener('focusin', event => {
-    if (event.target !== toggle && playing) {
-      playing = false;
-      showQuestion();
-    }
+  change.addEventListener('click', event => {
+    event.preventDefault();
+    $('#welcome').scrollIntoView();
+    openTopics();
   });
   motion.addEventListener('change', () => {
     if (motion.matches) {
