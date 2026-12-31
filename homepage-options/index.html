@@ -201,6 +201,7 @@
   #ag h2 span { background:#75491f; color:#fff; }
   #ah h2 span { background:#29545c; color:#fff; }
   #ai h2 span { background:#543667; color:#fff; }
+  #at h2 span { background:#201912; color:#ffce75; }
   #as h2 span { background:#eabc5c; color:#0e0e0f; }
   #ar h2 span { background:#201912; color:#ffce75; }
   #aq h2 span { background:#eabc5c; color:#0e0e0f; }
@@ -224,7 +225,7 @@
   }
 </style>
 </head>
-<body data-show="as">
+<body data-show="at">
 <header>
   <div class="brand"><img src="/yields4u-site/assets/img/logo-full-name.png" alt="Yields For You"><h1>Homepage drafts</h1></div>
   <div class="tools">
@@ -234,6 +235,7 @@
     </div>
     <label class="sr" for="group">Choose drafts to compare</label>
     <select id="group">
+      <option value="as-at">AS + AT</option>
       <option value="ar-as">AR + AS</option>
       <option value="aq-ar">AQ + AR</option>
       <option value="ap-aq">AP + AQ</option>
@@ -658,21 +660,21 @@
       <option value="our-team">Mission and team</option>
       <option value="credibility">Credibility</option>
       <option value="four-goals" data-for="f g h i j k l m n o p q r">Four goals</option>
-      <option value="money-and-time" data-for="e f g h i j k l m n o p q r s t u v w x y z aa ab ac ad ae af ag ah ai aj ak al am an ao ap aq ar as">Money &amp; time</option>
+      <option value="money-and-time" data-for="e f g h i j k l m n o p q r s t u v w x y z aa ab ac ad ae af ag ah ai aj ak al am an ao ap aq ar as at">Money &amp; time</option>
       <option value="loved-ones" data-for="f g h i j k l m n o p q r">Loved ones</option>
       <option value="about-leibel">Leibel’s story</option>
       <option value="one-more-year" data-for="k l m n o p q r">One more year</option>
       <option value="already-retired" data-for="l m n o p q r">Already retired</option>
-      <option value="the-plan" data-for="f g h i j k l m n o p q r s t u v w x y z aa ab ac ad ae af ag ah ai aj ak al am an ao ap aq ar as">321 Plan</option>
+      <option value="the-plan" data-for="f g h i j k l m n o p q r s t u v w x y z aa ab ac ad ae af ag ah ai aj ak al am an ao ap aq ar as at">321 Plan</option>
       <option value="timing-risk" data-for="t u v w x y">Timing risk</option>
-      <option value="planning-system" data-for="o p q r s t u v w x y z aa ab ac ad ae af ag ah ai aj ak al am an ao ap aq ar as">321 breakdown</option>
+      <option value="planning-system" data-for="o p q r s t u v w x y z aa ab ac ad ae af ag ah ai aj ak al am an ao ap aq ar as at">321 breakdown</option>
       <option value="investment-goals" data-for="s t u v w x y">The 2 in 321</option>
       <option value="get-started">Five risks</option>
-      <option value="retirement-taxes" data-for="f j k l m n o p q r s t u v w x y z aa ab ac ad ae af ag ah ai aj ak al am an ao ap aq ar as">Taxes</option>
+      <option value="retirement-taxes" data-for="f j k l m n o p q r s t u v w x y z aa ab ac ad ae af ag ah ai aj ak al am an ao ap aq ar as at">Taxes</option>
       <option value="book-review" data-for="g h i">Book review</option>
-      <option value="decision" data-for="v w x y z aa ab ac ad ae af ag ah ai aj ak al am an ao ap aq ar as">The decision</option>
-      <option value="books" data-for="am an ao ap aq ar as">Books</option>
-      <option value="ways-to-work" data-for="ag ah ai aj ak al am an ao ap aq ar as">Services &amp; fees</option>
+      <option value="decision" data-for="v w x y z aa ab ac ad ae af ag ah ai aj ak al am an ao ap aq ar as at">The decision</option>
+      <option value="books" data-for="am an ao ap aq ar as at">Books</option>
+      <option value="ways-to-work" data-for="ag ah ai aj ak al am an ao ap aq ar as at">Services &amp; fees</option>
       <option value="how-long" data-for="al">How long we work together</option>
       <option value="second-opinion">Closing invitation</option>
       <option value="site-footer">Disclosures</option>
@@ -725,7 +727,8 @@
   <button data-show="ap" aria-label="Option AP" aria-pressed="false"><span>Option </span>AP</button>
   <button data-show="aq" aria-label="Option AQ" aria-pressed="false"><span>Option </span>AQ</button>
   <button data-show="ar" aria-label="Option AR" aria-pressed="false"><span>Option </span>AR</button>
-  <button data-show="as" aria-label="Option AS" aria-pressed="true"><span>Option </span>AS</button>
+  <button data-show="as" aria-label="Option AS" aria-pressed="false"><span>Option </span>AS</button>
+  <button data-show="at" aria-label="Option AT" aria-pressed="true"><span>Option </span>AT</button>
   <button type="button" id="more-drafts" aria-expanded="false" hidden>All drafts</button>
 </div>
 <main>
@@ -909,6 +912,10 @@
     <div class="bar"><h2><span>AS</span>Why we developed 321</h2><a href="/yields4u-site/homepage-as/" target="_blank" rel="noopener" aria-label="Open Option AS in a new tab"><span>Full page </span>↗</a></div>
     <div class="view"><iframe title="Option AS, why we developed 321" data-src="/yields4u-site/homepage-as/?pair=1&amp;v=1"></iframe></div>
   </article>
+  <article id="at">
+    <div class="bar"><h2><span>AT</span>Decide together</h2><a href="/yields4u-site/homepage-at/" target="_blank" rel="noopener" aria-label="Open Option AT in a new tab"><span>Full page </span>↗</a></div>
+    <div class="view"><iframe title="Option AT, decide together" data-src="/yields4u-site/homepage-at/?pair=1&amp;v=1"></iframe></div>
+  </article>
 </main>
 <script>
   const body = document.body, frames = [...document.querySelectorAll('iframe')];
@@ -922,7 +929,7 @@
     return value.includes('-') ? value.split('-') : [...value];
   }
   const requested = ['plans','all-steps'].includes(params.get('group')) ? null : params.get('group');
-  group.value = [...group.options].some(o=>o.value===requested) ? requested : 'ar-as';
+  group.value = [...group.options].some(o=>o.value===requested) ? requested : 'as-at';
   // On phones show the newer member of a requested pair, with both drafts a tap away.
   if (requested && group.value === requested) {
     body.dataset.show = members(requested).at(-1);
@@ -963,17 +970,17 @@
   const nearby = {'books':'decision','how-long':'ways-to-work','ways-to-work':'decision','decision':'get-started','timing-risk':'the-plan','investment-goals':'the-plan','planning-system':'the-plan','one-question':'conversation','already-retired':'one-more-year','one-more-year':'the-plan','four-goals':'our-team','money-and-time':'conversation','loved-ones':'credibility','the-plan':'get-started','retirement-taxes':'get-started','book-review':'about-leibel'};
   const compact = {'conversation':'money-and-time','get-started':'the-plan','retirement-taxes':'four-goals','our-team':'welcome'};
   function target(doc,id) {
-    if (doc.body?.matches('.option-z,.option-aa,.option-ab,.option-ac,.option-ad,.option-ae,.option-af,.option-ag,.option-an,.option-ao,.option-ap,.option-aq,.option-ar,.option-as')) {
+    if (doc.body?.matches('.option-z,.option-aa,.option-ab,.option-ac,.option-ad,.option-ae,.option-af,.option-ag,.option-an,.option-ao,.option-ap,.option-aq,.option-ar,.option-as,.option-at')) {
       id = ({'get-started':'five-risks','investment-goals':'planning-system','timing-risk':'the-plan'})[id] || id;
     }
-    if (id === 'retirement-taxes' && doc.body?.matches('.option-aq,.option-ar,.option-as') && !doc.getElementById(id)) id = 'conversation';
+    if (id === 'retirement-taxes' && doc.body?.matches('.option-aq,.option-ar,.option-as,.option-at') && !doc.getElementById(id)) id = 'conversation';
     if (id === 'investment-goals' && doc.body?.matches('.option-y')) id = 'two-questions';
     if (id === 'get-started' && doc.body?.matches('.option-v,.option-w,.option-x,.option-y')) id = 'annual-stress-test';
-    if (doc.body?.matches('.option-s,.option-t,.option-u,.option-v,.option-w,.option-x,.option-y,.option-z,.option-aa,.option-ab,.option-ac,.option-ad,.option-ae,.option-af,.option-ag,.option-an,.option-ao,.option-ap,.option-aq,.option-ar,.option-as')) {
+    if (doc.body?.matches('.option-s,.option-t,.option-u,.option-v,.option-w,.option-x,.option-y,.option-z,.option-aa,.option-ab,.option-ac,.option-ad,.option-ae,.option-af,.option-ag,.option-an,.option-ao,.option-ap,.option-aq,.option-ar,.option-as,.option-at')) {
       id = ({'one-question':'conversation','four-goals':'welcome','loved-ones':'money-and-time',
         'one-more-year':'conversation','already-retired':'conversation'})[id] || id;
     }
-    if (doc.body?.matches('.option-ad,.option-ae,.option-af,.option-ag,.option-an,.option-ao,.option-ap,.option-aq,.option-ar,.option-as') && ['the-plan','money-and-time'].includes(id)) id = 'planning-system';
+    if (doc.body?.matches('.option-ad,.option-ae,.option-af,.option-ag,.option-an,.option-ao,.option-ap,.option-aq,.option-ar,.option-as,.option-at') && ['the-plan','money-and-time'].includes(id)) id = 'planning-system';
     if ((id === 'one-question' || id === 'already-retired') && !doc.getElementById(id)) id = nearby[id];
     if ((id === 'one-more-year' || id === 'planning-system') && !doc.getElementById(id)) id = 'the-plan';
     if (doc.body?.matches('.option-g') || (doc.body?.matches('.option-h,.option-i') && id !== 'our-team')) id = compact[id] || id;
@@ -1048,7 +1055,7 @@
     frame.addEventListener('load',()=> {
       if (!frame.contentDocument?.querySelector('header')) return;
       // Keep the visitor’s chosen topic when opening the full page.
-      if (frame.closest('#aq,#ar,#as')) {
+      if (frame.closest('#aq,#ar,#as,#at')) {
         const doc = frame.contentDocument;
         const full = frame.closest('article').querySelector('.bar a');
         const syncTopic = () => { full.href = doc.querySelector('.site-header__logo').href; };
