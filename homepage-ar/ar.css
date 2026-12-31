@@ -13,10 +13,10 @@
   padding:0; min-height:44px; min-width:44px; line-height:1.4;
 }
 .service-picker .service-prompt {
-  gap:16px; padding:11px 18px; border:1px solid #c4964c; border-radius:12px;
+  gap:16px; padding:12px 19px; border-radius:12px;
   background:linear-gradient(112deg,#211d17,#181610); font-weight:500;
 }
-.service-prompt:is(:hover,:focus-visible) { border-color:#ffd586; background:#30271a }
+.service-prompt:is(:hover,:focus-visible) { background:#30271a }
 .picker-label { font-size:.95em }
 .picker-value {
   display:inline-flex; align-items:center; justify-content:space-between; gap:14px;
