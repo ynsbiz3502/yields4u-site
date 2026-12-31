@@ -606,7 +606,8 @@
       for (const row of group.querySelectorAll('details:not(:first-child)')) row.hidden = !full;
     }
     browse.setAttribute('aria-expanded', String(expanded));
-    browse.textContent = expanded ? 'Show one question per topic' : 'See all 28 questions';
+    browse.textContent = expanded ? 'View fewer questions' : 'View more questions';
+    browse.setAttribute('aria-label', expanded ? 'View fewer questions, one per topic' : 'View more questions, show all 28');
   }
 
   function updateAddress(key, slug) {
@@ -653,9 +654,20 @@
     });
   }
   browse.addEventListener('click', () => {
+    const firstNew = rows.find(row => row.hidden);
+    const top = browse.getBoundingClientRect().top;
     expanded = !expanded;
     if (!expanded) for (const row of rows) row.open = false;
     displayGroups(null);
+    if (expanded && firstNew) {
+      // The extra rows appear above this control, grouped by topic.
+      firstNew.querySelector('summary').focus({preventScroll:true});
+      const first = firstNew.parentElement.firstElementChild;
+      const target = first === rows[0] && innerHeight >= 540 ? $('#conversation') : first;
+      target.scrollIntoView({block:'start', behavior:'instant'});
+    } else {
+      window.scrollBy({top:browse.getBoundingClientRect().top - top, behavior:'instant'});
+    }
   });
 
   function openQuestions() {

@@ -100,53 +100,84 @@ body:has(#service-choices[open]) { overflow:hidden }
 .conversation-links { display:flex; align-items:baseline; justify-content:center; flex-wrap:wrap; gap:8px 32px; margin-top:24px }
 .conversation-links .talk-link { margin:0 }
 
-/* The seven starting questions expand in place. */
-#conversation { text-align:center; padding-block:clamp(32px,3.6vw,52px) }
+/* Make the topic and its first question one native disclosure. */
+#conversation { text-align:center; padding-block:clamp(28px,3.4vw,48px) }
 #conversation #questions-heading { max-width:none; margin:0 auto; text-wrap:balance; letter-spacing:-.025em }
 #conversation #questions-heading em { color:#efbd65; font-style:italic; font-weight:400 }
-#browse-questions {
-  color:#f0bc61; background:none; border:0; padding:10px 6px; font-weight:500;
-  font-size:clamp(15px,1.1vw,17px); min-height:44px; margin:4px auto 10px;
-  text-decoration:underline; text-decoration-color:#987242; text-underline-offset:4px;
+.question-directory {
+  --topic-width:clamp(246px,24vw,300px);
+  --rule:1px solid #453c31;
+  max-width:1040px; margin:clamp(20px,2.25vw,32px) auto 0;
+  text-align:left; border-bottom:var(--rule);
 }
-.question-directory { max-width:1040px; margin:0 auto; text-align:left; border-bottom:1px solid #4c4031 }
-.question-group {
-  display:grid; grid-template-columns:minmax(170px,28%) minmax(0,1fr); column-gap:clamp(18px,3vw,42px);
-  border-top:1px solid #4c4031; align-items:start; padding-inline:clamp(0px,1vw,14px);
-}
-.question-group h3 {
-  color:#efbd65; font:600 clamp(19px,1.5vw,22px)/1.28 var(--serif); margin:0;
-  padding:17px 0; text-wrap:balance; letter-spacing:-.012em;
-}
-.question-directory details { scroll-margin-top:115px }
-.question-directory details + details { border-top:1px solid #38312a }
+.question-group { border-top:var(--rule) }
+.question-directory details, #browse-questions { scroll-margin-top:115px }
+.question-directory details + details { border-top:1px solid #35302a; margin-left:var(--topic-width) }
 .question-directory summary {
-  display:flex; gap:18px; align-items:center; justify-content:space-between; min-height:56px;
-  padding:16px 0; font-size:clamp(16px,1.3vw,19px); font-weight:500; line-height:1.48;
-  color:#fffaf2; text-align:left; text-wrap:pretty;
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  min-height:62px; padding:14px 0; text-align:left;
+  font-size:clamp(16px,1.28vw,18px); font-weight:500; line-height:1.45;
+  color:#fffcf6; cursor:pointer; text-wrap:pretty;
 }
+.question-directory summary h3 {
+  display:grid; align-items:center; grid-template-columns:var(--topic-width) minmax(0,1fr);
+  flex:1; margin:0; color:inherit; font:inherit; letter-spacing:inherit;
+}
+.question-topic { color:#efbd65; font:600 clamp(17px,1.4vw,20px)/1.35 var(--serif); padding-right:18px }
 .question-directory summary::after {
-  content:""; height:18px; flex:0 0 18px;
-  background:linear-gradient(#f0bc61,#f0bc61) center/16px 2px no-repeat,
-             linear-gradient(#f0bc61,#f0bc61) center/2px 16px no-repeat;
+  content:""; flex:0 0 32px; width:32px; height:32px;
+  border-radius:50%; border:1px solid #765e37; color:#f2bf69;
+  background:linear-gradient(currentColor,currentColor) center/14px 2px no-repeat,
+             linear-gradient(currentColor,currentColor) center/2px 14px no-repeat;
 }
-.question-directory details[open] summary { padding-bottom:8px; color:#f6c56f }
-.question-directory details[open] summary::after { background-size:16px 2px,0 0 }
-.question-directory summary:hover,#browse-questions:hover,.question-answer a:hover { color:#ffdf9e }
-.question-answer { margin:0 24px 8px 0; max-width:42em }
-#conversation .question-answer p { margin:0; font-size:clamp(16px,1.2vw,18px); line-height:1.6; text-align:left; color:#f6efe6; text-wrap:pretty }
+.question-directory summary:is(:hover,:focus-visible)::after,
+.question-directory details[open] summary::after {
+  background-color:#f2bf69; border-color:#f2bf69; color:#19130b;
+}
+.question-directory details[open] summary { padding-bottom:8px }
+.question-directory details[open] summary::after { background-size:14px 2px,0 0 }
+.question-directory summary:focus-visible,#browse-questions:focus-visible { outline:2px solid #f2bf69; outline-offset:3px }
+.question-answer { margin:0 42px 10px 0; max-width:42em }
+.question-directory details:first-child .question-answer { margin-left:var(--topic-width) }
+#conversation .question-answer p { margin:0; font-size:clamp(16px,1.2vw,18px); line-height:1.6; text-align:left; color:#eee7de; text-wrap:pretty }
 .question-answer a { display:inline-flex; align-items:center; color:#f0bc61; font-size:16px; min-height:44px; font-weight:500; text-underline-offset:4px }
-#conversation .conversation-links { margin-top:22px }
+#browse-questions {
+  display:inline-flex; align-items:center; justify-content:center; gap:12px;
+  color:#f5c26c; background:none; border:0; padding:10px 8px; font-weight:500;
+  font-size:16px; min-height:44px; margin:9px auto 0; cursor:pointer;
+}
+#browse-questions[hidden] { display:none }
+#browse-questions::after {
+  content:""; width:9px; height:9px; border:solid currentColor; border-width:0 2px 2px 0;
+  transform:translateY(-2px) rotate(45deg);
+}
+#browse-questions[aria-expanded=true]::after { transform:translateY(2px) rotate(225deg) }
+#browse-questions:hover,.question-answer a:hover { color:#ffdf9e; text-decoration:underline; text-underline-offset:4px }
+#conversation .conversation-links { margin-top:16px }
 @media (scripting:enabled) {
   .question-directory:not(.ready) details + details { display:none }
 }
-@media (max-width:760px) {
-  .question-group { display:block; padding-inline:0 }
-  .question-group h3 { padding:15px 0 0; font-size:19px }
-  .question-directory summary { gap:12px; padding:13px 0; min-height:48px }
-  .question-directory details:first-child summary { padding-top:5px }
+@media (max-width:959px) {
+  .question-directory { --topic-width:0px; max-width:700px }
+  .question-directory summary h3 { display:block }
+  .question-topic { display:block; font:500 14px/1.45 "Poppins",sans-serif; margin-bottom:3px; padding-right:0 }
+  .question-directory summary { padding:12px 0; min-height:54px }
+}
+@media (max-width:660px) {
+  .question-directory summary { gap:10px; padding:14px 0 }
+  .question-directory summary::after { width:28px; height:28px; flex-basis:28px }
   .question-answer { margin-right:4px }
   #conversation .conversation-links { flex-direction:column; gap:14px }
+}
+.call-info .intro-team__portraits { display:flex; flex-shrink:0; align-items:center; padding-left:2px }
+.call-info .intro-team__portraits img {
+  width:clamp(36px,3.65vw,50px); height:auto; aspect-ratio:1; object-fit:cover;
+  border:2px solid #faf6ee; outline:1px solid #ba7f22; outline-offset:0;
+}
+.call-info .intro-team__portraits img + img { margin-left:-9px }
+.call-info .host { text-wrap:pretty; gap:12px }
+@media (max-width:400px) {
+  .call-info .host { flex-direction:column; align-items:flex-start; gap:10px }
 }
 #questions-heading, #next-step-heading { max-width:26em; margin-inline:auto }
 .intro-page .call-topic { font-size:15px; margin:0 0 12px; color:var(--gold-deep); font-weight:600 }
