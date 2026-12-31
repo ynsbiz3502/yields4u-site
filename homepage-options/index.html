@@ -934,7 +934,7 @@
   </article>
   <article id="aw">
     <div class="bar"><h2><span>AW</span>One decision at a time</h2><a href="/yields4u-site/homepage-aw/" target="_blank" rel="noopener" aria-label="Open Option AW in a new tab"><span>Full page </span>↗</a></div>
-    <div class="view"><iframe title="Option AW, one decision at a time" data-src="/yields4u-site/homepage-aw/?pair=1&amp;v=1"></iframe></div>
+    <div class="view"><iframe title="Option AW, one decision at a time" data-src="/yields4u-site/homepage-aw/?pair=1&amp;v=2"></iframe></div>
   </article>
 </main>
 <script>
@@ -1091,7 +1091,7 @@
         const syncTopic = event => {
           const logo = doc.querySelector('.site-header__logo');
           if (logo) full.href = logo.href;
-          if (group.value !== 'av-aw' || !event?.target.closest('[data-service], .tax-shortcut')) return;
+          if (group.value !== 'av-aw' || !event?.target.closest('[data-service]')) return;
           // In this pair, choosing a topic once shows the same decision in both drafts.
           const topic = new URL(doc.URL).searchParams.get('service');
           if (!topic) return;

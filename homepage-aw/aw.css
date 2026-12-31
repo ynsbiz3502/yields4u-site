@@ -222,12 +222,8 @@ body:has(#service-choices[open]) { overflow:hidden }
   .founder-portrait .supervision { grid-column:1 / -1; margin:4px 0 0; line-height:1.5 }
 }
 
-/* One quiet shortcut beside the topic picker. */
-.service-picker { gap:0; margin-bottom:14px }
-.service-picker .service-prompt { padding-inline:12px; border-radius:5px }
-.service-picker .tax-shortcut { color:#ffca6f; padding-inline:10px; font-weight:500; text-decoration:underline; text-underline-offset:5px; text-decoration-color:#ae853f }
-.service-picker .tax-shortcut:hover, .service-prompt:hover .picker-value { color:#ffdf9e }
-#service-choices [data-service] { grid-template-columns:11.5em 1fr 24px }
+.service-prompt:hover .picker-value { color:#ffdf9e }
+#service-choices [data-service] { grid-template-columns:12.5em 1fr 24px }
 .service-examples { max-width:36em }
 .service-examples strong { font-weight:500; color:#ffdb99; display:inline }
 .together { margin-top:.85em }
@@ -262,22 +258,11 @@ body:has(#service-choices[open]) { overflow:hidden }
 @media (max-width:660px) {
  #service-choices [data-service] { grid-template-columns:1fr 22px }
  .intro-team { max-width:370px }
- .service-picker { margin-bottom:12px }
- .service-picker .service-prompt { padding-inline:5px; gap:10px }
- .service-picker .tax-shortcut { padding-inline:8px }
- .picker-value { padding-left:10px; gap:8px }
- .typing { left:10px }
  .service-examples { max-width:30em }
  .follow-up .column,.work .column { text-align:left }
  .work-actions { justify-content:flex-start }
 }
 @media (max-width:510px) {
- .service-picker { position:relative; padding-top:23px; margin-bottom:9px }
- .service-picker .service-prompt { position:static; padding:0 12px; flex-direction:row }
- .picker-label { position:absolute; inset:0 0 auto; display:block; width:fit-content; margin:auto; color:#fffcf4 }
- .picker-value, .typing { border-left:0; padding-left:0; left:0 }
- .service-picker .tax-shortcut { padding:0 12px; position:relative }
- .tax-shortcut::before { content:""; width:1px; height:18px; background:#776039; position:absolute; left:0 }
  .system-promise { text-wrap:pretty }
  #home-heading { font-size:clamp(20px,6.25vw,31px) }
  #service-answer { margin:11px auto 18px }

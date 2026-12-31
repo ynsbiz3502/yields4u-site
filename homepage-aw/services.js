@@ -248,7 +248,6 @@
 
   const picker = $('.service-picker');
   const prompt = $('.service-prompt');
-  const shortcut = $('.tax-shortcut');
   const dialog = $('#service-choices');
   const phrase = $('.service-phrase');
   const typing = $('.typing');
@@ -359,9 +358,6 @@
 
   function showQuestion() {
     phrase.textContent = controls[index].dataset.phrase;
-    const taxes = controls[index].dataset.service === 'taxes';
-    shortcut.textContent = taxes ? 'Retirement' : 'Taxes';
-    shortcut.setAttribute('aria-label', taxes ? 'Show retirement questions' : 'Show questions about taxes and Roth conversions');
     for (const [i, button] of controls.entries()) {
       button.setAttribute('aria-pressed', String(i === index));
       questions[i].setAttribute('aria-hidden', String(i !== index));
@@ -398,10 +394,6 @@
     button.addEventListener('click', () => choose(button.dataset.service));
   }
   prompt.addEventListener('click', openQuestions);
-  shortcut.addEventListener('click', () => {
-    finishTyping();
-    choose(selection === 'taxes' ? 'retirement-planning' : 'taxes');
-  });
   $('.service-close').addEventListener('click', () => dialog.close());
   change.addEventListener('click', event => {
     event.preventDefault();

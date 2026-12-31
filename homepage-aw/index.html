@@ -16,7 +16,7 @@
 <link rel="icon" type="image/png" href="/yields4u-site/assets/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="/yields4u-site/homepage-aw/services.js?v=1" as="script">
+<link rel="preload" href="/yields4u-site/homepage-aw/services.js?v=2" as="script">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&amp;family=Poppins:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="/yields4u-site/homepage-an/an.css?v=gold1">
 <link rel="stylesheet" href="/yields4u-site/homepage-ao/ao.css?v=1">
@@ -24,7 +24,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FinancialService", "name": "Yields For You, LLC", "url": "https://yields4u.com", "logo": "https://ynsbiz3502.github.io/yields4u-site/assets/img/logo-full-name.png", "email": "hello@yields4u.com", "founder": {"@type": "Person", "name": "Leibel Sternbach"}, "areaServed": "US"}</script>
 <script defer src="/yields4u-site/homepage-options/navigation.js?v=0d6d2674"></script>
 <link rel="stylesheet" href="/yields4u-site/homepage-options/advisor-story.css?v=1">
-<link rel="stylesheet" href="/yields4u-site/homepage-aw/aw.css?v=1">
+<link rel="stylesheet" href="/yields4u-site/homepage-aw/aw.css?v=2">
 </head>
 <body class="option-aw">
 <a class="skip" href="#main">Skip to content</a>
@@ -81,7 +81,6 @@
           <svg aria-hidden="true" viewBox="0 0 14 8" width="12" height="8" fill="none"><path d="m1 1 6 6 6-6" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
         </span>
       </button>
-      <button type="button" class="tax-shortcut" aria-label="Show questions about taxes and Roth conversions">Taxes</button>
       <dialog id="service-choices" aria-labelledby="service-title" closedby="any">
         <div class="service-top">
           <h2 id="service-title">What’s on your mind?</h2>
@@ -90,8 +89,8 @@
           </button>
         </div>
         <button type="button" data-service="retirement-planning" data-phrase="My retirement">Retirement Planning</button>
+        <button type="button" data-service="taxes" data-phrase="My taxes">Taxes &amp; Roth Conversions</button>
         <button type="button" data-service="investments" data-phrase="My investments">Investments</button>
-        <button type="button" data-service="taxes" data-phrase="My taxes">Taxes &amp; Roth</button>
         <button type="button" data-service="income" data-phrase="My income">Income</button>
         <button type="button" data-service="insurance" data-phrase="My insurance">Life insurance &amp; annuities</button>
         <button type="button" data-service="health" data-phrase="Paying for care">Paying for care</button>
@@ -100,8 +99,8 @@
     </div>
     <h1 id="home-heading" aria-live="polite" aria-atomic="true">
       <span>Will my money last <em>if I live the way I want to?</em></span>
-      <span aria-hidden="true">If the market drops, <em>will I have to cut back?</em></span>
       <span aria-hidden="true">Is a Roth conversion <em>worth it for me?</em></span>
+      <span aria-hidden="true">If the market drops, <em>will I have to cut back?</em></span>
       <span aria-hidden="true">How much can I spend <em>and still be okay later?</em></span>
       <span aria-hidden="true">Do I really need <em>an annuity?</em></span>
       <span aria-hidden="true">If I need help at home, <em>how will I pay for it?</em></span>
@@ -110,8 +109,8 @@
     <div class="lead" id="service-answer">
       <div class="service-examples" aria-live="polite" aria-atomic="true">
         <p>Tell us what you’d like to do. We’ll look at what your income covers after taxes and how long your savings could cover the rest.</p>
-        <p aria-hidden="true">We’ll show you how long you could pay your bills without selling stocks at a loss. Then we’ll look at what you’d give up by keeping more in cash.</p>
         <p aria-hidden="true">We’ll compare the tax you’d pay now with what you might save later. <strong>Sometimes the answer is to leave your IRA alone.</strong></p>
+        <p aria-hidden="true">We’ll show you how long you could pay your bills without selling stocks at a loss. Then we’ll look at what you’d give up by keeping more in cash.</p>
         <p aria-hidden="true">We’ll start with what you want in your checking account after taxes. Then we’ll compare ways to get it there and see how long each could last.</p>
         <p aria-hidden="true">We’ll compare the monthly check you’d get with what you could draw from savings. How much of your money could you still get to if you needed it?</p>
         <p aria-hidden="true">Tell us what you’d like to keep doing on your own. We’ll look at what help could cost and what you’d have left for everyday bills.</p>
@@ -152,9 +151,9 @@
   <p class="assurance">Whether you manage your own money or work with an advisor, who’s looking at your income, investments and taxes together?</p>
   <div class="questions" id="service-questions">
     <details name="service-question"><summary><span><strong class="question-topic">Retirement date</strong> Would working one more year make much difference?</span></summary><p>We’d compare the income you’d have if you retired now with what another year of work could add. Then we’d ask what you’d do with that year if you had it to yourself.</p></details>
+    <details name="service-question" id="retirement-taxes"><summary><span><strong class="question-topic">Taxes &amp; Roth Conversions</strong> Is a Roth conversion worth it for me?</span></summary><p>We’d compare the tax you’d pay today with what you might pay later if you left the money where it is. Then we’d look at what changes if your tax rate goes up or down.</p></details>
     <details name="service-question"><summary><span><strong class="question-topic">Retirement spending</strong> I’m retired. Am I spending too much? Or too little?</span></summary><p>What have you been putting off? We’d compare doing it this year with waiting, including what you might miss by waiting.</p></details>
     <details name="service-question"><summary><span><strong class="question-topic">Social Security</strong> Should I claim my benefits now or wait?</span></summary><p>If you wait, which account would pay your bills in the meantime? We’d look at what you’d need to withdraw and what that might mean for your taxes.</p></details>
-    <details name="service-question" id="retirement-taxes"><summary><span><strong class="question-topic">Roth conversions</strong> Is a Roth conversion worth it for me?</span></summary><p>We’d compare the tax you’d pay today with what you might pay later if you left the money where it is. Then we’d look at what changes if your tax rate goes up or down.</p></details>
     <details name="service-question"><summary><span><strong class="question-topic">Care at home</strong> How would I pay for help if I needed it?</span></summary><p>What kind of help would let you stay in your home? We’d look at how much your income could cover and where the rest could come from.</p></details>
     <details name="service-question" id="family-heading"><summary><span><strong class="question-topic">Loved ones</strong> Will the people I love be okay when I’m gone?</span></summary><p>We’d start with who counts on you today. What bills would they still have? Which income would stop? And would they know where to find what they need?</p></details>
   </div>
@@ -410,7 +409,7 @@
     </section>
   </div>
 </footer>
-<script src="/yields4u-site/homepage-aw/services.js?v=1"></script>
+<script src="/yields4u-site/homepage-aw/services.js?v=2"></script>
 <script src="/yields4u-site/assets/js/visits.js?v=fbdbb9ee"></script>
 <script>
   (function () {
