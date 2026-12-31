@@ -86,25 +86,25 @@
       resource: ['the-321-retirement-plan/#buckets', 'See where retirement income can come from']
     },
     insurance: {
-      subject: 'your coverage',
-      heading: ['What did you want to protect', 'when you bought the policy?'],
+      subject: 'life insurance or annuities',
+      heading: ['What would you like', 'to be sure of?'],
       questions: [
-        ['Do I still need life insurance after I retire?', 'Who would have a bill to pay or income to replace if you died? We’d start there and compare that need with what you already have set aside.'],
-        ['What if my premiums keep going up?', 'We’d look at the cost in your retirement budget, what the policy covers and what you’d have to pay yourself if the coverage changed.'],
-        ['What should I ask before I change a policy?', 'We’d help you identify what you might give up and which costs or limits you’d want the insurer to confirm in writing.'],
-        ['Will you try to sell me a policy?', 'No. We don’t sell or solicit insurance products. We can help you think through how the coverage you have fits your retirement plan.']
+        ['Would my family have enough if I died?', 'We’d look at which bills would still come due, which income would stop and how much your savings and any life insurance could cover.'],
+        ['Do I still need the life insurance I bought years ago?', 'Think back to why you bought it. Who depends on you today? We’d compare what it costs to keep the policy with what it still protects.'],
+        ['Would an annuity help cover my monthly bills?', 'We’d start with the bills your regular income doesn’t cover. Then we’d compare an annuity with taking that money from savings each month.'],
+        ['I already have an annuity. Should I keep it?', 'We’d look at what your contract promises, when you can get to your money and what you might pay or give up if you made a change.']
       ],
-      plan: ['The mortgage is paid off.', 'Has the job of your policy changed?'],
-      story: 'Maybe you bought life insurance so someone could stay in the house. The mortgage is gone. The property taxes, repairs and other bills are still there.',
-      test: 'We’d look at the bills and the income that would remain. Then we’d consider what happens if those costs rise more than you expect.',
+      plan: ['What do you want', 'your money to do for you?'],
+      story: 'Maybe you want to know you can pay the bills for as long as you live. Maybe you want to know someone you love can pay them after you’re gone.',
+      test: 'We’d look at what you already have in place. Then we’d see what a change would mean for you and your family, and ask two questions.',
       guide: ['#two-questions', 'See how we compare two possible outcomes'],
-      team: ['You can ask about a policy', 'without a sales pitch.'],
-      bridge: ['Your policy tells you what it covers. The question you may still have is,', '“Would I buy this same coverage today?”'],
-      close: ['Let’s talk about', 'what you want to protect.'],
-      invitation: 'Tell us what’s changed since you bought your policy. We can start there. We don’t sell insurance.',
-      start: 'Tell us what prompted you to take another look at your coverage. We don’t sell insurance. You don’t need your policy in front of you for this call.',
-      ongoing: 'As your needs change, we can revisit how premiums and the costs you cover yourself fit into your retirement budget.',
-      resource: ['retirement-risks/#unexpected', 'Explore planning for unexpected expenses']
+      team: ['We don’t sell life insurance', 'or annuities.'],
+      bridge: ['You can understand exactly how a policy or an annuity works and still wonder,', '“Does it make sense for me?”'],
+      close: ['Want a second opinion', 'before you decide?'],
+      invitation: 'Maybe someone recommended an annuity. Maybe you’re wondering whether to keep your life insurance. Tell us what’s giving you pause.',
+      start: 'Tell us what prompted your question, whether it’s about something you own or something you’ve been offered. We don’t sell life insurance or annuities.',
+      ongoing: 'As your income or family needs change, we can revisit how your life insurance or annuity fits into your plan.',
+      resource: ['retirement-risks/#longevity', 'Explore how to plan for a longer retirement']
     },
     health: {
       subject: 'paying for care',
