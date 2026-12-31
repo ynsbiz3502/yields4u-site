@@ -23,6 +23,12 @@
   opacity:0; transition:opacity .16s ease; user-select:none; pointer-events:none;
 }
 #service-answer p[aria-hidden=true] { visibility:hidden }
+#service-answer p { text-wrap:balance }
+#service-answer strong { font-weight:600 }
+#service-answer p > strong { display:inline-block }
+@media (min-width:570px) {
+  #service-answer p > span { display:block }
+}
 .hero-rule { width:60px; height:1px; margin:clamp(16px,1.5vw,24px) auto; background:#b78b44 }
 .promise { font:400 clamp(22px,2.26vw,33px)/1.28 var(--serif); letter-spacing:-.025em; text-wrap:balance }
 .promise em { color:#efbf65; white-space:nowrap }
@@ -79,6 +85,11 @@
   .service-picker { margin-bottom:10px; row-gap:0 }
   .hero-rule { margin-block:12px }
   #service-answer { font-size:14px; margin-block:9px 14px; line-height:1.45 }
+}
+@media (max-width:355px) and (max-height:600px) {
+  .service-picker { margin-bottom:6px }
+  .hero-rule { margin-block:8px }
+  #service-answer { margin-block:6px 10px }
 }
 @media (prefers-reduced-motion:reduce) {
   #home-heading span, #home-heading span[aria-hidden=true] { transition:none }
