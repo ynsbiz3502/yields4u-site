@@ -19,8 +19,13 @@
 }
 #planning-system em { font-style:italic; font-weight:400; color:var(--gold-deep) }
 #planning-system span { white-space:nowrap }
-.system-promise, #five-risks { max-width:38em; margin-inline:auto; text-wrap:balance }
-#five-risks { margin-top:14px }
+#planning-system .system-origin {
+  display:block; margin-bottom:7px; color:var(--gold-deep);
+  font:400 clamp(18px,2.1vw,24px)/1.3 var(--serif); letter-spacing:0; white-space:normal;
+}
+.system-reason, .system-promise, #five-risks { max-width:38em; margin-inline:auto; text-wrap:balance }
+.system-reason { max-width:31em }
+.system-promise, #five-risks { margin-top:14px }
 .risk-overview .risk-list { margin-top:24px }
 #decision {
   display:flex; flex-direction:column; align-items:center; gap:6px;
@@ -31,7 +36,7 @@
 }
 @media (max-width:760px) {
   #planning-system { font-size:clamp(25px,6.3vw,36px) }
-  #planning-system span:first-child { display:block }
+  #planning-system .system-origin + span { display:block }
 }
 @media (max-width:680px) {
   #planning-system { scroll-margin-top:70px }
@@ -67,6 +72,7 @@
 #conversation { text-align:center; background:#faf7f1; color:#201c17; max-width:1160px; padding-block:24px; margin-top:20px }
 #conversation #questions-heading { max-width:none; margin:0 auto; text-wrap:balance; letter-spacing:-.025em }
 #conversation #questions-heading em { color:#884f0b; font-style:italic; font-weight:400 }
+#conversation .questions-intro { max-width:36em; margin:12px auto 0; line-height:1.55; text-wrap:balance }
 .question-directory {
   --topic-width:clamp(246px,24vw,300px);
   --rule:1px solid #dbcfbb;
@@ -247,7 +253,7 @@
  .work-actions { justify-content:flex-start }
 }
 @media (max-width:510px) {
- .system-promise, #five-risks { text-wrap:pretty }
+ #conversation .questions-intro, .system-reason, .system-promise, #five-risks { text-wrap:pretty }
  #home-heading { font-size:clamp(23px,7vw,34px) }
  #service-answer { margin:11px auto 18px }
  #learn { flex-direction:column; gap:0; align-items:center }
@@ -262,7 +268,7 @@
 .media-band { padding-block:12px 14px }
 .media-band .eyebrow { margin-bottom:9px }
 .outlets { max-width:850px; margin:auto }
-#conversation .eyebrow, #conversation a.talk-link { color:#884f0b }
+#conversation a.talk-link { color:#884f0b }
 #conversation #questions-heading, #conversation .call-info-link { color:#1b1917 }
 #conversation summary:hover h3 { color:#704007 }
 #conversation a:focus-visible { outline:2px solid #884f0b; outline-offset:3px }
@@ -280,7 +286,7 @@
   .outlets { gap:8px 2%; max-width:285px }
   .media-band .eyebrow { margin-bottom:8px; font-size:12px }
   #conversation { margin-top:14px; padding-block:19px }
-  #conversation .eyebrow { margin-bottom:9px; font-size:13px }
+  #conversation .questions-intro { margin-top:9px }
   #conversation .question-directory { margin-top:12px }
   #conversation summary { padding:9px 0 }
   #conversation .conversation-links { gap:10px }
