@@ -567,7 +567,6 @@
     for (const link of document.querySelectorAll('.book-call .btn, .plan-call, .team-call, #consultation .btn')) {
       link.setAttribute('aria-label', link.textContent + ' about ' + service.subject);
     }
-    put('#hero-lead', 'your question.');
     put('#hero-example', detail.hero);
     put('.plan-question', ...emphasis(detail.plan));
     put('.team-invitation', service.teamIntro);

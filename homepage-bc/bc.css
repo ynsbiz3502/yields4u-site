@@ -6,10 +6,11 @@
   font-size:clamp(16px,1.3vw,19px);
 }
 #service-answer p { text-wrap:balance; margin-inline:auto }
-#hero-example { display:block; max-width:35em; margin:.4em auto 0 }
-#hero-example em { font:italic 1.2em/1.35 var(--serif) }
-#service-answer .next-question { margin-top:.8em; max-width:42em; font-size:max(15px,.94em) }
-#service-answer .next-question strong { font-weight:600 }
+#home-heading em { font-size:min(1em,6.2vw) }
+#hero-example { max-width:35em }
+#hero-example em { font:italic 1.24em/1.4 var(--serif) }
+#service-answer .difference { margin-top:.9em; font-weight:500 }
+#service-answer .difference strong { color:#ffdb99; font-weight:600 }
 
 /* The homepage introduces the plan. The guide walks through each step. */
 #planning-system {
@@ -44,7 +45,6 @@
 .promise { font:400 clamp(22px,2vw,29px)/1.28 var(--serif); letter-spacing:-.025em; text-wrap:balance }
 .promise em { font-weight:400; font-style:italic; white-space:nowrap; color:var(--gold-deep) }
 #decision .promise { margin:0 0 13px }
-#service-answer .plan-origin strong { color:#ffdb99; font-weight:500 }
 #advisors-heading { font-size:clamp(27px,2.45vw,37px); line-height:1.2; text-wrap:balance }
 #advisors-heading em { display:block; color:var(--gold-deep); font-weight:400; font-style:italic }
 @media (max-width:650px) {
