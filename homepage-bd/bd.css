@@ -256,6 +256,7 @@
 @media (max-width:510px) {
  #conversation .questions-intro, .system-reason, .system-promise, #five-risks { text-wrap:pretty }
  #home-heading { font-size:clamp(23px,7vw,34px) }
+ #conversation #questions-heading { font-size:clamp(21px,5.65vw,28px) }
  #service-answer { margin:11px auto 18px }
  #learn { flex-direction:column; gap:0; align-items:center }
 }
